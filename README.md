@@ -1,5 +1,8 @@
 # Bluupick – marjojen alkuperä GS1-standardeilla
 
+> [!IMPORTANT]
+> This project is not under active development!
+
 Kehitetty Food Data in Action 2026 -kilpailuun (GS1 Finland / Food Data Finland, case: marjojen alkuperän
 todentaminen). Yksi portaali, jota koko ketju käyttää:
 
