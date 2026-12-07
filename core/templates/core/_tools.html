@@ -1,0 +1,6 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}{% comment %}Vakiolaatikon työkalut: info ja AI-apurin kysymys tästä laatikosta.{% endcomment %}
+<div class="box-tools">
+  {% if picture %}<button type="button" data-picture="{{ picture }}" title="{% translate 'Process as a picture' %}">{% icon "fa-magnifying-glass" %}</button>{% endif %}
+  {% if info %}<button type="button" class="info-btn" data-info="{{ info }}" data-title="{{ label }}" title="{% translate 'What is this?' %}">{% icon "fa-circle-info" %}</button>{% endif %}
+  {% if can_ai %}<button type="button" class="ai-ask" data-q="{{ ask|default:label }}" title="{% translate 'Ask the AI assistant' %}">{% icon "fa-wand-magic-sparkles" %}</button>{% endif %}
+</div>

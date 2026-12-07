@@ -1,0 +1,37 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-diagram-project" %} {% translate "Processes" %}</h1>{% endblock %}
+{% block content %}
+{% if not models %}<div class="card empty">{% icon "fa-sitemap" %} {% translate "No processes in use yet." %}{% if can_models %} <a href="{% url 'chain:list' %}">{% translate "Process models" %} ›</a>{% endif %}</div>{% endif %}
+<div class="pc-counts">{% for k, l, i, n in counts %}
+  <a class="pc-count {% if f.status == k %}on{% endif %}" href="?status={% if f.status != k %}{{ k }}{% endif %}{% if f.berry %}&berry={{ f.berry }}{% endif %}{% if f.model %}&model={{ f.model }}{% endif %}"><span class="st-{{ k }}">{% icon i %}</span> {{ l }} <b>{{ n }}</b></a>{% endfor %}
+</div>
+<form method="get" class="toolbar">
+  {% if f.status %}<input type="hidden" name="status" value="{{ f.status }}">{% endif %}
+  <label class="searchbox">{% icon "fa-magnifying-glass" %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'Lot, harvest lot or product…' %}"></label>
+  <select name="model" onchange="this.form.submit()" aria-label="{% translate 'Process' %}"><option value="">{% translate "All processes" %}</option>
+    {% for r in models %}<option value="{{ r.m.code }}" {% if f.model == r.m.code %}selected{% endif %}>{{ r.m.label }} · {{ r.n|num }}</option>{% endfor %}</select>
+  <select name="berry" onchange="this.form.submit()" aria-label="{% translate 'Product' %}"><option value="">{% translate "All products" %}</option>
+    {% for b in berries %}<option value="{{ b.berry }}" {% if f.berry == b.berry %}selected{% endif %}>{{ b.label }}</option>{% endfor %}</select>
+  <span class="spacer"></span>
+</form>
+<div class="pc-rows">
+  {% for r in page %}{% with d=r.d %}
+  <a class="pc-row{% if r.recall %} recalled{% endif %}" href="{% url 'epcis:process' d.gtin d.lot %}"{% if r.recall %} title="{% translate 'Recalled' %}: {{ r.recall.reason }}"{% endif %}>
+    <img class="berry" src="{% static d.item.image %}" alt="">
+    <span class="nm"><b>{% icon "fa-sitemap" %} {{ d.model.name|loc|default:d.model.code }}</b><span>{{ d.item.label }} · {% translate "lot" %} <span class="mono">{{ d.lot }}</span>{% for p in d.producers %} · {{ p.name }}{% endfor %}{% if d.packed_at %} · {% translate "packed" %} {{ d.packed_at|date:"j.n." }}{% endif %}</span></span>
+    {% include "epcis/_pips.html" with pips=r.pips %}
+    <span class="qty small muted">{{ r.done }} / {{ r.total }} {% translate "steps" %}<br>{{ d.events|length|num }} {% translate "events" %}</span>
+    {% if r.recall %}<span class="recall-tag">{% icon "fa-triangle-exclamation" %} {% translate "Recalled" %}</span>{% else %}<span class="pill st-{{ d.status }}">{% if d.status == "ok" %}{% icon "fa-circle-check" %} {% translate "Verified" %}{% elif d.status == "warn" %}{% icon "fa-triangle-exclamation" %} {% translate "Attention" %}{% else %}{% icon "fa-circle-xmark" %} {% translate "Not verified" %}{% endif %}</span>{% endif %}
+    <span class="muted">{% icon "fa-chevron-right" %}</span>
+  </a>{% endwith %}
+  {% empty %}<div class="card empty">{% icon "fa-inbox" %} {% translate "No lots match the filters." %}</div>{% endfor %}
+</div>
+{% if page.has_other_pages %}<div class="pager">
+  {% if page.has_previous %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.previous_page_number }}">{% icon "fa-chevron-left" %}</a>{% endif %}
+  <span class="small">{% blocktranslate with a=page.number b=page.paginator.num_pages %}Page {{ a }} of {{ b }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.next_page_number }}">{% icon "fa-chevron-right" %}</a>{% endif %}
+</div>{% endif %}
+<div class="legend" style="margin-top:14px">{% for p in page.0.pips %}<span style="--sc:{{ p.color }}"><i style="background:var(--sc)"></i>{{ p.label }}</span>{% endfor %}
+  <span><i style="background:transparent;border:2px solid var(--bad)"></i>{% translate "Cold chain alert" %}</span></div>
+{% endblock %}

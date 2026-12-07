@@ -1,0 +1,43 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-user" %} {{ u.username }}</h1>
+<div class="sub">{% translate "Choose the parties of the user and, under each party, the locations where the user works. If no location is chosen for a party, all its locations are the user's. The user sees only the products and data of these parties and records events only at their locations." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:users' %}">{% icon "fa-arrow-left" %} {% translate "Users" %}</a>{% endblock %}
+{% block content %}
+<form method="post" class="md-form">{% csrf_token %}
+<div class="grid g12">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-user" %} {% translate "User" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("User") info=_("The role decides which menus the user has. Leave the password empty to keep the current one.") %}</div>
+    <div class="row"><label for="f-fn">{% translate "First name" %}</label><input id="f-fn" type="text" name="first_name" value="{{ u.first_name }}"></div>
+    <div class="row"><label for="f-ln">{% translate "Last name" %}</label><input id="f-ln" type="text" name="last_name" value="{{ u.last_name }}"></div>
+    <div class="row"><label for="f-role">{% translate "Role" %}</label><select id="f-role" name="role">{% if role and not role.active %}<option value="" selected disabled>{{ role.label }} · {% translate "Inactive" %}</option>{% elif not role %}<option value="">–</option>{% endif %}{% for r in roles %}<option value="{{ r.id }}" {% if role and r.id == role.id %}selected{% endif %}>{{ r.label }}</option>{% endfor %}</select>
+      {% if role and not role.active %}<span class="hint">{% icon "fa-circle-minus" %} {% translate "The role is inactive: the user has no menus until an active role is chosen." %}</span>{% endif %}</div>
+    <div class="row"><label for="f-pw">{% translate "New password" %}</label><input id="f-pw" type="password" name="password" autocomplete="new-password"></div>
+    {% if u.is_superuser %}<p class="muted small">{% icon "fa-user-shield" %} {% translate "Main user: sees and changes everything regardless of the parties." %}</p>{% endif %}
+    <div class="toolbar" style="margin:14px 0 0"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button></div>
+  </section>
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-building" %} {% translate "Parties and locations of the user" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("Parties and locations of the user") info=_("Tick a party to give it to the user; its locations open below it. Tick the locations where the user works, or none to give all the locations of the party. In the mobile app the user chooses which party and location to record as.") %}</div>
+    <div class="up-list">{% for r in rows %}
+      <div class="up-party">
+        <label class="chk"><input type="checkbox" name="parties" value="{{ r.p.id }}" {% if r.on %}checked{% endif %} data-party="{{ r.p.id }}"> <b>{{ r.p.name }}</b> <span class="muted small mono">{{ r.p.gln }}</span>{% if not r.p.active %} <span class="pill">{% translate "Inactive" %}</span>{% endif %}</label>
+        <div class="up-locs" data-locs="{{ r.p.id }}" {% if not r.on %}hidden{% endif %}>
+          {% for x in r.locs %}<label class="chk small"><input type="checkbox" name="locations" value="{{ x.lo.id }}" {% if x.on %}checked{% endif %}> {{ x.lo.label }} <span class="muted mono">{{ x.lo.gln }}{% if x.lo.ext %}/{{ x.lo.ext }}{% endif %}</span></label>
+          {% empty %}<span class="muted small">{% translate "No locations yet." %}</span>{% endfor %}
+        </div>
+      </div>{% empty %}<p class="muted">{% translate "No parties yet." %}</p>{% endfor %}</div>
+  </section>
+</div>
+</form>
+<script>
+document.querySelectorAll("[data-party]").forEach(function (c) {
+  c.addEventListener("change", function () {
+    var box = document.querySelector('[data-locs="' + c.dataset.party + '"]');
+    box.hidden = !c.checked;
+    if (!c.checked) box.querySelectorAll("input").forEach(function (i) { i.checked = false; });
+  });
+});
+</script>
+{% endblock %}

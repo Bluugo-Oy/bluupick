@@ -1,0 +1,30 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% translate "Log in" %} · Bluupick</title>
+<link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/icons.css' %}?v={{ static_v }}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ static_v }}">
+<link rel="icon" href="{% static 'img/logo-icon.png' %}" type="image/png"></head>
+<body>
+<div class="login login-solo">
+  <section class="login-form">
+    <form method="post">{% csrf_token %}
+      <img class="login-logo" src="{% static 'img/logo-512.png' %}" alt="Bluupick" width="150" height="150">
+      <h2>{% translate "Log in" %}</h2>
+      {% if locked %}<div class="pill st-fail">{% icon "fa-triangle-exclamation" %} {% translate "Too many failed sign-in attempts. Try again in 15 minutes." %}</div>{% endif %}
+      {% if form.errors %}<div class="pill st-fail">{% icon "fa-triangle-exclamation" %} {% translate "Wrong username or password." %}</div>{% endif %}
+      <input name="username" placeholder="{% translate 'Username' %}" autofocus autocomplete="username" aria-label="{% translate 'Username' %}">
+      <input name="password" type="password" placeholder="{% translate 'Password' %}" autocomplete="current-password" aria-label="{% translate 'Password' %}">
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" type="submit">{% icon "fa-right-to-bracket" %} {% translate "Log in" %}</button>
+      <div class="side-row" style="margin-top:6px">
+        {% get_available_languages as LANGUAGES %}{% get_language_info_list for LANGUAGES as LANGINFO %}
+        {% for l in LANGINFO %}<a class="btn ghost sm" href="#" onclick="setLang('{{ l.code }}');return false">{{ l.name_local|capfirst }}</a>{% endfor %}
+      </div>
+    </form>
+  </section>
+</div>
+<form id="langf" action="{% url 'set_language' %}" method="post" hidden>{% csrf_token %}<input name="language"><input name="next" value="{{ request.get_full_path }}"></form>
+<script>function setLang(c){const f=document.getElementById('langf');f.language.value=c;f.submit();}</script>
+</body></html>

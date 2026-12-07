@@ -1,0 +1,2845 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(a)s is found in the chain before %(b)s."
+msgstr "%(a)s finns i kedjan före %(b)s."
+
+msgid "%(a)s is not on the route of this lot."
+msgstr "%(a)s ligger inte på partiets rutt."
+
+msgid "%(b)s is recorded but %(a)s is missing from the chain."
+msgstr "%(b)s är registrerat men %(a)s saknas i kedjan."
+
+msgid "%(c)s certificate of the producer is valid."
+msgstr "Producentens %(c)s-certifikat är giltigt."
+
+msgid "%(f)s is required."
+msgstr "%(f)s är obligatoriskt."
+
+msgid "%(f)s must be a number."
+msgstr "%(f)s måste vara ett tal."
+
+msgid "%(n)s deleted."
+msgstr "%(n)s borttagen."
+
+msgid "%(n)s event"
+msgid_plural "%(n)s events"
+msgstr[0] "%(n)s händelse"
+msgstr[1] "%(n)s händelser"
+
+msgid "%(n)s events come from a location that is not in the GLN registry."
+msgstr "%(n)s händelser kommer från en plats som inte finns i GLN-registret."
+
+msgid "%(n)s events have changed after capture."
+msgstr "%(n)s händelser har ändrats efter registreringen."
+
+msgid "%(n)s has traceability data and cannot be deleted. Mark it inactive instead."
+msgstr "%(n)s har spårbarhetsdata och kan inte tas bort. Markera den som inaktiv i stället."
+
+msgid "%(n)s has traceability data or products and cannot be deleted. Mark it inactive instead."
+msgstr "%(n)s har spårbarhetsdata eller produkter och kan inte tas bort. Markera den som inaktiv i stället."
+
+msgid "%(n)s has traceability data or users and cannot be deleted. Mark it inactive instead."
+msgstr "%(n)s har spårbarhetsdata eller användare och kan inte raderas. Markera den som inaktiv i stället."
+
+msgid "%(n)s has users, mobile screens or recorded events and cannot be deleted. Mark it inactive instead."
+msgstr "%(n)s har användare, mobilvyer eller registrerade händelser och kan inte tas bort. Markera den som inaktiv i stället."
+
+msgid "%(n)s inactive role is shown dimmed."
+msgid_plural "%(n)s inactive roles are shown dimmed."
+msgstr[0] "%(n)s inaktiv roll visas nedtonad."
+msgstr[1] "%(n)s inaktiva roller visas nedtonade."
+
+msgid "%(n)s is active."
+msgstr "%(n)s är aktiv."
+
+msgid "%(n)s is marked inactive."
+msgstr "%(n)s är markerad som inaktiv."
+
+msgid "%(n)s location has no point or area and is not on the map."
+msgid_plural "%(n)s locations have no point or area and are not on the map."
+msgstr[0] "%(n)s plats saknar punkt och område och visas inte på kartan."
+msgstr[1] "%(n)s platser saknar punkt och område och visas inte på kartan."
+
+msgid "%(n)s location on the map"
+msgid_plural "%(n)s locations on the map"
+msgstr[0] "%(n)s plats på kartan"
+msgstr[1] "%(n)s platser på kartan"
+
+msgid "%(n)s packages of %(g)s g is more than the %(kg)s kg harvested."
+msgstr "%(n)s förpackningar à %(g)s g är mer än de skördade %(kg)s kg."
+
+msgid "%(n)s row"
+msgid_plural "%(n)s rows"
+msgstr[0] "%(n)s rad"
+msgstr[1] "%(n)s rader"
+
+msgid "%(n)s sensor reports, all within the %(l)s °C limit."
+msgstr "%(n)s sensorrapporter, alla inom gränsen %(l)s °C."
+
+msgid "%(n)s shipped logistic units (SSCC) are waiting for the receiving record."
+msgstr "%(n)s skickade logistiska enheter (SSCC) väntar på mottagningsregistrering."
+
+msgid "%(o)s of %(i)s units accounted for."
+msgstr "%(o)s av %(i)s enheter redovisade."
+
+msgid "%(o)s units leave the step but only %(i)s came in."
+msgstr "%(o)s enheter lämnar steget men bara %(i)s kom in."
+
+msgid "%(p)s is inactive and cannot be recorded."
+msgstr "%(p)s är inaktiv och kan inte registreras."
+
+msgid "%(s)s: sent to %(p)s, which is not a next step of the process."
+msgstr "%(s)s: skickat till %(p)s, som inte är ett nästa steg i processen."
+
+msgid "%(u)s was sent to %(a)s but received by %(b)s."
+msgstr "%(u)s skickades till %(a)s men togs emot av %(b)s."
+
+msgid "%(x)s has EPCIS events in this process and cannot be removed. Delete the events in the EPCIS monitor first."
+msgstr "%(x)s har EPCIS-händelser i denna process och kan inte tas bort. Radera först händelserna i EPCIS-monitorn."
+
+msgid "A connection is a party, the address of its Bluupick system and the token that system created for your party. When you connect, the other system creates the return connection automatically. After every recorded event, the chain of the lots the party has handled is sent to it, and its own events come back the same way."
+msgstr "En anslutning är en aktör, adressen till dess Bluupick-system och den token som systemet har skapat för din aktör. När du ansluter skapar det andra systemet returanslutningen automatiskt. Efter varje registrerad händelse skickas kedjan för de partier aktören har hanterat, och dess egna händelser kommer tillbaka samma väg."
+
+msgid "A coordinate is outside the allowed range (latitude −90…90, longitude −180…180)."
+msgstr "En koordinat ligger utanför det tillåtna intervallet (latitud −90…90, longitud −180…180)."
+
+msgid "A harvest event lacks the harvest date or a registered producer GLN."
+msgstr "En skördehändelse saknar skördedatum eller registrerat producent-GLN."
+
+msgid "A location always belongs to one party, and a party can have many locations, for example a grower's field parcels. Each location is identified by its own GLN (AI 414) or by the party's GLN plus an extension (AI 254). Incoming EPCIS events are linked to the location and its party through this identifier, so it cannot be changed once the location has events."
+msgstr "En plats tillhör alltid en aktör, och en aktör kan ha många platser, till exempel en odlares skiften. Platsen identifieras med ett eget GLN (AI 414) eller med aktörens GLN och ett tillägg (AI 254). Inkommande EPCIS-händelser kopplas till platsen och dess aktör via denna identifierare, så den kan inte ändras när platsen har händelser."
+
+msgid "A location is active or inactive. An inactive location is no longer offered in new records, but its history stays. A location that has events or users cannot be deleted, only marked inactive."
+msgstr "En plats är aktiv eller inaktiv. En inaktiv plats erbjuds inte längre i nya registreringar, men dess historik finns kvar. En plats som har händelser eller användare kan inte raderas, bara markeras som inaktiv."
+
+msgid "A party is active or inactive. An inactive party is no longer offered in new records, but its history stays. A party that has traceability data or products cannot be deleted, only marked inactive."
+msgstr "En aktör är aktiv eller inaktiv. En inaktiv aktör erbjuds inte längre i nya registreringar, men dess historik finns kvar. En aktör som har spårbarhetsdata eller produkter kan inte tas bort, endast markeras som inaktiv."
+
+msgid "A party is identified by its GLN (AI 417). Incoming EPCIS events are linked to the party through the GLN of their location, so the GLN cannot be changed once the party has events."
+msgstr "En aktör identifieras med sitt GLN (AI 417). Inkommande EPCIS-händelser kopplas till aktören via platsens GLN, så GLN kan inte ändras när aktören har händelser."
+
+msgid "A point of the area is not a coordinate pair."
+msgstr "En punkt i området är inte ett koordinatpar."
+
+msgid "A process ties together its parties, their products, the steps and the checks. It is in use as soon as it is saved: when an EPCIS event about a product of the process comes from one of its parties, the process updates automatically."
+msgstr "En process samlar aktörerna, deras produkter, stegen och kontrollerna. Den används så snart den sparas: när ett EPCIS-meddelande om en produkt i processen kommer från en av dess aktörer uppdateras processen automatiskt."
+
+msgid "A product is active or inactive. An inactive product is no longer offered in new records, but its lots and history stay. A product that has events, consumer scans or a higher packaging level cannot be deleted, only marked inactive. Deleting removes the product from its processes."
+msgstr "En produkt är aktiv eller inaktiv. En inaktiv produkt erbjuds inte längre i nya registreringar, men dess partier och historik finns kvar. En produkt med händelser, konsumentskanningar eller en högre förpackningsnivå kan inte tas bort, bara markeras inaktiv. Borttagning tar också bort produkten från dess processer."
+
+msgid "A product is identified by its GTIN. Lots and events refer to the GTIN, so it cannot be changed once the product has events."
+msgstr "En produkt identifieras med sitt GTIN. Partier och händelser hänvisar till GTIN, så det kan inte ändras när produkten har händelser."
+
+msgid "A role gives its users the menus ticked below. The code is used in links and in the mobile screen builder, so it cannot be changed after the role is created."
+msgstr "En roll ger sina användare de menyer som är markerade nedan. Koden används i länkar och i byggaren för mobilvyer och kan därför inte ändras efter att rollen skapats."
+
+msgid "A role is active or inactive. An inactive role cannot be chosen for a user, its menus are not in force and its mobile screens are not offered; users who already have the role keep it until an administrator changes it. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive."
+msgstr "En roll är aktiv eller inaktiv. En inaktiv roll kan inte väljas för en användare, dess menyer gäller inte och dess mobilvyer erbjuds inte; användare som redan har rollen behåller den tills en administratör ändrar den. En roll som har användare, mobilvyer eller registrerade händelser kan inte tas bort, bara markeras som inaktiv."
+
+msgid "A row with EPCIS events in this process cannot be removed. Delete the events in the EPCIS monitor first."
+msgstr "En rad med EPCIS-händelser i denna process kan inte tas bort. Radera först händelserna i EPCIS-monitorn."
+
+msgid "A user can have several parties and locations. The user sees the products and data of those parties, the whole process of every process model where one of the parties participates, and records events only at the locations of those parties. The main user sees and changes everything."
+msgstr "En användare kan ha flera aktörer och platser. Användaren ser dessa aktörers produkter och uppgifter, hela processen i varje processmodell där någon av aktörerna deltar, och registrerar händelser bara på aktörernas platser. Huvudanvändaren ser och ändrar allt."
+
+msgid "AI assistant"
+msgstr "AI-assistent"
+
+msgid "AI settings"
+msgstr "AI-inställningar"
+
+msgid "AI settings saved."
+msgstr "AI-inställningarna sparades."
+
+msgid "Accepting"
+msgstr "Godkännande"
+
+msgid "Action"
+msgstr "Åtgärd (action)"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add a lot data field…"
+msgstr "Lägg till partidatafält…"
+
+msgid "Add check"
+msgstr "Lägg till kontroll"
+
+msgid "Add row"
+msgstr "Lägg till rad"
+
+msgid "Add step"
+msgstr "Lägg till steg"
+
+msgid "Add the fields of the step"
+msgstr "Lägg till stegets fält"
+
+msgid "Address"
+msgstr "Adress"
+
+msgid "Address of this system"
+msgstr "Det här systemets adress"
+
+msgid "Address of this system as the other system sees it"
+msgstr "Det här systemets adress så som det andra systemet ser den"
+
+msgid "Administration"
+msgstr "Administration"
+
+msgid "Aggregation event"
+msgstr "Aggregeringshändelse"
+
+msgid "All %(n)s lot-creating events of the step contain %(f)s."
+msgstr "Alla %(n)s partiskapande händelser i steget innehåller %(f)s."
+
+msgid "All %(n)s shipments went to a next step of the process and were received by the receiver."
+msgstr "Alla %(n)s leveranser gick till ett nästa steg i processen och togs emot av mottagaren."
+
+msgid "All business steps"
+msgstr "Alla affärssteg"
+
+msgid "All channels"
+msgstr "Alla kanaler"
+
+msgid "All event types"
+msgstr "Alla händelsetyper"
+
+msgid "All levels"
+msgstr "Alla nivåer"
+
+msgid "All locations that have a point (latitude and longitude) or an area. An area, such as a field parcel, is drawn as a polygon and a point as a circle in the colour of the party's stage. Click a location to see its party, identifier and links. The filters above limit the map like the table."
+msgstr "Alla platser som har en punkt (latitud och longitud) eller ett område. Ett område, till exempel ett skifte, ritas som en polygon och en punkt som en cirkel i färgen för aktörens led. Klicka på en plats för att se dess aktör, identifierare och länkar. Filtren ovan begränsar kartan som tabellen."
+
+msgid "All parties"
+msgstr "Alla aktörer"
+
+msgid "All processes"
+msgstr "Alla processer"
+
+msgid "All products"
+msgstr "Alla produkter"
+
+msgid "All stages"
+msgstr "Alla steg"
+
+msgid "All states"
+msgstr "Alla statusar"
+
+msgid "All steps and every route in one picture, drawn like the journey of a lot on the process page: a branch shows the alternatives side by side, and the branches join again."
+msgstr "Alla steg och alla rutter i en bild, ritad som partiets resa på processidan: en förgrening visar alternativen sida vid sida, och grenarna förenas igen."
+
+msgid "All types"
+msgstr "Alla typer"
+
+msgid "An administrator can add a Claude API key under Administration > AI settings, or set ANTHROPIC_API_KEY in the .env file."
+msgstr "En administratör kan lägga till en Claude API-nyckel under Administration > AI-inställningar eller ange ANTHROPIC_API_KEY i .env-filen."
+
+msgid "An area needs at least three different points."
+msgstr "Ett område behöver minst tre olika punkter."
+
+msgid "An event belongs to the first step whose party, business step and event type it matches."
+msgstr "En händelse hör till det första steg vars aktör, affärssteg och händelsetyp den matchar."
+
+msgid "Another location already has this GLN and extension."
+msgstr "En annan plats har redan detta GLN och tillägg."
+
+msgid "Another party already has this GLN."
+msgstr "En annan aktör har redan detta GLN."
+
+msgid "Another product already has this GTIN."
+msgstr "En annan produkt har redan detta GTIN."
+
+msgid "Another role already has this code."
+msgstr "En annan roll har redan den här koden."
+
+msgid "Any"
+msgstr "Vilken som helst"
+
+msgid "Any business step"
+msgstr "Vilket affärssteg som helst"
+
+msgid "Any participating party"
+msgstr "Vilken deltagande aktör som helst"
+
+msgid "Are you sure you want to delete this event? It is removed from this system and the processes are recalculated without it. This cannot be undone."
+msgstr "Vill du verkligen ta bort den här händelsen? Den tas bort från det här systemet och processerna beräknas om utan den. Borttagningen kan inte ångras."
+
+msgid "Are you sure? This deletes all %(n)s EPCIS events of the process of lot %(lot)s (harvest, packing, pallets, shipments, receipts and sales) and everything linked to them: the lot's recall and the passport scans."
+msgstr "Är du säker? Detta tar bort alla %(n)s EPCIS-händelser i processen för partiet %(lot)s (skörd, packning, pallar, leveranser, mottagningar och försäljning) och allt som hör till dem: partiets återkallelse och passets skanningar."
+
+msgid "Area"
+msgstr "Område"
+
+msgid "Arriving"
+msgstr "Ankomst"
+
+msgid "Ask about lots, pallets, parties…"
+msgstr "Fråga om partier, pallar, aktörer…"
+
+msgid "Ask in your own language. The assistant (Claude) reads the EPCIS events with your permissions only, traces lots, explains verification results and interprets GS1 codes. It never sees more than you do."
+msgstr "Fråga på ditt eget språk. Assistenten (Claude) läser EPCIS-händelserna endast med dina behörigheter, spårar partier, förklarar verifieringsresultat och tolkar GS1-koder. Den ser aldrig mer än du."
+
+msgid "Ask the AI assistant"
+msgstr "Fråga AI-assistenten"
+
+msgid "Association event"
+msgstr "Associationshändelse"
+
+msgid "Attention"
+msgstr "Observation"
+
+msgid "Attention = the lot gets a yellow note but remains verified. Not verified = the lot is not verified. Shown to the consumer = the result is shown on the berry passport."
+msgstr "Observera = partiet får en gul anmärkning men förblir verifierat. Inte verifierat = partiet verifieras inte. Visas för konsumenten = resultatet visas i Bärpasset."
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "Back to the portal"
+msgstr "Tillbaka till portalen"
+
+msgid "Base address"
+msgstr "Basadress"
+
+msgid "Berry passport"
+msgstr "Bärpass"
+
+msgid "Berry passport saved."
+msgstr "Bärpasset sparades."
+
+msgid "Berry passports"
+msgstr "Bärpass"
+
+msgid "Best before"
+msgstr "Bäst före"
+
+msgid "Best before date"
+msgstr "Bäst före-datum"
+
+msgid "Bill of lading"
+msgstr "Fraktsedel"
+
+msgid "Bluupick interfaces"
+msgstr "Bluupick-gränssnitt"
+
+msgid "Bluupick systems"
+msgstr "Bluupick-system"
+
+msgid "Brand"
+msgstr "Varumärke"
+
+msgid "Brand owner"
+msgstr "Varumärkesägare"
+
+msgid "Build the mobile screens of each role by dragging fields onto the phone. Every field writes to a defined part of the EPCIS event, so a screen made here always produces a valid standard event."
+msgstr "Bygg varje rolls mobilvyer genom att dra fält till telefonen. Varje fält skriver till en definierad del av EPCIS-händelsen, så en vy som skapas här ger alltid en giltig standardhändelse."
+
+msgid "Bulk (kg)"
+msgstr "Lösvikt (kg)"
+
+msgid "Bulk, by weight"
+msgstr "Lösvikt"
+
+msgid "Business ID"
+msgstr "FO-nummer"
+
+msgid "Business document"
+msgstr "Affärsdokument"
+
+msgid "Business location"
+msgstr "Affärsplats"
+
+msgid "Business step"
+msgstr "Affärssteg"
+
+msgid "Buying station"
+msgstr "Uppköpsställe"
+
+msgid "Camera scanning is not supported in this browser. Type the code instead."
+msgstr "Kameraskanning stöds inte i den här webbläsaren. Skriv koden i stället."
+
+msgid "Cannot be deleted: the location has events or users. It can only be marked inactive."
+msgstr "Kan inte raderas: platsen har händelser eller användare. Den kan bara markeras som inaktiv."
+
+msgid "Cannot be deleted: the party has traceability data or products. It can only be marked inactive."
+msgstr "Kan inte tas bort: aktören har spårbarhetsdata eller produkter. Den kan endast markeras som inaktiv."
+
+msgid "Cannot be deleted: the product has traceability data. It can only be marked inactive."
+msgstr "Kan inte tas bort: produkten har spårbarhetsdata. Den kan endast markeras som inaktiv."
+
+msgid "Cannot be deleted: the role has users, mobile screens or recorded events. It can only be marked inactive."
+msgstr "Kan inte tas bort: rollen har användare, mobilvyer eller registrerade händelser. Den kan bara markeras som inaktiv."
+
+msgid "Capture and query events with the standard REST interface"
+msgstr "Registrera och sök händelser med standardgränssnittet REST"
+
+msgid "Capture events"
+msgstr "Registrera händelser"
+
+msgid "Captured"
+msgstr "Registrerade"
+
+msgid "Case"
+msgstr "Kartong"
+
+msgid "Certificate (empty = from the product)"
+msgstr "Certifikat (tomt = från produkten)"
+
+msgid "Certificates"
+msgstr "Certifikat"
+
+msgid "Certificates (comma separated)"
+msgstr "Certifikat (kommaseparerade)"
+
+msgid "Certification"
+msgstr "Certifiering"
+
+msgid "Change the values and press Update message. The technical name tells where the value goes in the EPCIS event; the text below tells what to put in it."
+msgstr "Ändra värdena och tryck Uppdatera meddelandet. Det tekniska namnet anger var värdet hamnar i EPCIS-händelsen; texten nedanför anger vad som ska anges."
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Checks"
+msgstr "Kontroller"
+
+msgid "Checks are run on every lot of the process. Each check is independent of the product: choose the check, then fill in its fields. The info button of a check tells what each field means."
+msgstr "Kontrollerna körs på varje parti i processen. Varje kontroll är oberoende av produkten: välj kontrollen och fyll i fälten. Kontrollens infoknapp berättar vad varje fält betyder."
+
+msgid "Choose a check from the list and press Add check. Then fill in its fields: the text under each field tells what to write there. An empty field uses the default."
+msgstr "Välj en kontroll i listan och tryck Lägg till kontroll. Fyll sedan i fälten: texten under varje fält berättar vad som ska skrivas där. Ett tomt fält använder standardvärdet."
+
+msgid "Choose a lot to see exactly what the consumer sees for it. The berry passport is generated from the EPCIS events; you choose which sections are shown."
+msgstr "Välj ett parti för att se exakt vad konsumenten ser. Bärpasset genereras från EPCIS-händelserna; du väljer vilka avsnitt som visas."
+
+msgid "Choose a party"
+msgstr "Välj aktör"
+
+msgid "Choose a process model"
+msgstr "Välj processmodell"
+
+msgid "Choose a process model and one of its steps. The example shows how the event of that step is recorded in EPCIS 2.0 with the real identifiers of this system: the GLN and location of the party of the step, the business step, the product GTIN with an example lot, and an SSCC formed from the party's GS1 company prefix. When shipping, the receiver is the party of the next step; when receiving, the sender is the party of the previous step. Use the example as it is or as a model for your own system."
+msgstr "Välj en processmodell och ett av dess steg. Exemplet visar hur stegets händelse registreras i EPCIS 2.0 med systemets riktiga identifierare: stegets aktörs GLN och plats, affärssteget, produktens GTIN med ett exempelparti samt ett SSCC som bildas av aktörens GS1-företagsprefix. Vid leverans är mottagaren nästa stegs aktör, vid mottagning är avsändaren föregående stegs aktör. Använd exemplet som det är eller som förebild för ditt eget system."
+
+msgid "Choose a product."
+msgstr "Välj en produkt."
+
+msgid "Choose a step"
+msgstr "Välj steg"
+
+msgid "Choose a user…"
+msgstr "Välj en användare…"
+
+msgid "Choose an icon"
+msgstr "Välj ikon"
+
+msgid "Choose from the list the lot data (ILMD) fields that the events creating a lot must contain."
+msgstr "Välj i listan de partidatafält (ILMD) som händelser som skapar ett parti måste innehålla."
+
+msgid "Choose from the list the lot data fields the harvest event must contain."
+msgstr "Välj i listan de partidatafält som skördehändelsen måste innehålla."
+
+msgid "Choose several when the route branches, e.g. from the wholesaler to a terminal or straight to a store. Several steps can lead to the same step, where the branches join. The route of each lot comes from the receiver of its shipments."
+msgstr "Välj flera när rutten förgrenar sig, t.ex. från grossisten till en terminal eller direkt till en butik. Flera steg kan leda till samma steg, där grenarna förenas. Varje partis rutt kommer från mottagaren av dess leveranser."
+
+msgid "Choose the brand owner."
+msgstr "Välj varumärkesägare."
+
+msgid "Choose the participating parties and their products, then the steps and checks. An event belongs to the process when its product is in the process and it was recorded by a participating party. If a product or party is removed, later events are still stored, but the EPCIS monitor shows that the target was not found."
+msgstr "Välj deltagande aktörer och deras produkter, sedan steg och kontroller. En händelse hör till processen när dess produkt finns i processen och den registrerats av en deltagande aktör. Om en produkt eller aktör tas bort sparas senare händelser ändå, men EPCIS-monitorn visar att målet inte hittades."
+
+msgid "Choose the parties of the user and, under each party, the locations where the user works. If no location is chosen for a party, all its locations are the user's. The user sees only the products and data of these parties and records events only at their locations."
+msgstr "Välj användarens aktörer och under varje aktör de platser där användaren arbetar. Om ingen plats väljs för en aktör hör alla dess platser till användaren. Användaren ser bara dessa aktörers produkter och uppgifter och registrerar händelser bara på deras platser."
+
+msgid "Choose the party and enter the address and token of its system"
+msgstr "Välj aktören och ange adressen och token för dess system"
+
+msgid "Choose the party of the step in the process model first."
+msgstr "Välj först stegets aktör i processmodellen."
+
+msgid "Choose the party the location belongs to and give it a name in each language. Use either a GLN of its own for the location, or the party's GLN with an extension such as a field parcel number. The extension is free text up to 20 characters."
+msgstr "Välj aktören som platsen tillhör och ge den ett namn på varje språk. Använd antingen ett eget GLN för platsen eller aktörens GLN med ett tillägg, till exempel skiftets nummer. Tillägget är fritext, högst 20 tecken."
+
+msgid "Choose the party."
+msgstr "Välj aktör."
+
+msgid "Choose…"
+msgstr "Välj…"
+
+msgid "City"
+msgstr "Stad"
+
+msgid "Claimed certificate"
+msgstr "Angivet certifikat"
+
+msgid "Claude API key"
+msgstr "Claude API-nyckel"
+
+msgid "Clear"
+msgstr "Rensa"
+
+msgid "Clear area"
+msgstr "Töm området"
+
+msgid "Click the map to add the corners of the area in order. Drag a corner to move it."
+msgstr "Klicka på kartan för att lägga till områdets hörn i ordning. Dra ett hörn för att flytta det."
+
+msgid "Click to choose the icon of the step from all icons."
+msgstr "Klicka för att välja stegets ikon bland alla ikoner."
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Code is required."
+msgstr "Kod krävs."
+
+msgid "Cold chain"
+msgstr "Kylkedja"
+
+msgid "Cold chain alert"
+msgstr "Kylkedjelarm"
+
+msgid "Cold chain alerts"
+msgstr "Kylkedjelarm"
+
+msgid "Cold store"
+msgstr "Kyllager"
+
+msgid "Colour"
+msgstr "Färg"
+
+msgid "Commercial references of another party are hidden (business confidentiality)."
+msgstr "En annan aktörs kommersiella referenser är dolda (affärshemlighet)."
+
+msgid "Commercial references of other parties are hidden; internal processes never leave the system"
+msgstr "Andra aktörers kommersiella referenser döljs; interna processer lämnar aldrig systemet"
+
+msgid "Commissioning (harvest, creation)"
+msgstr "Driftsättning (skörd, skapande)"
+
+msgid "Conformant"
+msgstr "Godkänd"
+
+msgid "Connect"
+msgstr "Anslut"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Connected Bluupick systems"
+msgstr "Anslutna Bluupick-system"
+
+msgid "Connected to %(party)s. The other system created the return connection automatically."
+msgstr "Ansluten till %(party)s. Det andra systemet skapade returanslutningen automatiskt."
+
+msgid "Connection saved, but the other system did not answer: %(err)s"
+msgstr "Anslutningen sparades, men det andra systemet svarade inte: %(err)s"
+
+msgid "Consumer"
+msgstr "Konsument"
+
+msgid "Consumer pack"
+msgstr "Konsumentförpackning"
+
+msgid "Consumer scans"
+msgstr "Konsumentskanningar"
+
+msgid "Consumer unit"
+msgstr "Konsumentförpackning"
+
+msgid "Consumer view"
+msgstr "Konsumentvy"
+
+msgid "Consumers who scanned the pack"
+msgstr "Konsumenter som skannade förpackningen"
+
+msgid "Container closed"
+msgstr "Lastbärare stängd"
+
+msgid "Container open"
+msgstr "Lastbärare öppnad"
+
+msgid "Contains"
+msgstr "Innehåller"
+
+msgid "Content has changed"
+msgstr "Innehållet har ändrats"
+
+msgid "Contents"
+msgstr "Innehåll"
+
+msgid "Contents of the pallet: lot"
+msgstr "Pallens innehåll: parti"
+
+msgid "Contents of the pallet: product"
+msgstr "Pallens innehåll: produkt"
+
+msgid "Contents of the pallet: quantity"
+msgstr "Pallens innehåll: mängd"
+
+msgid "Country of origin"
+msgstr "Ursprungsland"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Create a role first in Roles and menus. Mobile screens belong to a role."
+msgstr "Skapa först en roll under Roller och menyer. Mobilvyer hör till en roll."
+
+msgid "Create a token for the party that connects to this system and give it the address and the token. A token acts only on behalf of its party: the other system receives the chains of the lots that party has handled, and commercial references of other parties are hidden."
+msgstr "Skapa en token för aktören som ansluter till det här systemet och ge den adressen och token. En token agerar endast för sin aktör: det andra systemet får kedjorna för de partier aktören har hanterat, och andra aktörers kommersiella referenser döljs."
+
+msgid "Create key"
+msgstr "Skapa nyckel"
+
+msgid "Create the roles your chain needs and give each role its menus. A role is a Django group, and every menu item is its own permission. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive: an inactive role grants no menus and cannot be chosen for a user."
+msgstr "Skapa de roller din kedja behöver och ge varje roll sina menyer. En roll är en Django-grupp, och varje menyval är en egen behörighet. En roll som har användare, mobilvyer eller registrerade händelser kan inte tas bort, bara markeras som inaktiv: en inaktiv roll ger inga menyer och kan inte väljas för en användare."
+
+msgid "Creating class instance"
+msgstr "Skapande av klassinstans"
+
+msgid "Damaged"
+msgstr "Skadad"
+
+msgid "Data used"
+msgstr "Använda data"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Days"
+msgstr "Dagar"
+
+msgid "Default colour"
+msgstr "Standardfärg"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Delete screen"
+msgstr "Ta bort vy"
+
+msgid "Delete the process of the lot"
+msgstr "Ta bort partiets process"
+
+msgid "Delete this location permanently?"
+msgstr "Radera platsen permanent?"
+
+msgid "Delete this party permanently?"
+msgstr "Ta bort aktören permanent?"
+
+msgid "Delete this process? The recorded events are kept."
+msgstr "Ta bort processen? Registrerade händelser behålls."
+
+msgid "Delete this product permanently?"
+msgstr "Ta bort produkten permanent?"
+
+msgid "Delete this role permanently?"
+msgstr "Ta bort rollen permanent?"
+
+msgid "Delete this screen?"
+msgstr "Ta bort den här vyn?"
+
+msgid "Departing"
+msgstr "Avgång"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Despatch advice"
+msgstr "Följesedel"
+
+msgid "Destroyed"
+msgstr "Destruerad"
+
+msgid "Destroying"
+msgstr "Destruktion"
+
+msgid "Disposition"
+msgstr "Status"
+
+msgid "Distribution centre"
+msgstr "Distributionscentral"
+
+msgid "Document type"
+msgstr "Dokumenttyp"
+
+msgid "Drag a field onto the phone, or click it to add it to the end."
+msgstr "Dra ett fält till telefonen eller klicka för att lägga till det sist."
+
+msgid "Drag fields here"
+msgstr "Dra fält hit"
+
+msgid "Drag the step to change the order"
+msgstr "Dra steget för att ändra ordningen"
+
+msgid "Draw on the map"
+msgstr "Rita på kartan"
+
+msgid "Draw the area on the map, or write it here: GeoJSON (Polygon or MultiPolygon) or coordinate pairs “latitude, longitude”, one corner per line. If the latitude and longitude are empty, the centre of the area is used."
+msgstr "Rita området på kartan eller skriv det här: GeoJSON (Polygon eller MultiPolygon) eller koordinatpar ”latitud, longitud”, ett hörn per rad. Om latitud och longitud är tomma används områdets mittpunkt."
+
+msgid "EPCIS"
+msgstr "EPCIS"
+
+msgid "EPCIS 2.0 endpoints"
+msgstr "EPCIS 2.0-slutpunkter"
+
+msgid "EPCIS event search (EPCIS 2.0 query)"
+msgstr "sökning av EPCIS-händelser (EPCIS 2.0-fråga)"
+
+msgid "EPCIS event this screen creates"
+msgstr "EPCIS-händelse som vyn skapar"
+
+msgid "EPCIS monitor"
+msgstr "EPCIS-monitor"
+
+msgid "EPCIS target"
+msgstr "EPCIS-mål"
+
+msgid "EPCISDocument (JSON-LD or XML)"
+msgstr "EPCISDocument (JSON-LD eller XML)"
+
+msgid "Each party can have its own Bluupick system. Connect them by choosing the party and giving the address and token of its system. Events, master data and process models then move automatically upstream and downstream, and every system builds the process pictures from its own settings."
+msgstr "Varje aktör kan ha sitt eget Bluupick-system. Koppla ihop dem genom att välja aktören och ange adressen och token för dess system. Händelser, grunddata och processmodeller rör sig sedan automatiskt uppströms och nedströms, och varje system bygger processbilderna enligt sina egna inställningar."
+
+msgid "Each role has a name in four languages, an icon, a colour and the process steps its users record (one role can have several). The counts show what has been done under the role: users assigned to it, mobile screens built for it and events recorded by its users. While any of these exist, the role can only be marked inactive."
+msgstr "Varje roll har ett namn på fyra språk, en ikon, en färg och de processteg som dess användare registrerar (en roll kan ha flera). Antalen visar vad som gjorts under rollen: användare som tilldelats den, mobilvyer som byggts för den och händelser som dess användare registrerat. Så länge något av detta finns kan rollen bara markeras som inaktiv."
+
+msgid "Earlier limited by party stage"
+msgstr "Tidigare begränsat med aktörens led"
+
+msgid "Earlier several business steps"
+msgstr "Tidigare flera affärssteg"
+
+msgid "Earlier step"
+msgstr "Tidigare steg"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Effort"
+msgstr "Ansträngning"
+
+msgid "Empty = the GLN of the party."
+msgstr "Tomt = aktörens GLN."
+
+msgid "Event integrity"
+msgstr "Händelsernas integritet"
+
+msgid "Event time"
+msgstr "Händelsetid"
+
+msgid "Event type"
+msgstr "Händelsetyp"
+
+msgid "Event types (empty = all)"
+msgstr "Händelsetyper (tomt = alla)"
+
+msgid "Events"
+msgstr "Händelser"
+
+msgid "Events by process step"
+msgstr "Händelser per processteg"
+
+msgid "Events in the monitor"
+msgstr "Händelser i monitorn"
+
+msgid "Events outside the process model"
+msgstr "Händelser utanför processmodellen"
+
+msgid "Events with these business steps take quantity out of the step, e.g. sold and destroyed."
+msgstr "Händelser med dessa affärssteg tar ut kvantitet ur steget, t.ex. sålt och förstört."
+
+msgid "Events with this business step bring quantity into the step, e.g. receiving into stock."
+msgstr "Händelser med detta affärssteg för in kvantitet i steget, t.ex. mottagning till lager."
+
+msgid "Events, master data and process models – and the latest transfers"
+msgstr "Händelser, grunddata och processmodeller – och de senaste överföringarna"
+
+msgid "Events: the party's own events and the whole chain of the lots it has handled, upstream and downstream"
+msgstr "Händelser: aktörens egna händelser och hela kedjan för de partier den har hanterat, uppströms och nedströms"
+
+msgid "Every EPCIS 2.0 event from every party, newest first. Filter by party, stage, event type, business step, product or lot, or paste a scanned code (SSCC, GS1 Digital Link, element string). Click an event to see its content, objects and process."
+msgstr "Varje EPCIS 2.0-händelse från alla aktörer, nyaste först. Filtrera på aktör, steg, händelsetyp, affärssteg, produkt eller parti, eller klistra in en skannad kod (SSCC, GS1 Digital Link, elementsträng). Klicka på en händelse för att se innehåll, objekt och process."
+
+msgid "Every company in the chain records its steps in a shared GS1 standard (EPCIS). The information on this page is assembled from those records, and each record is protected against changes."
+msgstr "Varje företag i kedjan registrerar sina steg i en gemensam GS1-standard (EPCIS). Uppgifterna på sidan är sammanställda från dessa registreringar, och varje registrering är skyddad mot ändringar."
+
+msgid "Every event comes from a location registered in the GLN registry."
+msgstr "Varje händelse kommer från en plats som är registrerad i GLN-registret."
+
+msgid "Every event location resolves to a registered GLN (AI 414) and party (AI 417)."
+msgstr "Varje händelses plats motsvarar ett registrerat GLN (AI 414) och en aktör (AI 417)."
+
+msgid "Every party is identified by its GLN as a party (AI 417) and every place by a GLN plus extension as a location (AI 414 + 254). An incoming EPCIS event is linked to its party through the GLN of its location."
+msgstr "Varje aktör identifieras med sitt GLN som part (AI 417) och varje plats med GLN plus tillägg som plats (AI 414 + 254). En inkommande EPCIS-händelse kopplas till sin aktör via platsens GLN."
+
+msgid "Every party records its own steps on a phone. Each screen creates a standard EPCIS 2.0 event at the party's own location, identified by its GLN."
+msgstr "Varje aktör registrerar sina egna steg med telefonen. Varje vy skapar en standardiserad EPCIS 2.0-händelse på aktörens egen plats, identifierad med GLN."
+
+msgid "Every shipment goes to the party of one of the next steps of the process, and every pallet is received by the party it was sent to. The route can branch and join; the route taken comes from the identifiers, not from time."
+msgstr "Varje leverans går till aktören i ett av processens nästa steg, och varje pall tas emot av den den skickades till. Rutten kan förgrena sig och förenas; den tagna rutten kommer från identifierarna, inte från tiden."
+
+msgid "Every shipped logistic unit (SSCC) has a receiving record. An open shipment is a state, not a deviation."
+msgstr "Varje skickad logistisk enhet (SSCC) har en mottagningsregistrering. En öppen leverans är ett tillstånd, inte en avvikelse."
+
+msgid "Every shipped pallet and roll cage (%(n)s SSCC) was received by the next party."
+msgstr "Varje skickad pall och rullbur (%(n)s SSCC) togs emot av nästa aktör."
+
+msgid "Example"
+msgstr "Exempel"
+
+msgid "Example EPCIS 1.2 XML"
+msgstr "Exempel EPCIS 1.2 XML"
+
+msgid "Example EPCIS 2.0 XML"
+msgstr "Exempel EPCIS 2.0 XML"
+
+msgid "Example JSON-LD"
+msgstr "Exempel JSON-LD"
+
+msgid "Example for a process step"
+msgstr "Exempel för ett processteg"
+
+msgid "Expired"
+msgstr "Utgången"
+
+msgid "Expiry date"
+msgstr "Sista förbrukningsdag"
+
+msgid "Explain the cold chain alerts and which lots they affect."
+msgstr "Förklara kylkedjelarmen och vilka partier de berör."
+
+msgid "Explain the origin verification result of this lot in plain language."
+msgstr "Förklara resultatet av ursprungsverifieringen för detta parti på enkelt språk."
+
+msgid "Explain the processes of this chain."
+msgstr "Förklara processerna i den här kedjan."
+
+msgid "Explain the route this lot has taken along the chain and where it is now."
+msgstr "Förklara vilken rutt detta parti har tagit längs kedjan och var det är nu."
+
+msgid "Explain which events move to the connected Bluupick systems and why."
+msgstr "Förklara vilka händelser som överförs till de anslutna Bluupick-systemen och varför."
+
+msgid "Farm"
+msgstr "Gård"
+
+msgid "Farms"
+msgstr "Gårdar"
+
+msgid "Field"
+msgstr "Skifte"
+
+msgid "Field / picking area"
+msgstr "Skifte / plockområde"
+
+msgid "Field name"
+msgstr "Skiftets namn"
+
+msgid "Field parcel"
+msgstr "Skifte"
+
+msgid "Field parcel ID"
+msgstr "Skiftets id"
+
+msgid "Fields"
+msgstr "Fält"
+
+msgid "Fields of the event"
+msgstr "Händelsens fält"
+
+msgid "File"
+msgstr "Fil"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Finland"
+msgstr "Finland"
+
+msgid "First name"
+msgstr "Förnamn"
+
+msgid "Font Awesome 6 class, for example fa-truck or fa-flask."
+msgstr "Font Awesome 6-klass, till exempel fa-truck eller fa-flask."
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Freshness"
+msgstr "Färskhet"
+
+msgid "From"
+msgstr "Från"
+
+msgid "From stock"
+msgstr "Från lager"
+
+msgid "From whom the goods come. By default the party of the previous step of the process."
+msgstr "Från vem varorna kommer. Som standard aktören i processens föregående steg."
+
+msgid "GLN extension"
+msgstr "GLN-tillägg"
+
+msgid "GLN extension (AI 254)"
+msgstr "GLN-tillägg (AI 254)"
+
+msgid "GLN must be 13 digits with a valid check digit."
+msgstr "GLN måste ha 13 siffror med giltig kontrollsiffra."
+
+msgid "GPS location"
+msgstr "GPS-position"
+
+msgid "GS1 EPCIS 2.0 · CBV 2.0 · GS1 Digital Link · GLN · GTIN · SSCC"
+msgstr "GS1 EPCIS 2.0 · CBV 2.0 · GS1 Digital Link · GLN · GTIN · SSCC"
+
+msgid "GS1 code interpretation and check digits"
+msgstr "tolkning av GS1-koder och kontrollsiffror"
+
+msgid "GS1 company prefix"
+msgstr "GS1-företagsprefix"
+
+msgid "GS1 traceability for the food chain"
+msgstr "GS1-spårbarhet för livsmedelskedjan"
+
+msgid "GTIN must be 8, 12, 13 or 14 digits with a valid check digit."
+msgstr "GTIN måste ha 8, 12, 13 eller 14 siffror med giltig kontrollsiffra."
+
+msgid "Get location"
+msgstr "Hämta position"
+
+msgid "Give a Font Awesome icon class, for example fa-truck."
+msgstr "Ange en Font Awesome-ikonklass, till exempel fa-truck."
+
+msgid "Give a password for the new user."
+msgstr "Ange ett lösenord för den nya användaren."
+
+msgid "Give another system access on behalf of a party"
+msgstr "Ge ett annat system åtkomst för en aktörs räkning"
+
+msgid "Give the lot."
+msgstr "Ange partiet."
+
+msgid "Give the number of packages as a whole number."
+msgstr "Ange antalet förpackningar som ett heltal."
+
+msgid "Give the reason for the recall."
+msgstr "Ange orsaken till återkallelsen."
+
+msgid "Grower / producer"
+msgstr "Odlare / producent"
+
+msgid "Grown at"
+msgstr "Odlade hos"
+
+msgid "HMAC secret (optional)"
+msgstr "HMAC-hemlighet (valfri)"
+
+msgid "Harvest details"
+msgstr "Skördeuppgifter"
+
+msgid "Harvest end date"
+msgstr "Skördens slutdatum"
+
+msgid "Harvest lot"
+msgstr "Skördeparti"
+
+msgid "Harvest recorded by %(p)s with harvest date, field and producer GLN."
+msgstr "Skörden registrerades av %(p)s med skördedatum, skifte och producent-GLN."
+
+msgid "Harvest start date"
+msgstr "Skördens startdatum"
+
+msgid "Harvested"
+msgstr "Skördad"
+
+msgid "Harvested kg"
+msgstr "Skördat kg"
+
+msgid "Heading / instruction"
+msgstr "Rubrik / instruktion"
+
+msgid "Hi! I know GS1 standards and the EPCIS events of this chain. Ask about a lot, a pallet, a party or the season."
+msgstr "Hej! Jag kan GS1-standarderna och den här kedjans EPCIS-händelser. Fråga om ett parti, en pall, en aktör eller säsongen."
+
+msgid "Higher packaging levels"
+msgstr "Högre förpackningsnivåer"
+
+msgid "Highest allowed output / input ratio"
+msgstr "Högsta tillåtna förhållande utflöde/inflöde"
+
+msgid "Highest allowed temperature in degrees Celsius. Empty = the limit comes from the storage class of the product (fresh or frozen)."
+msgstr "Högsta tillåtna temperatur i grader Celsius. Tomt = gränsen kommer från produktens förvaringsklass (färsk eller fryst)."
+
+msgid "Holding"
+msgstr "Spärr"
+
+msgid "How does the packaging level change from field to consumer?"
+msgstr "Hur ändras förpackningsnivån från fält till konsument?"
+
+msgid "How much of the lot is on the pallet: kilograms for a bulk product, otherwise the number of packs."
+msgstr "Hur mycket av partiet som finns på pallen: kilo för en bulkprodukt, annars antal förpackningar."
+
+msgid "How much: kilograms for a bulk product sold by weight, otherwise the number of packs."
+msgstr "Hur mycket: kilo för en bulkprodukt som säljs efter vikt, annars antal förpackningar."
+
+msgid "How we know"
+msgstr "Hur vi vet"
+
+msgid "I record as"
+msgstr "Jag registrerar som"
+
+msgid "Icon"
+msgstr "Ikon"
+
+msgid "If the later step is recorded, the earlier step must be found in the chain. Order comes from the chain, not from time."
+msgstr "Om det senare steget är registrerat måste det tidigare steget finnas i kedjan. Ordningen kommer från kedjan, inte från tiden."
+
+msgid "If you change the GLN, the party's locations and the steps of the process models follow it."
+msgstr "Om du byter GLN följer aktörens platser och processmodellernas steg med."
+
+msgid "In progress"
+msgstr "Pågår"
+
+msgid "In transit"
+msgstr "Under transport"
+
+msgid "In use"
+msgstr "I bruk"
+
+msgid "Inactive"
+msgstr "Inaktiv"
+
+msgid "Incoming business step"
+msgstr "Inkommande affärssteg"
+
+msgid "Incoming to me"
+msgstr "Inkommande till mig"
+
+msgid "Input"
+msgstr "Inmatning"
+
+msgid "Input lots from stock"
+msgstr "Råvarupartier från lager"
+
+msgid "Inspecting"
+msgstr "Inspektion"
+
+msgid "Instruction"
+msgstr "Instruktion"
+
+msgid "Integrity"
+msgstr "Integritet"
+
+msgid "Invalid SSCC: %(c)s"
+msgstr "Ogiltig SSCC: %(c)s"
+
+msgid "Invoice"
+msgstr "Faktura"
+
+msgid "Journey"
+msgstr "Resa"
+
+msgid "Journey of the lot"
+msgstr "Partiets resa"
+
+msgid "Key"
+msgstr "Nyckel"
+
+msgid "Kind"
+msgstr "Typ"
+
+msgid "Label"
+msgstr "Etikett"
+
+msgid "Label for the consumer"
+msgstr "Text för konsumenten"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Last name"
+msgstr "Efternamn"
+
+msgid "Last sale"
+msgstr "Senaste försäljning"
+
+msgid "Last synchronised"
+msgstr "Senast synkroniserad"
+
+msgid "Last used"
+msgstr "Senast använd"
+
+msgid "Later step"
+msgstr "Senare steg"
+
+msgid "Latest capture jobs"
+msgstr "Senaste registreringsjobb"
+
+msgid "Latest deliveries"
+msgstr "Senaste leveranser"
+
+msgid "Latest questions"
+msgstr "Senaste frågor"
+
+msgid "Latest transfers"
+msgstr "Senaste överföringar"
+
+msgid "Latitude"
+msgstr "Latitud"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Light / dark"
+msgstr "Ljust / mörkt"
+
+msgid "Line colours"
+msgstr "Linjernas färger"
+
+msgid "Loading"
+msgstr "Lastning"
+
+msgid "Loading dock"
+msgstr "Lastkaj"
+
+msgid "Location"
+msgstr "Plats"
+
+msgid "Location GLN (AI 414)"
+msgstr "Platsens GLN (AI 414)"
+
+msgid "Location saved."
+msgstr "Platsen sparad."
+
+msgid "Location, GLN, party…"
+msgstr "Plats, GLN, aktör…"
+
+msgid "Locations"
+msgstr "Platser"
+
+msgid "Locations on the map"
+msgstr "Platser på kartan"
+
+msgid "Locked after creation."
+msgstr "Låst efter att rollen skapats."
+
+msgid "Locked: the location has traceability data."
+msgstr "Låst: platsen har spårbarhetsdata."
+
+msgid "Locked: the party has traceability data."
+msgstr "Låst: aktören har spårbarhetsdata."
+
+msgid "Locked: the product has traceability data."
+msgstr "Låst: produkten har spårbarhetsdata."
+
+msgid "Log in"
+msgstr "Logga in"
+
+msgid "Log out"
+msgstr "Logga ut"
+
+msgid "Logistics"
+msgstr "Logistik"
+
+msgid "Longitude"
+msgstr "Longitud"
+
+msgid "Lot"
+msgstr "Parti"
+
+msgid "Lot %(l)s has been recalled and cannot be recorded: %(r)s"
+msgstr "Partiet %(l)s har återkallats och kan inte registreras: %(r)s"
+
+msgid "Lot %(l)s was recalled."
+msgstr "Partiet %(l)s återkallades."
+
+msgid "Lot data (ILMD) stored with the lot when it is created."
+msgstr "Partidata (ILMD) som sparas med partiet när det skapas."
+
+msgid "Lot data field"
+msgstr "Partidatafält"
+
+msgid "Lot data field (ILMD)"
+msgstr "Partidatafält (ILMD)"
+
+msgid "Lot data required by the checks of the step"
+msgstr "Partidata som stegets kontroller kräver"
+
+msgid "Lot master data (ILMD)"
+msgstr "Partiets grunddata (ILMD)"
+
+msgid "Lot or product…"
+msgstr "Parti eller produkt…"
+
+msgid "Lot, harvest lot or product…"
+msgstr "Parti, skördeparti eller produkt…"
+
+msgid "Main location (GLN of the party)"
+msgstr "Huvudplats (aktörens GLN)"
+
+msgid "Main processes"
+msgstr "Huvudprocesser"
+
+msgid "Main user"
+msgstr "Huvudanvändare"
+
+msgid "Main user: sees and changes everything regardless of the parties."
+msgstr "Huvudanvändare: ser och ändrar allt oavsett aktörer."
+
+msgid "Map"
+msgstr "Karta"
+
+msgid "Mark active"
+msgstr "Markera som aktiv"
+
+msgid "Mark inactive"
+msgstr "Markera som inaktiv"
+
+msgid "Mass balance"
+msgstr "Massbalans"
+
+msgid "Master data"
+msgstr "Grunddata"
+
+msgid "Master data the events refer to: parties, locations and products (only missing ones are created)"
+msgstr "Grunddata som händelserna hänvisar till: aktörer, platser och produkter (endast saknade skapas)"
+
+msgid "Meet the producer"
+msgstr "Möt producenten"
+
+msgid "Menu item"
+msgstr "Menypost"
+
+msgid "Menus"
+msgstr "Menyer"
+
+msgid "Menus by role"
+msgstr "Menyer per roll"
+
+msgid "Method"
+msgstr "Metod"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Mobile capture"
+msgstr "Mobil registrering"
+
+msgid "Mobile screens"
+msgstr "Mobilvyer"
+
+msgid "Mobile screens that record this step"
+msgstr "Mobilvyer som registrerar det här steget"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "More has been packed from harvest lot %(lot)s (%(used)s kg) than was harvested (%(kg)s kg)."
+msgstr "Mer har packats från skördepartiet %(lot)s (%(used)s kg) än som skördades (%(kg)s kg)."
+
+msgid "Move earlier"
+msgstr "Flytta tidigare"
+
+msgid "Move later"
+msgstr "Flytta senare"
+
+msgid "Movement starts after every recorded event, after a process model is saved, and with the Synchronise now button. An event received from a system is never sent back to it, but it is passed on to other connections whose chain it belongs to."
+msgstr "Överföringen startar efter varje registrerad händelse, när en processmodell sparas och med knappen Synkronisera nu. En händelse som tagits emot från ett system skickas aldrig tillbaka till det, men den förs vidare till andra anslutningar vars kedja den hör till."
+
+msgid "My pallets"
+msgstr "Mina pallar"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Name and describe the process in each language. Add the participating parties and products as rows: choose the party, then one of its products (or party only, e.g. a carrier) and press Add row. Only events recorded by the parties about the products join the process. A row whose product or party already has EPCIS events in the process is locked until the events are deleted."
+msgstr "Ge processen ett namn och en beskrivning på varje språk. Lägg till deltagande aktörer och produkter som rader: välj aktören, sedan en av dess produkter (eller endast aktör, t.ex. en transportör) och tryck Lägg till rad. Endast händelser som aktörerna registrerar om produkterna ingår i processen. En rad vars produkt eller aktör redan har EPCIS-händelser i processen är låst tills händelserna raderas."
+
+msgid "Name is required in at least one language."
+msgstr "Namn krävs på minst ett språk."
+
+msgid "Name is required."
+msgstr "Namn krävs."
+
+msgid "Name of the certificate every producer must hold, as written on the party card. Empty = the certificate on the product card."
+msgstr "Namnet på certifikatet som varje producent måste ha, skrivet som på aktörskortet. Tomt = certifikatet på produktkortet."
+
+msgid "Name of the lot data field exactly as in the message, e.g. cbvmda:harvestStartDate"
+msgstr "Partidatafältets namn exakt som i meddelandet, t.ex. cbvmda:harvestStartDate"
+
+msgid "Name of the new process"
+msgstr "Namn på den nya processen"
+
+msgid "Name, GLN, city…"
+msgstr "Namn, GLN, ort…"
+
+msgid "Name, GTIN, brand, owner…"
+msgstr "Namn, GTIN, varumärke, ägare…"
+
+msgid "Net content (g)"
+msgstr "Nettoinnehåll (g)"
+
+msgid "New connection"
+msgstr "Ny anslutning"
+
+msgid "New key – copy it now, it is shown only once"
+msgstr "Ny nyckel – kopiera den nu, den visas bara en gång"
+
+msgid "New location"
+msgstr "Ny plats"
+
+msgid "New main process"
+msgstr "Ny huvudprocess"
+
+msgid "New mobile screen for this step"
+msgstr "Ny mobilvy för detta steg"
+
+msgid "New pallet label (SSCC)"
+msgstr "Ny pallettikett (SSCC)"
+
+msgid "New party"
+msgstr "Ny aktör"
+
+msgid "New password"
+msgstr "Nytt lösenord"
+
+msgid "New product"
+msgstr "Ny produkt"
+
+msgid "New role"
+msgstr "Ny roll"
+
+msgid "New screen"
+msgstr "Ny vy"
+
+msgid "New user"
+msgstr "Ny användare"
+
+msgid "Next lot"
+msgstr "Nästa parti"
+
+msgid "Next steps"
+msgstr "Nästa steg"
+
+msgid "No API keys yet."
+msgstr "Inga API-nycklar ännu."
+
+msgid "No access"
+msgstr "Ingen åtkomst"
+
+msgid "No answer"
+msgstr "Inget svar"
+
+msgid "No area"
+msgstr "Inget område"
+
+msgid "No capture jobs yet."
+msgstr "Inga registreringsjobb ännu."
+
+msgid "No checks yet."
+msgstr "Inga kontroller ännu."
+
+msgid "No connection to the AI service."
+msgstr "Ingen anslutning till AI-tjänsten."
+
+msgid "No connections yet. Ask the other party for the address of its Bluupick system and a token it has created for your party."
+msgstr "Inga anslutningar ännu. Be den andra aktören om adressen till dess Bluupick-system och en token som den har skapat för din aktör."
+
+msgid "No consumer lots yet. A passport is created when a consumer pack lot is recorded, for example in packing."
+msgstr "Inga konsumentpartier ännu. Ett pass skapas när ett parti av konsumentförpackningar registreras, t.ex. vid packning."
+
+msgid "No consumer pack products in your processes."
+msgstr "Det finns inga konsumentförpackningar i dina processer."
+
+msgid "No events in this step yet."
+msgstr "Inga händelser i det här steget ännu."
+
+msgid "No events match the filters."
+msgstr "Inga händelser matchar filtren."
+
+msgid "No locations yet."
+msgstr "Inga platser ännu."
+
+msgid "No lots match the filters."
+msgstr "Inga partier matchar filtren."
+
+msgid "No mobile screen records this step yet."
+msgstr "Ingen mobilvy registrerar det här steget ännu."
+
+msgid "No more products: party only"
+msgstr "Inga fler produkter: endast aktör"
+
+msgid "No packing event (TransformationEvent) found for this lot."
+msgstr "Ingen packningshändelse (TransformationEvent) hittades för partiet."
+
+msgid "No parties yet."
+msgstr "Inga aktörer ännu."
+
+msgid "No parties yet. Choose a party and its product and press Add row."
+msgstr "Inga aktörer ännu. Välj en aktör och dess produkt och tryck Lägg till rad."
+
+msgid "No process models in use yet. Create a process in Process models first."
+msgstr "Inga processmodeller används ännu. Skapa först en process under Processmodeller."
+
+msgid "No process models in use."
+msgstr "Inga processmodeller i bruk."
+
+msgid "No process models yet."
+msgstr "Inga processmodeller ännu."
+
+msgid "No processes in use yet."
+msgstr "Inga processer i bruk ännu."
+
+msgid "No roles yet."
+msgstr "Inga roller ännu."
+
+msgid "No rows match the filters."
+msgstr "Inga rader matchar filtren."
+
+msgid "No screens yet for this role."
+msgstr "Rollen har inga vyer ännu."
+
+msgid "No sensor data."
+msgstr "Inga sensordata."
+
+msgid "No shipments yet."
+msgstr "Inga leveranser ännu."
+
+msgid "No steps of the process are shown to consumers yet."
+msgstr "Inga steg i processen visas ännu för konsumenter."
+
+msgid "No steps yet."
+msgstr "Inga steg ännu."
+
+msgid "Non-conformant"
+msgstr "Avvikande"
+
+msgid "None of your parties records a step of this process."
+msgstr "Ingen av dina aktörer registrerar steg i denna process."
+
+msgid "Not chosen: the next step in order"
+msgstr "Inte valt: nästa steg i ordningen"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Not in use"
+msgstr "Inte i bruk"
+
+msgid "Not known"
+msgstr "Okänd"
+
+msgid "Not linked to a party"
+msgstr "Inte kopplad till en aktör"
+
+msgid "Not linked to a process step"
+msgstr "Inte kopplad till ett processteg"
+
+msgid "Not on the map, because the location has no coordinates:"
+msgstr "Inte på kartan, eftersom platsen saknar koordinater:"
+
+msgid "Not on the route of this lot"
+msgstr "Inte på partiets rutt"
+
+msgid "Not published"
+msgstr "Inte publicerad"
+
+msgid "Not verified"
+msgstr "Inte verifierat"
+
+msgid "Not yet in stores."
+msgstr "Ännu inte i butikerna."
+
+msgid "Not yet recorded"
+msgstr "Ännu inte registrerat"
+
+msgid "Note"
+msgstr "Anteckning"
+
+msgid "Nothing sent yet. Capture a shipping event, e.g. from the mobile app."
+msgstr "Inget skickat ännu. Registrera en sändningshändelse, t.ex. i mobilappen."
+
+msgid "Nothing to choose from"
+msgstr "Inget att välja"
+
+msgid "Number"
+msgstr "Tal"
+
+msgid "Number of contained units"
+msgstr "Antal ingående enheter"
+
+msgid "Number of crates"
+msgstr "Antal lådor"
+
+msgid "Object event"
+msgstr "Objekthändelse"
+
+msgid "Objects and packaging level"
+msgstr "Objekt och förpackningsnivå"
+
+msgid "Observe"
+msgstr "Observation"
+
+msgid "Office"
+msgstr "Kontor"
+
+msgid "On shelf"
+msgstr "Till hyllan"
+
+msgid "On the map"
+msgstr "På kartan"
+
+msgid "One box for each step of the process model. The lines show the route: a step can branch (e.g. from the wholesaler to a terminal or straight to a store) and the branches join again. The route taken by this lot comes from the identifiers in the events (to whom each pallet was sent) and is drawn as a solid line; a step that is not on the route of this lot is faded. Each box shows the units identified in the events of that step: product and lot with quantities (input and output of a transformation) and logistic units (SSCC). A step on the route without events waits for records."
+msgstr "En ruta för varje steg i processmodellen. Linjerna visar rutten: ett steg kan förgrena sig (t.ex. från grossisten till en terminal eller direkt till en butik) och grenarna förenas igen. Den rutt som partiet tagit kommer från identifierarna i händelserna (till vem varje pall skickades) och ritas som en heldragen linje; ett steg som inte ligger på partiets rutt visas tonat. Varje ruta visar de enheter som identifierats i stegets händelser: produkt och parti med kvantiteter (in- och utflöde i en omvandling) samt logistiska enheter (SSCC). Ett steg på rutten utan händelser väntar på registreringar."
+
+msgid "One row for each consumer lot. Every pack of the lot carries the same lot-level GS1 Digital Link, so one lot can be one pack or hundreds. The passport shows the steps of the process that are marked to be shown to the consumer."
+msgstr "En rad för varje konsumentparti. Alla förpackningar i partiet har samma GS1 Digital Link på partinivå, så ett parti kan vara en förpackning eller hundratals. Passet visar de processteg som är markerade att visas för konsumenten."
+
+msgid "Only %(q)s %(u)s of lot %(l)s is left."
+msgstr "Av partiet %(l)s finns bara %(q)s %(u)s kvar."
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open as consumer"
+msgstr "Öppna som konsument"
+
+msgid "Open in the monitor"
+msgstr "Öppna i monitorn"
+
+msgid "Open the mobile app"
+msgstr "Öppna mobilappen"
+
+msgid "Order"
+msgstr "Ordning"
+
+msgid "Order number"
+msgstr "Ordernummer"
+
+msgid "Origin"
+msgstr "Ursprung"
+
+msgid "Origin data is being checked"
+msgstr "Ursprungsuppgifterna kontrolleras"
+
+msgid "Origin event"
+msgstr "Ursprungshändelse"
+
+msgid "Origin not verified"
+msgstr "Ursprung inte verifierat"
+
+msgid "Origin verification"
+msgstr "Ursprungsverifiering"
+
+msgid "Origin verification of this lot"
+msgstr "Ursprungsverifiering för detta parti"
+
+msgid "Origin verified"
+msgstr "Ursprung verifierat"
+
+msgid "Origin, transformation, logistics or sale: used in checks and on the consumer page."
+msgstr "Ursprung, förädling, logistik eller försäljning: används i kontroller och på konsumentsidan."
+
+msgid "Other"
+msgstr "Annat"
+
+msgid "Other EPCIS systems"
+msgstr "Andra EPCIS-system"
+
+msgid "Other field…"
+msgstr "Annat fält…"
+
+msgid "Other users open mobile capture at its own address. On a phone it shows the screens of the user's role."
+msgstr "Övriga användare öppnar mobilregistreringen på en egen adress. I telefonen visas användarens rolls vyer."
+
+msgid "Outgoing business steps"
+msgstr "Utgående affärssteg"
+
+msgid "Own party"
+msgstr "Egen aktör"
+
+msgid "Owner"
+msgstr "Ägare"
+
+msgid "Packed"
+msgstr "Packad"
+
+msgid "Packed %(o)s kg from %(i)s kg harvested berries (yield %(p)s %%)."
+msgstr "Packat %(o)s kg av %(i)s kg skördade bär (utbyte %(p)s %%)."
+
+msgid "Packed into product"
+msgstr "Packas som produkt"
+
+msgid "Packed weight divided by the weight of the input lots may be at most this. 1 = no more out than in, 1.05 = 5 % tolerance."
+msgstr "Packad vikt delad med råvarupartiernas vikt får vara högst detta. 1 = inte mer ut än in, 1,05 = 5 % tolerans."
+
+msgid "Packed weight is %(p)s %% of the harvested input: berries of unknown origin may have been added."
+msgstr "Packad vikt är %(p)s %% av den skördade mängden: bär av okänt ursprung kan ha tillsatts."
+
+msgid "Packing"
+msgstr "Packning"
+
+msgid "Packing date"
+msgstr "Packdatum"
+
+msgid "Packing house"
+msgstr "Packeri"
+
+msgid "Page %(a)s of %(b)s"
+msgstr "Sida %(a)s av %(b)s"
+
+msgid "Pallet (SSCC)"
+msgstr "Pall (SSCC)"
+
+msgid "Participating parties and products"
+msgstr "Deltagande aktörer och produkter"
+
+msgid "Parties"
+msgstr "Aktörer"
+
+msgid "Parties and locations"
+msgstr "Aktörer och platser"
+
+msgid "Parties and locations of the user"
+msgstr "Användarens aktörer och platser"
+
+msgid "Parties identified by GLN"
+msgstr "Aktörer identifierade med GLN"
+
+msgid "Party"
+msgstr "Aktör"
+
+msgid "Party GLN (AI 417)"
+msgstr "Partens GLN (AI 417)"
+
+msgid "Party of the step"
+msgstr "Stegets aktör"
+
+msgid "Party only, no product"
+msgstr "Endast aktör, ingen produkt"
+
+msgid "Party saved."
+msgstr "Aktören sparad."
+
+msgid "Party stage of the origin"
+msgstr "Ursprungsaktörens led"
+
+msgid "Passport settings by product"
+msgstr "Passinställningar per produkt"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Paste"
+msgstr "Klistra in"
+
+msgid "Path"
+msgstr "Sökväg"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Paused"
+msgstr "Pausad"
+
+msgid "Picked"
+msgstr "Plockad"
+
+msgid "Picked by"
+msgstr "Plockade av"
+
+msgid "Pickers"
+msgstr "Plockare"
+
+msgid "Picking"
+msgstr "Plockning"
+
+msgid "Picking area"
+msgstr "Plockområde"
+
+msgid "Previous lot"
+msgstr "Föregående parti"
+
+msgid "Printed on the pack as a QR code or GS1 DataMatrix. The same URI identifies the lot in the EPCIS events (GTIN + lot), so the code on the pack and the traceability data are one and the same key."
+msgstr "Trycks på förpackningen som QR-kod eller GS1 DataMatrix. Samma URI identifierar partiet i EPCIS-händelserna (GTIN + parti), så koden på förpackningen och spårningsdata är en och samma nyckel."
+
+msgid "Process"
+msgstr "Process"
+
+msgid "Process as a picture"
+msgstr "Processen som bild"
+
+msgid "Process deleted. The recorded events are kept."
+msgstr "Processen borttagen. Registrerade händelser behålls."
+
+msgid "Process model"
+msgstr "Processmodell"
+
+msgid "Process models"
+msgstr "Processmodeller"
+
+msgid "Process models in which the party participates"
+msgstr "Processmodeller där aktören deltar"
+
+msgid "Process step"
+msgstr "Processteg"
+
+msgid "Process steps"
+msgstr "Processteg"
+
+msgid "Process steps of the role"
+msgstr "Rollens processteg"
+
+msgid "Processes"
+msgstr "Processer"
+
+msgid "Producer"
+msgstr "Producent"
+
+msgid "Product"
+msgstr "Produkt"
+
+msgid "Product group"
+msgstr "Produktgrupp"
+
+msgid "Product level"
+msgstr "Produktnivå"
+
+msgid "Product saved."
+msgstr "Produkten sparad."
+
+msgid "Product, lot and quantity"
+msgstr "Produkt, parti och mängd"
+
+msgid "Production order"
+msgstr "Tillverkningsorder"
+
+msgid "Products"
+msgstr "Produkter"
+
+msgid "Products not in any process in use (their events show “target not found” in the EPCIS monitor)"
+msgstr "Produkter som inte hör till någon process i bruk (EPCIS-monitorn visar ”mål hittades inte” för deras händelser)"
+
+msgid "Published"
+msgstr "Publicerad"
+
+msgid "Purchase order"
+msgstr "Inköpsorder"
+
+msgid "Purpose"
+msgstr "Syfte"
+
+msgid "Push new events to partner systems as webhooks"
+msgstr "Skicka nya händelser till partnersystem som webhooks"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Quality check"
+msgstr "Kvalitetskontroll"
+
+msgid "Quality class"
+msgstr "Kvalitetsklass"
+
+msgid "Quantity"
+msgstr "Mängd"
+
+msgid "Quantity balance"
+msgstr "Kvantitetsbalans"
+
+msgid "Quantity must be a number."
+msgstr "Mängden måste vara ett tal."
+
+msgid "Quantity must be greater than zero."
+msgstr "Mängden måste vara större än noll."
+
+msgid "Question"
+msgstr "Fråga"
+
+msgid "Read point"
+msgstr "Läspunkt"
+
+msgid "Ready"
+msgstr "Klar"
+
+msgid "Reason for the recall"
+msgstr "Orsak till återkallelsen"
+
+msgid "Recall"
+msgstr "Återkallelse"
+
+msgid "Recall the lot"
+msgstr "Återkalla partiet"
+
+msgid "Recall: do not eat this product"
+msgstr "Återkallelse: ät inte denna produkt"
+
+msgid "Recalled"
+msgstr "Återkallad"
+
+msgid "Received"
+msgstr "Mottaget"
+
+msgid "Received pallets"
+msgstr "Mottagna pallar"
+
+msgid "Receiver"
+msgstr "Mottagare"
+
+msgid "Receiver stage"
+msgstr "Mottagarens steg"
+
+msgid "Receiving"
+msgstr "Mottagning"
+
+msgid "Receiving advice"
+msgstr "Mottagningsavisering"
+
+msgid "Record"
+msgstr "Registrera"
+
+msgid "Record another"
+msgstr "Registrera en till"
+
+msgid "Record as"
+msgstr "Registrera som"
+
+msgid "Record this event"
+msgstr "Registrera denna händelse"
+
+msgid "Recorded"
+msgstr "Registrerad"
+
+msgid "Recorded as an EPCIS event"
+msgstr "Registrerad som EPCIS-händelse"
+
+msgid "Recorded events"
+msgstr "Registrerade händelser"
+
+msgid "Recording failed. Check the connection and try again."
+msgstr "Registreringen misslyckades. Kontrollera anslutningen och försök igen."
+
+msgid "Recording…"
+msgstr "Registrerar…"
+
+msgid "Records"
+msgstr "Registreringar"
+
+msgid "Region"
+msgstr "Landskap"
+
+msgid "Rejected"
+msgstr "Avvisade"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Remove key"
+msgstr "Ta bort nyckel"
+
+msgid "Remove the connection? Events already moved stay in both systems."
+msgstr "Ta bort anslutningen? Redan överförda händelser stannar kvar i båda systemen."
+
+msgid "Repackaging"
+msgstr "Ompackning"
+
+msgid "Required"
+msgstr "Obligatorisk"
+
+msgid "Required by the checks of the step."
+msgstr "Krävs av stegets kontroller."
+
+msgid "Required lot data"
+msgstr "Obligatoriska partidata"
+
+msgid "Required lot data (ILMD)"
+msgstr "Obligatoriska partidata (ILMD)"
+
+msgid "Required lot data is missing: %(f)s."
+msgstr "Obligatoriska partidata saknas: %(f)s."
+
+msgid "Required preceding step"
+msgstr "Obligatoriskt föregående steg"
+
+msgid "Required step"
+msgstr "Obligatoriskt steg"
+
+msgid "Result"
+msgstr "Resultat"
+
+msgid "Resume"
+msgstr "Återuppta"
+
+msgid "Retail selling"
+msgstr "Försäljning till konsument"
+
+msgid "Retail store"
+msgstr "Butik"
+
+msgid "Revoke"
+msgstr "Återkalla"
+
+msgid "Role"
+msgstr "Roll"
+
+msgid "Role %(n)s saved."
+msgstr "Rollen %(n)s sparad."
+
+msgid "Roles"
+msgstr "Roller"
+
+msgid "Roles and menus"
+msgstr "Roller och menyer"
+
+msgid "Route"
+msgstr "Rutt"
+
+msgid "Route follows the process"
+msgstr "Rutten följer processen"
+
+msgid "Route of the lot on a map of Finland"
+msgstr "Partiets rutt på en karta över Finland"
+
+msgid "Route on a map of Finland"
+msgstr "Rutt på en karta över Finland"
+
+msgid "SHA-256 content hash matches"
+msgstr "SHA-256-innehållshash stämmer"
+
+msgid "SSCC, GTIN and GLN check digits in URN and Digital Link form"
+msgstr "kontrollsiffror för SSCC, GTIN och GLN i URN- och Digital Link-form"
+
+msgid "SSCC, lot, GTIN, Digital Link, event ID…"
+msgstr "SSCC, parti, GTIN, Digital Link, händelse-ID…"
+
+msgid "Sale"
+msgstr "Försäljning"
+
+msgid "Sales floor"
+msgstr "Butiksyta"
+
+msgid "Same query as EPCIS 2.0 API"
+msgstr "Samma fråga via EPCIS 2.0-API"
+
+msgid "Sampling"
+msgstr "Provtagning"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Save the process first."
+msgstr "Spara processen först."
+
+msgid "Saved"
+msgstr "Sparad"
+
+msgid "Saving failed"
+msgstr "Sparandet misslyckades"
+
+msgid "Scan"
+msgstr "Skanna"
+
+msgid "Scan or type the lot label (GTIN + lot)"
+msgstr "Skanna eller skriv partietiketten (GTIN + parti)"
+
+msgid "Scan pallet (SSCC)"
+msgstr "Skanna pall (SSCC)"
+
+msgid "Scan the code on the pack to see the journey of your lot."
+msgstr "Skanna koden på förpackningen för att se ditt partis resa."
+
+msgid "Scans"
+msgstr "Skanningar"
+
+msgid "Scans are counted without personal data: only city and language."
+msgstr "Skanningar räknas utan personuppgifter: endast stad och språk."
+
+msgid "Screen"
+msgstr "Vy"
+
+msgid "Screen builder"
+msgstr "Vybyggare"
+
+msgid "Screens of the role"
+msgstr "Rollens vyer"
+
+msgid "Search icons…"
+msgstr "Sök ikoner…"
+
+msgid "Sections shown to the consumer"
+msgstr "Avsnitt som visas för konsumenten"
+
+msgid "Sees all events"
+msgstr "Ser alla händelser"
+
+msgid "Select a field in the phone to edit it."
+msgstr "Välj ett fält i telefonen för att redigera det."
+
+msgid "Select a step to edit it."
+msgstr "Välj ett steg för att redigera det."
+
+msgid "Sellable, not accessible"
+msgstr "Säljbar, ej tillgänglig"
+
+msgid "Sellable, on the shelf"
+msgstr "Säljbar, på hyllan"
+
+msgid "Send"
+msgstr "Skicka"
+
+msgid "Send an EPCIS document from any EPCIS-capable system: EPCIS 2.0 JSON-LD, EPCIS 2.0 XML or EPCIS 1.2 XML. Identifiers may be EPC URNs or GS1 Digital Link URIs. Every event is validated (event type, time, GS1 check digits, CBV vocabulary, GLN registry) and stored with a SHA-256 content hash."
+msgstr "Skicka ett EPCIS-dokument från valfritt EPCIS-kompatibelt system: EPCIS 2.0 JSON-LD, EPCIS 2.0 XML eller EPCIS 1.2 XML. Identifierare kan vara EPC URN eller GS1 Digital Link-URI. Varje händelse valideras (typ, tid, GS1-kontrollsiffror, CBV-vokabulär, GLN-register) och sparas med en SHA-256-innehållshash."
+
+msgid "Sender"
+msgstr "Avsändare"
+
+msgid "Sensor"
+msgstr "Sensor"
+
+msgid "Sensor readings stay within the limit. Without a limit, the product temperature class is used."
+msgstr "Sensorvärdena håller sig inom gränsen. Utan gräns används produktens temperaturklass."
+
+msgid "Sensor reporting"
+msgstr "Sensorrapportering"
+
+msgid "Sent"
+msgstr "Skickat"
+
+msgid "Settings of the selected step. Party = who records the step (one party per step). Business step = what happens (one per step). Event types = which EPCIS event types are accepted, none ticked = all. Next steps = where the route continues; several make a branch. Required step = the lot waits for this record when the step is on its route. Shown to the consumer = the step is part of the journey on the berry passport."
+msgstr "Inställningar för det valda steget. Aktör = vem som registrerar steget (en aktör per steg). Affärssteg = vad som händer (ett per steg). Händelsetyper = vilka EPCIS-händelsetyper som godtas, inget valt = alla. Nästa steg = vart rutten fortsätter; flera ger en förgrening. Obligatoriskt steg = partiet väntar på denna registrering när steget ligger på dess rutt. Visas för konsumenten = steget ingår i resan i Bärpasset."
+
+msgid "Several codes"
+msgstr "Flera koder"
+
+msgid "Shelf life (days)"
+msgstr "Hållbarhet (dagar)"
+
+msgid "Shipping"
+msgstr "Sändning"
+
+msgid "Short technical name of the step, letters and digits without spaces. Checks refer to it."
+msgstr "Stegets korta tekniska namn, bokstäver och siffror utan mellanslag. Kontrollerna hänvisar till det."
+
+msgid "Show in the monitor"
+msgstr "Visa i monitorn"
+
+msgid "Show the EPCIS event"
+msgstr "Visa EPCIS-händelsen"
+
+msgid "Show the events in the EPCIS monitor"
+msgstr "Visa händelserna i EPCIS-monitorn"
+
+msgid "Show the process"
+msgstr "Visa processen"
+
+msgid "Shown to consumers"
+msgstr "Visas för konsumenter"
+
+msgid "Shown to the consumer"
+msgstr "Visas för konsumenten"
+
+msgid "Sold"
+msgstr "Sålt"
+
+msgid "Sold to the consumer"
+msgstr "Såld till konsument"
+
+msgid "Something went wrong."
+msgstr "Något gick fel."
+
+msgid "Species"
+msgstr "Art"
+
+msgid "Stage"
+msgstr "Steg"
+
+msgid "State"
+msgstr "Status"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Step"
+msgstr "Steg"
+
+msgid "Steps"
+msgstr "Steg"
+
+msgid "Steps (empty = all)"
+msgstr "Steg (tomt = alla)"
+
+msgid "Steps and their order come from the process model, not from the recording time. Click an event to see its EPCIS content."
+msgstr "Stegen och deras ordning kommer från processmodellen, inte från registreringstiden. Klicka på en händelse för att se dess EPCIS-innehåll."
+
+msgid "Steps of the process"
+msgstr "Processens steg"
+
+msgid "Stocking the shelf"
+msgstr "Påfyllning av hyllan"
+
+msgid "Storage"
+msgstr "Förvaring"
+
+msgid "Storage: not known"
+msgstr "Förvaring: okänd"
+
+msgid "Store"
+msgstr "Butik"
+
+msgid "Store back room"
+msgstr "Butikens lager"
+
+msgid "Stores"
+msgstr "Butiker"
+
+msgid "Storing"
+msgstr "Lagring"
+
+msgid "Story"
+msgstr "Berättelse"
+
+msgid "Subscriptions (push to partner systems)"
+msgstr "Prenumerationer (push till partnersystem)"
+
+msgid "Sugar content must be a number."
+msgstr "Sockerhalten måste vara ett tal."
+
+msgid "Sugar content °Brix"
+msgstr "Sockerhalt °Brix"
+
+msgid "Suggestions"
+msgstr "Förslag"
+
+msgid "Summarise this season: harvested kilograms, packs sold and waste."
+msgstr "Sammanfatta säsongen: skördade kilo, sålda förpackningar och svinn."
+
+msgid "Supported query parameters: eventType, GE_/LT_eventTime, GE_/LT_recordTime, EQ_bizStep, EQ_disposition, EQ_action, EQ_readPoint, EQ_bizLocation, MATCH_epc, MATCH_anyEPC, MATCH_parentID, MATCH_inputEPC, MATCH_outputEPC, MATCH_epcClass, EQ_eventID, perPage, nextPageToken."
+msgstr "Frågeparametrar som stöds: eventType, GE_/LT_eventTime, GE_/LT_recordTime, EQ_bizStep, EQ_disposition, EQ_action, EQ_readPoint, EQ_bizLocation, MATCH_epc, MATCH_anyEPC, MATCH_parentID, MATCH_inputEPC, MATCH_outputEPC, MATCH_epcClass, EQ_eventID, perPage, nextPageToken."
+
+msgid "Sweetness (°Brix)"
+msgstr "Sötma (°Brix)"
+
+msgid "Switch a menu item on or off for a role; the change applies at the next page load. A role that sees all events (authority, administrator) is not limited to its own party. Inactive roles are shown dimmed: their settings are kept but not in force until the role is active again."
+msgstr "Slå på eller av ett menyval för en roll; ändringen gäller vid nästa sidladdning. En roll som ser alla händelser (myndighet, administratör) är inte begränsad till sin egen aktör. Inaktiva roller visas nedtonade: deras inställningar sparas men gäller inte förrän rollen är aktiv igen."
+
+msgid "Synchronise now"
+msgstr "Synkronisera nu"
+
+msgid "Synchronised: %(n)s events sent."
+msgstr "Synkroniserat: %(n)s händelser skickade."
+
+msgid "System name, e.g. ERP"
+msgstr "Systemnamn, t.ex. ERP"
+
+msgid "Systems other than Bluupick use the standard EPCIS 2.0 REST interface: they send events with a token and receive new events through subscriptions (webhook push)."
+msgstr "Andra system än Bluupick använder det standardiserade EPCIS 2.0 REST-gränssnittet: de skickar händelser med en token och tar emot nya händelser via prenumerationer (webhook-push)."
+
+msgid "Take into use"
+msgstr "Ta i bruk"
+
+msgid "Take out of use"
+msgstr "Ta ur bruk"
+
+msgid "Target not found"
+msgstr "Målet hittades inte"
+
+msgid "Target not found: %(p)s is not a participant of the process."
+msgstr "Målet hittades inte: %(p)s deltar inte i processen."
+
+msgid "Target not found: product %(g)s is not in any process."
+msgstr "Målet hittades inte: produkten %(g)s hör inte till någon process."
+
+msgid "Target not found: the party of the location is not known."
+msgstr "Målet hittades inte: platsens aktör är okänd."
+
+msgid "Temperature"
+msgstr "Temperatur"
+
+msgid "Temperature must be a number."
+msgstr "Temperaturen måste vara ett tal."
+
+msgid "Temperature rose to %(t)s °C (limit %(l)s °C) in %(n)s event(s)."
+msgstr "Temperaturen steg till %(t)s °C (gräns %(l)s °C) i %(n)s händelse(r)."
+
+msgid "Text"
+msgstr "Text"
+
+msgid "The 18-digit code of the pallet label (SSCC). The contents below are added to this pallet."
+msgstr "Pallettikettens 18-siffriga kod (SSCC). Innehållet nedan läggs till på denna pall."
+
+msgid "The 18-digit code of the pallet or roll cage label (SSCC) that is shipped or received."
+msgstr "Den 18-siffriga koden (SSCC) på etiketten för pallen eller rullburen som skickas eller tas emot."
+
+msgid "The AI assistant could not answer this question."
+msgstr "AI-assistenten kunde inte svara på frågan."
+
+msgid "The AI assistant is not connected yet. An administrator can add a Claude API key under Administration > AI settings."
+msgstr "AI-assistenten är inte ansluten ännu. En administratör kan lägga till en Claude API-nyckel under Administration > AI-inställningar."
+
+msgid "The AI service is busy. Try again in a moment."
+msgstr "AI-tjänsten är upptagen. Försök igen om en stund."
+
+msgid "The AI service returned an error (%(e)s)."
+msgstr "AI-tjänsten returnerade ett fel (%(e)s)."
+
+msgid "The Claude API key was rejected."
+msgstr "Claude API-nyckeln avvisades."
+
+msgid "The GS1 company prefix is 6–12 digits."
+msgstr "GS1-företagsprefixet har 6–12 siffror."
+
+msgid "The SHA-256 content hash of all %(n)s events matches the captured content."
+msgstr "SHA-256-innehållshashen för alla %(n)s händelser stämmer med det registrerade innehållet."
+
+msgid "The SHA-256 content hash of every event matches the captured content."
+msgstr "SHA-256-innehållshashen för varje händelse stämmer med det registrerade innehållet."
+
+msgid "The address is not allowed: %(why)s"
+msgstr "Adressen är inte tillåten: %(why)s"
+
+msgid "The administrator role cannot be deleted."
+msgstr "Administratörsrollen kan inte tas bort."
+
+msgid "The administrator role is always active and cannot be deleted."
+msgstr "Administratörsrollen är alltid aktiv och kan inte tas bort."
+
+msgid "The administrator role is always active."
+msgstr "Administratörsrollen är alltid aktiv."
+
+msgid "The area is not valid GeoJSON."
+msgstr "Området är inte giltig GeoJSON."
+
+msgid "The area is too large."
+msgstr "Området är för stort."
+
+msgid "The area must be a polygon (GeoJSON Polygon or MultiPolygon)."
+msgstr "Området måste vara en polygon (GeoJSON Polygon eller MultiPolygon)."
+
+msgid "The checks are computed from the EPCIS events: the harvest event and its ILMD, GLN registry, mass balance between harvested and packed weight, receiving of every shipped SSCC, sensor data against limits, SHA-256 hash of each event and the producer certificates."
+msgstr "Kontrollerna beräknas från EPCIS-händelserna: skördehändelsen och dess ILMD, GLN-registret, massbalansen mellan skördad och packad vikt, mottagning av varje skickad SSCC, sensordata mot gränser, varje händelses SHA-256-hash och producentens certifikat."
+
+msgid "The claimed %(c)s certificate was not found for every producer."
+msgstr "Det angivna %(c)s-certifikatet hittades inte för alla producenter."
+
+msgid "The code must contain a GTIN (01) and a lot (10): %(c)s"
+msgstr "Koden måste innehålla ett GTIN (01) och ett parti (10): %(c)s"
+
+msgid "The colour of the line to each next step in the process pictures, e.g. to highlight one route. Press – to return to the default colour."
+msgstr "Linjens färg till varje nästa steg i processbilderna, t.ex. för att framhäva en rutt. Tryck – för att återgå till standardfärgen."
+
+msgid "The connection of the AI assistant to Claude: the API key, the model and the effort level. The key is stored encrypted in the database; a key set as ANTHROPIC_API_KEY in the .env file takes precedence."
+msgstr "AI-assistentens anslutning till Claude: API-nyckeln, modellen och ansträngningsnivån. Nyckeln lagras krypterad i databasen; en nyckel i .env-filen (ANTHROPIC_API_KEY) har företräde."
+
+msgid "The consumer sees the reason as a warning on top of the berry passport."
+msgstr "Konsumenten ser orsaken som en varning överst i bärpasset."
+
+msgid "The document could not be read: %(e)s"
+msgstr "Dokumentet kunde inte läsas: %(e)s"
+
+msgid "The event could not be recorded. Check the values and try again."
+msgstr "Händelsen kunde inte registreras. Kontrollera värdena och försök igen."
+
+msgid "The event type, business step and disposition come from the step, and the screen is shown only to users recording as the party of the step. Products come from the process and the receiver is the party of the next step."
+msgstr "Händelsetyp, affärssteg och status kommer från steget, och vyn visas bara för användare som registrerar som stegets aktör. Produkterna kommer från processen och mottagaren är nästa stegs aktör."
+
+msgid "The event was deleted. Processes were updated accordingly."
+msgstr "Händelsen togs bort. Processerna uppdaterades därefter."
+
+msgid "The event was rejected."
+msgstr "Händelsen avvisades."
+
+msgid "The events that create a lot in this step (transformation or commissioning) contain the named lot master data (ILMD) fields."
+msgstr "Händelserna som skapar ett parti i det här steget (transformation eller skapande) innehåller de angivna partidatafälten (ILMD)."
+
+msgid "The file is not a Bluugo process model."
+msgstr "Filen är inte en Bluugo-processmodell."
+
+msgid "The harvest must be recorded by a party of this stage. – = any party."
+msgstr "Skörden måste registreras av en aktör i detta led. – = vilken aktör som helst."
+
+msgid "The journey of the lot along the chain"
+msgstr "Partiets resa längs kedjan"
+
+msgid "The journey of this pack"
+msgstr "Den här askens resa"
+
+msgid "The linked step is no longer in a process in use."
+msgstr "Det kopplade steget finns inte längre i en process i bruk."
+
+msgid "The lot cannot be recorded any more in any step of the process."
+msgstr "Partiet kan inte längre registreras i något steg i processen."
+
+msgid "The lot code printed on the pack or pallet label, e.g. the harvest date and field."
+msgstr "Partinumret på förpackningen eller pallettiketten, t.ex. skördedatum och skifte."
+
+msgid "The lot has an origin (harvest) event with the required lot data, recorded by a registered producer."
+msgstr "Partiet har en ursprungshändelse (skörd) med obligatoriska partidata, registrerad av en registrerad producent."
+
+msgid "The lot may have at most 20 letters, digits and the characters - . / _"
+msgstr "Partiet får ha högst 20 bokstäver, siffror och tecknen - . / _"
+
+msgid "The lot on the pallet. Leave empty if the contents were recorded in a pallet assembly step."
+msgstr "Partiet på pallen. Lämna tomt om innehållet registrerades i ett pallbyggnadssteg."
+
+msgid "The map is switched off (BEPCIS_MAP_TILES is empty)."
+msgstr "Kartan är avstängd (BEPCIS_MAP_TILES är tom)."
+
+msgid "The number of crates must be a whole number."
+msgstr "Antalet lådor måste vara ett heltal."
+
+msgid "The number of the purchase order or other business document the event belongs to."
+msgstr "Numret på inköpsordern eller annat affärsdokument som händelsen hör till."
+
+msgid "The other system creates a token for your party"
+msgstr "Det andra systemet skapar en token för din aktör"
+
+msgid "The packages need %(need)s kg, but the input lots have only %(kg)s kg."
+msgstr "Förpackningarna kräver %(need)s kg, men råvarupartierna har bara %(kg)s kg."
+
+msgid "The packed lot has no harvest event: origin cannot be shown."
+msgstr "Det packade partiet saknar skördehändelse: ursprunget kan inte visas."
+
+msgid "The packed product does not match the berry of the input lots."
+msgstr "Den packade produkten motsvarar inte bären i råvarupartierna."
+
+msgid "The party who records this step. One step has one party; choosing it also adds the party to the participating parties."
+msgstr "Aktören som registrerar detta steg. Ett steg har en aktör; valet lägger även till aktören bland processens deltagare."
+
+msgid "The places of this party, for example field parcels, a packing house or a store. Each location can have its own GLN, or the party's GLN with an extension."
+msgstr "Aktörens platser, till exempel skiften, packeri eller butik. Varje plats kan ha ett eget GLN eller aktörens GLN med ett tillägg."
+
+msgid "The process is in use as soon as it is saved. Events about its products from its parties join it automatically. A process that is not in use is kept but no lots are linked to it."
+msgstr "Processen används så snart den sparas. Händelser om dess produkter från dess aktörer kopplas till den automatiskt. En process som inte används finns kvar men inga partier kopplas till den."
+
+msgid "The process is in use."
+msgstr "Processen används."
+
+msgid "The process is no longer in use."
+msgstr "Processen används inte längre."
+
+msgid "The process of lot %(l)s was deleted: %(n)s EPCIS events."
+msgstr "Processen för partiet %(l)s togs bort: %(n)s EPCIS-händelser."
+
+msgid "The producers hold the certificate the product claims."
+msgstr "Producenterna har det certifikat som produkten anger."
+
+msgid "The reason is shown as a warning on top of the berry passport. After the recall the lot cannot be recorded in any step of the process."
+msgstr "Orsaken visas som en varning överst i bärpasset. Efter återkallelsen kan partiet inte längre registreras i något steg i processen."
+
+msgid "The recall could not be recorded: the lot has no party."
+msgstr "Återkallelsen kunde inte registreras: partiet saknar aktör."
+
+msgid "The return connection is created and data starts to move"
+msgstr "Returanslutningen skapas och data börjar röra sig"
+
+msgid "The role decides which menus the user has. Leave the password empty to keep the current one."
+msgstr "Rollen avgör vilka menyer användaren har. Lämna lösenordet tomt för att behålla det nuvarande."
+
+msgid "The role is inactive: the user has no menus until an active role is chosen."
+msgstr "Rollen är inaktiv: användaren har inga menyer förrän en aktiv roll väljs."
+
+msgid "The same input lots are also used in these lots, whose origin data is deleted too:"
+msgstr "Samma råvarupartier används också i dessa partier, vars ursprungsdata också tas bort:"
+
+msgid "The same raw material lots are also in"
+msgstr "Samma råvarupartier finns även i"
+
+msgid "The sections, story and publishing are set once for each consumer pack product and apply to all its lots."
+msgstr "Avsnitt, berättelse och publicering anges en gång för varje konsumentförpackning och gäller alla dess partier."
+
+msgid "The step is no longer in a process in use and is removed when you save"
+msgstr "Steget finns inte längre i en process som används och tas bort när du sparar"
+
+msgid "The step that must be found in the chain."
+msgstr "Steget som måste finnas i kedjan."
+
+msgid "The step whose lot-creating events (packing or harvest) are checked."
+msgstr "Steget vars partiskapande händelser (packning eller skörd) kontrolleras."
+
+msgid "The step whose quantities are compared."
+msgstr "Steget vars kvantiteter jämförs."
+
+msgid "The steps as a route. A branch shows the alternatives; the lot takes one or, when it is split, several of them."
+msgstr "Stegen som en rutt. En förgrening visar alternativen; partiet tar ett av dem eller, när det delas, flera."
+
+msgid "The steps of the process in order and the checks run on every lot. An event belongs to the first step it matches, so the chain forms the same way whatever order the parties record in."
+msgstr "Processens steg i ordning och kontrollerna som körs för varje parti. En händelse hör till det första steg den matchar, så kedjan bildas likadant oavsett i vilken ordning aktörerna registrerar."
+
+msgid "The steps of the process in order, from origin to the consumer. Press Add step and choose the party and business step of the step below. An event belongs to the first step whose party, business step and event type it matches. Drag a step to another place or move it with the arrows; the order comes from here, not from the recording time. A step continues to the next step in order unless you choose its next steps: several next steps make a branch, and the branches can join again in a later step."
+msgstr "Processens steg i ordning, från ursprung till konsument. Tryck Lägg till steg och välj stegets aktör och affärssteg nedan. En händelse hör till det första steg vars aktör, affärssteg och händelsetyp stämmer. Dra ett steg till en annan plats eller flytta det med pilarna; ordningen kommer härifrån, inte från registreringstiden. Ett steg fortsätter till nästa steg i ordningen om du inte väljer dess nästa steg: flera nästa steg ger en förgrening, och grenarna kan förenas igen i ett senare steg."
+
+msgid "The storage temperature of the product is not known: give the rule a temperature limit."
+msgstr "Produktens förvaringstemperatur är okänd: ange en temperaturgräns för regeln."
+
+msgid "The text is not a valid area yet."
+msgstr "Texten är ännu inte ett giltigt område."
+
+msgid "The weight packed may not exceed the weight of the input lots."
+msgstr "Den packade vikten får inte överstiga ingångspartiernas vikt."
+
+msgid "The whole journey of one consumer lot, assembled from the EPCIS events of every party: origin, packing, logistics, store and consumer."
+msgstr "Ett konsumentpartis hela resa, sammanställd från alla aktörers EPCIS-händelser: ursprung, packning, logistik, butik och konsument."
+
+msgid "Thinking"
+msgstr "Tänker"
+
+msgid "This check needs no settings."
+msgstr "Denna kontroll behöver inga inställningar."
+
+msgid "This event is not linked to any consumer lot yet."
+msgstr "Händelsen är ännu inte kopplad till något konsumentparti."
+
+msgid "This step is recorded by another party. You can record only the steps of your own parties, so use the example as a model."
+msgstr "Detta steg registreras av en annan aktör. Du kan bara registrera dina egna aktörers steg, så använd exemplet som förebild."
+
+msgid "Tick a party to give it to the user; its locations open below it. Tick the locations where the user works, or none to give all the locations of the party. In the mobile app the user chooses which party and location to record as."
+msgstr "Kryssa för en aktör för att ge den till användaren; dess platser öppnas nedanför. Kryssa för platserna där användaren arbetar, eller ingen för att ge alla aktörens platser. I mobilappen väljer användaren vilken aktör och plats hen registrerar som."
+
+msgid "Tick the menu items the role may open. The same settings can be switched on the Roles and menus page. The administrator role always keeps Roles and menus."
+msgstr "Markera de menyer som rollen får öppna. Samma inställningar kan växlas på sidan Roller och menyer. Administratörsrollen behåller alltid Roller och menyer."
+
+msgid "Tick the steps of the process chain that the users of this role record. One role can have several steps, also of different parties, e.g. receiving and shipping, or a wholesaler and a terminal. The mobile app shows the users the screens of these steps, and an event is recorded as the party of the step when the user belongs to that party."
+msgstr "Markera de steg i processkedjan som rollens användare registrerar. En roll kan ha flera steg, även för olika aktörer, t.ex. mottagning och leverans eller en grossist och en terminal. Mobilen visar användarna vyerna för dessa steg, och en händelse registreras i stegets aktörs namn när användaren hör till den aktören."
+
+msgid "Tick the steps whose sensor readings are checked. Nothing ticked = every step."
+msgstr "Kryssa för stegen vars sensorvärden kontrolleras. Inget valt = alla steg."
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "Time of the event"
+msgstr "Händelsens tid"
+
+msgid "Tip"
+msgstr "Tips"
+
+msgid "Tips"
+msgstr "Tips"
+
+msgid "Title"
+msgstr "Rubrik"
+
+msgid "To whom the goods are sent. By default the party of the next step of the process."
+msgstr "Till vem varorna skickas. Som standard aktören i processens nästa steg."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Tokens for other systems"
+msgstr "Token för andra system"
+
+msgid "Too many failed sign-in attempts. Try again in 15 minutes."
+msgstr "För många misslyckade inloggningsförsök. Försök igen om 15 minuter."
+
+msgid "Transaction event"
+msgstr "Transaktionshändelse"
+
+msgid "Transformation"
+msgstr "Transformation"
+
+msgid "Transformation event"
+msgstr "Transformationshändelse"
+
+msgid "Transporting"
+msgstr "Transport"
+
+msgid "Try asking"
+msgstr "Prova att fråga"
+
+msgid "Two checks have the same key: %(k)s"
+msgstr "Två kontroller har samma nyckel: %(k)s"
+
+msgid "Two steps have the same key: %(k)s"
+msgstr "Två steg har samma nyckel: %(k)s"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Type or paste a code"
+msgstr "Skriv eller klistra in en kod"
+
+msgid "Typed"
+msgstr "Inskriven"
+
+msgid "Unbroken chain"
+msgstr "Obruten kedja"
+
+msgid "Undo point"
+msgstr "Ångra punkt"
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Unpacking"
+msgstr "Uppackning"
+
+msgid "Unsaved changes"
+msgstr "Osparade ändringar"
+
+msgid "Until"
+msgstr "Till"
+
+msgid "Update message"
+msgstr "Uppdatera meddelandet"
+
+msgid "Upper limit °C (empty = by product)"
+msgstr "Övre gräns °C (tomt = enligt produkt)"
+
+msgid "Use JSON-LD example"
+msgstr "Använd JSON-LD-exempel"
+
+msgid "Use XML example"
+msgstr "Använd XML-exempel"
+
+msgid "Used in this lot kg"
+msgstr "Använt i detta parti kg"
+
+msgid "User"
+msgstr "Användare"
+
+msgid "User %(u)s created."
+msgstr "Användaren %(u)s skapades."
+
+msgid "User %(u)s saved."
+msgstr "Användaren %(u)s sparades."
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "Username is empty or already taken."
+msgstr "Användarnamnet är tomt eller redan upptaget."
+
+msgid "Users"
+msgstr "Användare"
+
+msgid "Validate and capture"
+msgstr "Validera och registrera"
+
+msgid "Variety"
+msgstr "Sort"
+
+msgid "Vehicle"
+msgstr "Fordon"
+
+msgid "Verification"
+msgstr "Verifiering"
+
+msgid "Verified"
+msgstr "Verifierat"
+
+msgid "Verified with remarks"
+msgstr "Verifierat med anmärkningar"
+
+msgid "Waiting"
+msgstr "Väntar"
+
+msgid "Waiting for records"
+msgstr "Väntar på registreringar"
+
+msgid "Waste"
+msgstr "Svinn"
+
+msgid "What does SSCC 364301000000010565 contain and where is it now?"
+msgstr "Vad innehåller SSCC 364301000000010565 och var finns den nu?"
+
+msgid "What happens in the step (CBV bizStep), e.g. harvesting, packing, shipping or receiving. One business step per step."
+msgstr "Vad som händer i steget (CBV bizStep), t.ex. skörd, packning, leverans eller mottagning. Ett affärssteg per steg."
+
+msgid "What is checked"
+msgstr "Vad som kontrolleras"
+
+msgid "What is never shown to consumers: purchase orders, despatch advices, quantities per store and other commercial data."
+msgstr "Visas aldrig för konsumenter: inköpsorder, följesedlar, mängder per butik och andra kommersiella uppgifter."
+
+msgid "What is on the pallet. When the product and lot are given, the shipment is linked to the lot without a separate pallet assembly event."
+msgstr "Vad som finns på pallen. När produkt och parti anges kopplas leveransen till partiet utan en separat pallbyggnadshändelse."
+
+msgid "What is this?"
+msgstr "Vad är detta?"
+
+msgid "What moves automatically"
+msgstr "Vad som rör sig automatiskt"
+
+msgid "What the assistant can use"
+msgstr "Vad assistenten kan använda"
+
+msgid "When the check fails"
+msgstr "När kontrollen inte uppfylls"
+
+msgid "When the event happened. Usually the moment of recording; the time zone is added automatically."
+msgstr "När händelsen inträffade. Vanligen registreringsögonblicket; tidszonen läggs till automatiskt."
+
+msgid "When this step has been recorded, the earlier step is required."
+msgstr "När detta steg har registrerats krävs det tidigare steget."
+
+msgid "Where it comes from"
+msgstr "Var det kommer ifrån"
+
+msgid "Where the berries were harvested"
+msgstr "Var bären skördades"
+
+msgid "Where the event was done, e.g. the field parcel, packing house or store of the party of the step."
+msgstr "Var händelsen utfördes, t.ex. stegets aktörs skifte, packeri eller butik."
+
+msgid "Where were the strawberries of lot 260711MA picked, and which stores sold them?"
+msgstr "Var plockades jordgubbarna i parti 260711MA och vilka butiker sålde dem?"
+
+msgid "Which lots did not pass origin verification and why?"
+msgstr "Vilka partier klarade inte ursprungsverifieringen och varför?"
+
+msgid "Which product the event concerns. The products of the process are listed."
+msgstr "Vilken produkt händelsen gäller. Processens produkter listas."
+
+msgid "While origin is not verified, the consumer sees 'Origin data is being checked' instead of the verified badge."
+msgstr "Så länge ursprunget inte är verifierat ser konsumenten 'Ursprungsuppgifterna kontrolleras' i stället för verifieringsmärket."
+
+msgid "Wholesale / logistics"
+msgstr "Grossist / logistik"
+
+msgid "Wild berries from"
+msgstr "Vilda bär från"
+
+msgid "Within a step, the quantity leaving (e.g. sold and waste) may not exceed the quantity that came in."
+msgstr "Inom ett steg får den utgående mängden (t.ex. sålt och svinn) inte överstiga den inkomna mängden."
+
+msgid "Write a question."
+msgstr "Skriv en fråga."
+
+msgid "Write the area as GeoJSON or as coordinate pairs “latitude, longitude”, one point per line."
+msgstr "Skriv området som GeoJSON eller som koordinatpar ”latitud, longitud”, en punkt per rad."
+
+msgid "Wrong username or password."
+msgstr "Fel användarnamn eller lösenord."
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You can view the process but not change it."
+msgstr "Du kan visa processen men inte ändra den."
+
+msgid "You see the whole journey of a lot you have handled. Commercial references of other parties are hidden."
+msgstr "Du ser hela resan för ett parti du har hanterat. Andra aktörers kommersiella referenser är dolda."
+
+msgid "Your party is inactive. New events cannot be recorded."
+msgstr "Din aktör är inaktiv. Nya händelser kan inte registreras."
+
+msgid "Your role has no access to the EPCIS monitor"
+msgstr "Din roll har inte åtkomst till EPCIS-monitorn"
+
+msgid "Your role has no access to the berry passports"
+msgstr "Din roll har inte åtkomst till bärpassen"
+
+msgid "Your role has no menu items or it has been marked inactive. Ask an administrator to give your user an active role."
+msgstr "Din roll har inga menyer eller har markerats som inaktiv. Be en administratör ge din användare en aktiv roll."
+
+msgid "Your session has expired. Log in again and record the event once more."
+msgstr "Sessionen har gått ut. Logga in igen och gör registreringen på nytt."
+
+msgid "Your user is not linked to a party."
+msgstr "Din användare är inte kopplad till en aktör."
+
+msgid "a single event as JSON-LD"
+msgstr "en enskild händelse som JSON-LD"
+
+msgid "address of its system"
+msgstr "adressen till dess system"
+
+msgid "address of this system"
+msgstr "det här systemets adress"
+
+msgid "all locations of the parties"
+msgstr "aktörernas alla platser"
+
+msgid "any"
+msgstr "vilken som helst"
+
+msgid "best before"
+msgstr "bäst före"
+
+msgid "business step and disposition against CBV 2.0"
+msgstr "affärssteg och status mot CBV 2.0"
+
+msgid "capture job status"
+msgstr "registreringsjobbets status"
+
+msgid "case"
+msgstr "kartong"
+
+msgid "cases"
+msgstr "kartonger"
+
+msgid "chain overview and season totals"
+msgstr "översikt över kedjan och säsongens totaler"
+
+msgid "checks from"
+msgstr "kontroller av"
+
+msgid "consumer scans"
+msgstr "konsumentskanningar"
+
+msgid "corners"
+msgstr "hörn"
+
+msgid "created automatically"
+msgstr "skapas automatiskt"
+
+msgid "days"
+msgstr "dagar"
+
+msgid "duplicates by eventID (idempotent capture)"
+msgstr "dubbletter via eventID (idempotent registrering)"
+
+msgid "e.g. carrier (letters, digits and hyphens)"
+msgstr "t.ex. transportor (bokstäver, siffror och bindestreck)"
+
+msgid "e.g. parcel number"
+msgstr "t.ex. skiftesnummer"
+
+msgid "event type, action, eventTime and time zone"
+msgstr "händelsetyp, action, eventTime och tidszon"
+
+msgid "events"
+msgstr "händelser"
+
+msgid "fresh"
+msgstr "färsk"
+
+msgid "from another system"
+msgstr "från ett annat system"
+
+msgid "from the process step"
+msgstr "från processteget"
+
+msgid "frozen"
+msgstr "fryst"
+
+msgid "full trace of a lot from harvest to store"
+msgstr "fullständig spårning av ett parti från skörd till butik"
+
+msgid "hidden"
+msgstr "dold"
+
+msgid "input"
+msgstr "insats"
+
+msgid "kept at %(a)s…%(b)s °C"
+msgstr "förvarad vid %(a)s…%(b)s °C"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "logistic units (SSCC)"
+msgstr "logistiska enheter (SSCC)"
+
+msgid "lot"
+msgstr "parti"
+
+msgid "lots and their verification status"
+msgstr "partier och deras verifieringsstatus"
+
+msgid "master data"
+msgstr "grunddata"
+
+msgid "mean"
+msgstr "medel"
+
+msgid "missing: add a field"
+msgstr "saknas: lägg till ett fält"
+
+msgid "models"
+msgstr "modeller"
+
+msgid "not limited to the user's own party (authority, administrator)"
+msgstr "inte begränsad till användarens egen aktör (myndighet, administratör)"
+
+msgid "one event"
+msgstr "en händelse"
+
+msgid "output"
+msgstr "utfall"
+
+msgid "packed"
+msgstr "packad"
+
+msgid "pallet"
+msgstr "pall"
+
+msgid "pcs"
+msgstr "st"
+
+msgid "pickers"
+msgstr "plockare"
+
+msgid "query (JSON-LD, or XML with Accept: application/xml)"
+msgstr "fråga (JSON-LD, eller XML med Accept: application/xml)"
+
+msgid "read point and business location GLN against the party registry"
+msgstr "läspunktens och affärsplatsens GLN mot aktörsregistret"
+
+msgid "received from"
+msgstr "mottaget från"
+
+msgid "required"
+msgstr "obligatorisk"
+
+msgid "revoked"
+msgstr "återkallad"
+
+msgid "roll cage"
+msgstr "rullbur"
+
+msgid "saved, encrypted"
+msgstr "sparad, krypterad"
+
+msgid "scans"
+msgstr "skanningar"
+
+msgid "sections"
+msgstr "avsnitt"
+
+msgid "sensor data against the cold chain limits"
+msgstr "sensordata mot kylkedjans gränser"
+
+msgid "sent to"
+msgstr "skickat till"
+
+msgid "shelf life"
+msgstr "hållbarhet"
+
+msgid "single event"
+msgstr "enskild händelse"
+
+msgid "steps"
+msgstr "steg"
+
+msgid "updates automatically"
+msgstr "uppdateras automatiskt"
+
+msgid "vocabularies"
+msgstr "vokabulärer"
+
+msgid "written by this screen"
+msgstr "vyn registrerar"
+
+msgid "°C"
+msgstr "°C"
+
+msgid "–"
+msgstr "–"

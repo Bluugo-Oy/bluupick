@@ -1,0 +1,19 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-sliders" %} {% translate "AI settings" %}</h1>
+<div class="sub">{% translate "The connection of the AI assistant to Claude: the API key, the model and the effort level. The key is stored encrypted in the database; a key set as ANTHROPIC_API_KEY in the .env file takes precedence." %}</div>{% endblock %}
+{% block content %}
+<section class="card" style="max-width:640px">
+  <div class="card-h"><h2 style="margin:0">{% icon "fa-wand-magic-sparkles" %} {% translate "AI assistant" %}</h2><span class="spacer"></span>
+    {% if configured %}<span class="pill st-ok">{% icon "fa-check" %} {% translate "Connected" %}</span>{% else %}<span class="pill st-warn">{% icon "fa-plug-circle-xmark" %} {% translate "Not connected" %}</span>{% endif %}</div>
+  <form method="post" action="{% url 'assistant:settings' %}" class="grid">{% csrf_token %}
+    <label class="muted small">{% translate "Claude API key" %} {% if configured %}<span class="pill st-ok">{% icon "fa-check" %} {% if from_env %}.env{% else %}{% translate "saved, encrypted" %}{% endif %}</span>{% endif %}</label>
+    <input type="password" name="key" placeholder="sk-ant-…" autocomplete="off">
+    <label class="muted small">{% translate "Model" %}</label><input type="text" name="model" value="{{ s.model }}">
+    <label class="muted small">{% translate "Effort" %}</label><select name="effort">
+      <option value="low" {% if s.effort == "low" %}selected{% endif %}>low</option><option value="medium" {% if s.effort == "medium" %}selected{% endif %}>medium</option><option value="high" {% if s.effort == "high" %}selected{% endif %}>high</option></select>
+    <div class="toolbar"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button>{% if configured and not from_env %}<button class="btn ghost" name="clear" value="1">{% translate "Remove key" %}</button>{% endif %}
+      <span class="spacer"></span><a class="btn ghost" href="{% url 'assistant:page' %}">{% icon "fa-wand-magic-sparkles" %} {% translate "AI assistant" %}</a></div>
+  </form>
+</section>
+{% endblock %}

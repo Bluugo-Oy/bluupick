@@ -1,0 +1,2845 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(a)s is found in the chain before %(b)s."
+msgstr "%(a)s löytyy ketjusta ennen vaihetta %(b)s."
+
+msgid "%(a)s is not on the route of this lot."
+msgstr "%(a)s ei ole tämän erän reitillä."
+
+msgid "%(b)s is recorded but %(a)s is missing from the chain."
+msgstr "%(b)s on kirjattu, mutta %(a)s puuttuu ketjusta."
+
+msgid "%(c)s certificate of the producer is valid."
+msgstr "Tuottajan %(c)s-sertifikaatti on voimassa."
+
+msgid "%(f)s is required."
+msgstr "%(f)s on pakollinen."
+
+msgid "%(f)s must be a number."
+msgstr "%(f)s pitää olla luku."
+
+msgid "%(n)s deleted."
+msgstr "%(n)s poistettu."
+
+msgid "%(n)s event"
+msgid_plural "%(n)s events"
+msgstr[0] "%(n)s tapahtuma"
+msgstr[1] "%(n)s tapahtumaa"
+
+msgid "%(n)s events come from a location that is not in the GLN registry."
+msgstr "%(n)s tapahtumaa tulee sijainnista, joka ei ole GLN-rekisterissä."
+
+msgid "%(n)s events have changed after capture."
+msgstr "%(n)s tapahtumaa on muuttunut kirjauksen jälkeen."
+
+msgid "%(n)s has traceability data and cannot be deleted. Mark it inactive instead."
+msgstr "Tuotteella %(n)s on jäljitysdataa, eikä sitä voi poistaa. Merkitse se sen sijaan ei aktiiviseksi."
+
+msgid "%(n)s has traceability data or products and cannot be deleted. Mark it inactive instead."
+msgstr "Toimijalla %(n)s on jäljitysdataa tai tuotteita, eikä sitä voi poistaa. Merkitse se sen sijaan ei aktiiviseksi."
+
+msgid "%(n)s has traceability data or users and cannot be deleted. Mark it inactive instead."
+msgstr "Kohteella %(n)s on jäljitysdataa tai käyttäjiä, eikä sitä voi poistaa. Merkitse se ei aktiiviseksi."
+
+msgid "%(n)s has users, mobile screens or recorded events and cannot be deleted. Mark it inactive instead."
+msgstr "Roolilla %(n)s on käyttäjiä, mobiilinäyttöjä tai kirjattuja tapahtumia, eikä sitä voi poistaa. Merkitse se sen sijaan ei aktiiviseksi."
+
+msgid "%(n)s inactive role is shown dimmed."
+msgid_plural "%(n)s inactive roles are shown dimmed."
+msgstr[0] "%(n)s ei aktiivinen rooli näkyy himmennettynä."
+msgstr[1] "%(n)s ei aktiivista roolia näkyy himmennettyinä."
+
+msgid "%(n)s is active."
+msgstr "%(n)s on aktiivinen."
+
+msgid "%(n)s is marked inactive."
+msgstr "%(n)s on merkitty ei aktiiviseksi."
+
+msgid "%(n)s location has no point or area and is not on the map."
+msgid_plural "%(n)s locations have no point or area and are not on the map."
+msgstr[0] "%(n)s sijainnilla ei ole pistettä eikä aluetta, eikä se näy kartalla."
+msgstr[1] "%(n)s sijainnilla ei ole pistettä eikä aluetta, eivätkä ne näy kartalla."
+
+msgid "%(n)s location on the map"
+msgid_plural "%(n)s locations on the map"
+msgstr[0] "%(n)s sijainti kartalla"
+msgstr[1] "%(n)s sijaintia kartalla"
+
+msgid "%(n)s packages of %(g)s g is more than the %(kg)s kg harvested."
+msgstr "%(n)s pakkausta à %(g)s g on enemmän kuin korjatut %(kg)s kg."
+
+msgid "%(n)s row"
+msgid_plural "%(n)s rows"
+msgstr[0] "%(n)s rivi"
+msgstr[1] "%(n)s riviä"
+
+msgid "%(n)s sensor reports, all within the %(l)s °C limit."
+msgstr "%(n)s anturiraporttia, kaikki %(l)s °C:n rajan sisällä."
+
+msgid "%(n)s shipped logistic units (SSCC) are waiting for the receiving record."
+msgstr "%(n)s lähetettyä kuljetusyksikköä (SSCC) odottaa vastaanottokirjausta."
+
+msgid "%(o)s of %(i)s units accounted for."
+msgstr "%(o)s / %(i)s yksikköä selvitetty."
+
+msgid "%(o)s units leave the step but only %(i)s came in."
+msgstr "Vaiheesta lähtee %(o)s yksikköä, mutta sisään tuli vain %(i)s."
+
+msgid "%(p)s is inactive and cannot be recorded."
+msgstr "%(p)s ei ole aktiivinen, eikä sitä voi kirjata."
+
+msgid "%(s)s: sent to %(p)s, which is not a next step of the process."
+msgstr "%(s)s: lähetetty toimijalle %(p)s, joka ei ole prosessin seuraava vaihe."
+
+msgid "%(u)s was sent to %(a)s but received by %(b)s."
+msgstr "%(u)s lähetettiin toimijalle %(a)s, mutta sen vastaanotti %(b)s."
+
+msgid "%(x)s has EPCIS events in this process and cannot be removed. Delete the events in the EPCIS monitor first."
+msgstr "Kohteella %(x)s on EPCIS-sanomia tässä prosessissa, eikä sitä voi poistaa. Poista sanomat ensin EPCIS-monitorista."
+
+msgid "A connection is a party, the address of its Bluupick system and the token that system created for your party. When you connect, the other system creates the return connection automatically. After every recorded event, the chain of the lots the party has handled is sent to it, and its own events come back the same way."
+msgstr "Yhteys on toimija, sen Bluupick-järjestelmän osoite ja token, jonka se järjestelmä on luonut sinun toimijallesi. Kun yhdistät, toinen järjestelmä luo vastayhteyden automaattisesti. Jokaisen kirjauksen jälkeen sille lähetetään sen käsittelemien erien ketju, ja sen omat tapahtumat tulevat takaisin samaa tietä."
+
+msgid "A coordinate is outside the allowed range (latitude −90…90, longitude −180…180)."
+msgstr "Koordinaatti on sallitun alueen ulkopuolella (leveysaste −90…90, pituusaste −180…180)."
+
+msgid "A harvest event lacks the harvest date or a registered producer GLN."
+msgstr "Sadonkorjuutapahtumasta puuttuu korjuupäivä tai rekisteröity tuottajan GLN."
+
+msgid "A location always belongs to one party, and a party can have many locations, for example a grower's field parcels. Each location is identified by its own GLN (AI 414) or by the party's GLN plus an extension (AI 254). Incoming EPCIS events are linked to the location and its party through this identifier, so it cannot be changed once the location has events."
+msgstr "Sijainti kuuluu aina yhdelle toimijalle, ja toimijalla voi olla monta sijaintia, esimerkiksi viljelijän peltolohkot. Sijainti tunnistetaan omalla GLN:llä (AI 414) tai toimijan GLN:llä ja laajennuksella (AI 254). Saapuvat EPCIS-tapahtumat kytketään sijaintiin ja sen toimijaan tällä tunnisteella, joten sitä ei voi muuttaa, kun sijainnilla on tapahtumia."
+
+msgid "A location is active or inactive. An inactive location is no longer offered in new records, but its history stays. A location that has events or users cannot be deleted, only marked inactive."
+msgstr "Sijainti on aktiivinen tai ei aktiivinen. Ei aktiivista sijaintia ei enää tarjota uusiin kirjauksiin, mutta sen historia säilyy. Sijaintia, jolla on tapahtumia tai käyttäjiä, ei voi poistaa, vain merkitä ei aktiiviseksi."
+
+msgid "A party is active or inactive. An inactive party is no longer offered in new records, but its history stays. A party that has traceability data or products cannot be deleted, only marked inactive."
+msgstr "Toimija on aktiivinen tai ei aktiivinen. Ei aktiivista toimijaa ei enää tarjota uusiin kirjauksiin, mutta sen historia säilyy. Toimijaa, jolla on jäljitysdataa tai tuotteita, ei voi poistaa, vaan sen voi vain merkitä ei aktiiviseksi."
+
+msgid "A party is identified by its GLN (AI 417). Incoming EPCIS events are linked to the party through the GLN of their location, so the GLN cannot be changed once the party has events."
+msgstr "Toimija tunnistetaan GLN-tunnuksestaan (AI 417). Saapuvat EPCIS-tapahtumat kytketään toimijaan sijaintinsa GLN:n kautta, joten GLN:ää ei voi muuttaa, kun toimijalla on tapahtumia."
+
+msgid "A point of the area is not a coordinate pair."
+msgstr "Alueen piste ei ole koordinaattipari."
+
+msgid "A process ties together its parties, their products, the steps and the checks. It is in use as soon as it is saved: when an EPCIS event about a product of the process comes from one of its parties, the process updates automatically."
+msgstr "Prosessi kokoaa yhteen toimijat, niiden tuotteet, vaiheet ja tarkistukset. Se on käytössä heti tallennuksen jälkeen: kun prosessin toimijalta tulee EPCIS-sanoma prosessin tuotteesta, prosessi päivittyy automaattisesti."
+
+msgid "A product is active or inactive. An inactive product is no longer offered in new records, but its lots and history stay. A product that has events, consumer scans or a higher packaging level cannot be deleted, only marked inactive. Deleting removes the product from its processes."
+msgstr "Tuote on aktiivinen tai ei aktiivinen. Ei aktiivista tuotetta ei tarjota uusiin kirjauksiin, mutta sen erät ja historia säilyvät. Tuotetta, jolla on tapahtumia, kuluttajaskannauksia tai ylempi pakkaustaso, ei voi poistaa, vain merkitä ei aktiiviseksi. Poisto poistaa tuotteen myös prosesseista."
+
+msgid "A product is identified by its GTIN. Lots and events refer to the GTIN, so it cannot be changed once the product has events."
+msgstr "Tuote tunnistetaan GTIN-tunnuksestaan. Erät ja tapahtumat viittaavat GTIN:iin, joten sitä ei voi muuttaa, kun tuotteella on tapahtumia."
+
+msgid "A role gives its users the menus ticked below. The code is used in links and in the mobile screen builder, so it cannot be changed after the role is created."
+msgstr "Rooli antaa käyttäjilleen alla valitut valikot. Koodia käytetään linkeissä ja mobiilinäyttöjen rakentajassa, joten sitä ei voi muuttaa roolin luonnin jälkeen."
+
+msgid "A role is active or inactive. An inactive role cannot be chosen for a user, its menus are not in force and its mobile screens are not offered; users who already have the role keep it until an administrator changes it. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive."
+msgstr "Rooli on aktiivinen tai ei aktiivinen. Ei aktiivista roolia ei voi valita käyttäjälle, sen valikot eivät ole voimassa eikä sen mobiilinäyttöjä tarjota; käyttäjät, joilla rooli jo on, säilyttävät sen kunnes pääkäyttäjä vaihtaa sen. Roolia, jolla on käyttäjiä, mobiilinäyttöjä tai kirjattuja tapahtumia, ei voi poistaa, vain merkitä ei aktiiviseksi."
+
+msgid "A row with EPCIS events in this process cannot be removed. Delete the events in the EPCIS monitor first."
+msgstr "Riviä, jolla on EPCIS-sanomia tässä prosessissa, ei voi poistaa. Poista sanomat ensin EPCIS-monitorista."
+
+msgid "A user can have several parties and locations. The user sees the products and data of those parties, the whole process of every process model where one of the parties participates, and records events only at the locations of those parties. The main user sees and changes everything."
+msgstr "Käyttäjällä voi olla useita toimijoita ja sijainteja. Käyttäjä näkee näiden toimijoiden tuotteet ja tiedot, koko prosessin jokaisesta prosessimallista, jossa jokin toimijoista on osallisena, ja kirjaa tapahtumia vain toimijoidensa sijainneista. Pääkäyttäjä näkee ja muuttaa kaikkea."
+
+msgid "AI assistant"
+msgstr "AI-apuri"
+
+msgid "AI settings"
+msgstr "AI-asetukset"
+
+msgid "AI settings saved."
+msgstr "AI-asetukset tallennettu."
+
+msgid "Accepting"
+msgstr "Hyväksyntä"
+
+msgid "Action"
+msgstr "Toiminto (action)"
+
+msgid "Active"
+msgstr "Aktiivinen"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "Add a lot data field…"
+msgstr "Lisää erätietokenttä…"
+
+msgid "Add check"
+msgstr "Lisää tarkistus"
+
+msgid "Add row"
+msgstr "Lisää rivi"
+
+msgid "Add step"
+msgstr "Lisää vaihe"
+
+msgid "Add the fields of the step"
+msgstr "Lisää vaiheen kentät"
+
+msgid "Address"
+msgstr "Osoite"
+
+msgid "Address of this system"
+msgstr "Tämän järjestelmän osoite"
+
+msgid "Address of this system as the other system sees it"
+msgstr "Tämän järjestelmän osoite toisen järjestelmän näkökulmasta"
+
+msgid "Administration"
+msgstr "Ylläpito"
+
+msgid "Aggregation event"
+msgstr "Koostetapahtuma"
+
+msgid "All %(n)s lot-creating events of the step contain %(f)s."
+msgstr "Vaiheen kaikissa %(n)s erän luovassa tapahtumassa on %(f)s."
+
+msgid "All %(n)s shipments went to a next step of the process and were received by the receiver."
+msgstr "Kaikki %(n)s lähetystä menivät prosessin seuraavaan vaiheeseen ja vastaanottaja otti ne vastaan."
+
+msgid "All business steps"
+msgstr "Kaikki liiketoimintavaiheet"
+
+msgid "All channels"
+msgstr "Kaikki kanavat"
+
+msgid "All event types"
+msgstr "Kaikki tapahtumatyypit"
+
+msgid "All levels"
+msgstr "Kaikki tasot"
+
+msgid "All locations that have a point (latitude and longitude) or an area. An area, such as a field parcel, is drawn as a polygon and a point as a circle in the colour of the party's stage. Click a location to see its party, identifier and links. The filters above limit the map like the table."
+msgstr "Kaikki sijainnit, joille on annettu piste (leveys- ja pituusaste) tai alue. Alue, kuten peltolohko, piirretään monikulmiona ja piste ympyränä toimijan ketjuvaiheen värillä. Napsauta sijaintia nähdäksesi sen toimijan, tunnisteen ja linkit. Yllä olevat suodattimet rajaavat karttaa kuten taulukkoa."
+
+msgid "All parties"
+msgstr "Kaikki toimijat"
+
+msgid "All processes"
+msgstr "Kaikki prosessit"
+
+msgid "All products"
+msgstr "Kaikki tuotteet"
+
+msgid "All stages"
+msgstr "Kaikki vaiheet"
+
+msgid "All states"
+msgstr "Kaikki tilat"
+
+msgid "All steps and every route in one picture, drawn like the journey of a lot on the process page: a branch shows the alternatives side by side, and the branches join again."
+msgstr "Kaikki vaiheet ja reitit samassa kuvassa, piirrettynä kuten erän matka prosessisivulla: haara näyttää vaihtoehdot rinnakkain, ja haarat yhtyvät taas."
+
+msgid "All types"
+msgstr "Kaikki tyypit"
+
+msgid "An administrator can add a Claude API key under Administration > AI settings, or set ANTHROPIC_API_KEY in the .env file."
+msgstr "Pääkäyttäjä voi lisätä Clauden API-avaimen kohdassa Ylläpito > AI-asetukset tai asettaa ANTHROPIC_API_KEY .env-tiedostoon."
+
+msgid "An area needs at least three different points."
+msgstr "Alueessa pitää olla vähintään kolme eri pistettä."
+
+msgid "An event belongs to the first step whose party, business step and event type it matches."
+msgstr "Tapahtuma kuuluu ensimmäiseen vaiheeseen, jonka toimijaa, liiketoimintavaihetta ja tapahtumatyyppiä se vastaa."
+
+msgid "Another location already has this GLN and extension."
+msgstr "Toisella sijainnilla on jo tämä GLN ja laajennus."
+
+msgid "Another party already has this GLN."
+msgstr "Toisella toimijalla on jo tämä GLN."
+
+msgid "Another product already has this GTIN."
+msgstr "Toisella tuotteella on jo tämä GTIN."
+
+msgid "Another role already has this code."
+msgstr "Toisella roolilla on jo tämä koodi."
+
+msgid "Any"
+msgstr "Mikä tahansa"
+
+msgid "Any business step"
+msgstr "Mikä tahansa liiketoimintavaihe"
+
+msgid "Any participating party"
+msgstr "Kuka tahansa osallinen"
+
+msgid "Are you sure you want to delete this event? It is removed from this system and the processes are recalculated without it. This cannot be undone."
+msgstr "Haluatko varmasti poistaa tämän tapahtuman? Se poistetaan tästä järjestelmästä ja prosessit lasketaan uudelleen ilman sitä. Poistoa ei voi perua."
+
+msgid "Are you sure? This deletes all %(n)s EPCIS events of the process of lot %(lot)s (harvest, packing, pallets, shipments, receipts and sales) and everything linked to them: the lot's recall and the passport scans."
+msgstr "Oletko varma? Tämä poistaa erän %(lot)s prosessin kaikki %(n)s EPCIS-sanomaa (sadonkorjuu, pakkaus, lavat, lähetykset, vastaanotot ja myynnit) ja niihin liittyvät tiedot: erän takaisinvedon ja passin skannaukset."
+
+msgid "Area"
+msgstr "Alue"
+
+msgid "Arriving"
+msgstr "Saapuminen"
+
+msgid "Ask about lots, pallets, parties…"
+msgstr "Kysy eristä, lavoista, toimijoista…"
+
+msgid "Ask in your own language. The assistant (Claude) reads the EPCIS events with your permissions only, traces lots, explains verification results and interprets GS1 codes. It never sees more than you do."
+msgstr "Kysy omalla kielelläsi. Apuri (Claude) lukee EPCIS-tapahtumia vain sinun oikeuksillasi, jäljittää eriä, selittää todentamisen tulokset ja tulkitsee GS1-koodeja. Se ei koskaan näe enempää kuin sinä."
+
+msgid "Ask the AI assistant"
+msgstr "Kysy AI-apurilta"
+
+msgid "Association event"
+msgstr "Liitostapahtuma"
+
+msgid "Attention"
+msgstr "Huomio"
+
+msgid "Attention = the lot gets a yellow note but remains verified. Not verified = the lot is not verified. Shown to the consumer = the result is shown on the berry passport."
+msgstr "Huomio = erä saa keltaisen huomautuksen, mutta pysyy todennettuna. Ei todennettu = erää ei todenneta. Näytetään kuluttajalle = tulos näkyy Marjapassissa."
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "Back"
+msgstr "Takaisin"
+
+msgid "Back to the portal"
+msgstr "Takaisin portaaliin"
+
+msgid "Base address"
+msgstr "Perusosoite"
+
+msgid "Berry passport"
+msgstr "Marjapassi"
+
+msgid "Berry passport saved."
+msgstr "Marjapassi tallennettu."
+
+msgid "Berry passports"
+msgstr "Marjapassit"
+
+msgid "Best before"
+msgstr "Parasta ennen"
+
+msgid "Best before date"
+msgstr "Parasta ennen -päiväys"
+
+msgid "Bill of lading"
+msgstr "Rahtikirja"
+
+msgid "Bluupick interfaces"
+msgstr "Bluupick-rajapinnat"
+
+msgid "Bluupick systems"
+msgstr "Bluupick-järjestelmät"
+
+msgid "Brand"
+msgstr "Tuotemerkki"
+
+msgid "Brand owner"
+msgstr "Tuotemerkin omistaja"
+
+msgid "Build the mobile screens of each role by dragging fields onto the phone. Every field writes to a defined part of the EPCIS event, so a screen made here always produces a valid standard event."
+msgstr "Rakenna kunkin roolin mobiilinäytöt raahaamalla kenttiä puhelimeen. Jokainen kenttä kirjoittaa määriteltyyn EPCIS-tapahtuman osaan, joten täällä tehty näyttö tuottaa aina kelvollisen standarditapahtuman."
+
+msgid "Bulk (kg)"
+msgstr "Irto (kg)"
+
+msgid "Bulk, by weight"
+msgstr "Irto, painon mukaan"
+
+msgid "Business ID"
+msgstr "Y-tunnus"
+
+msgid "Business document"
+msgstr "Liiketoiminta-asiakirja"
+
+msgid "Business location"
+msgstr "Liiketoimintasijainti"
+
+msgid "Business step"
+msgstr "Liiketoimintavaihe"
+
+msgid "Buying station"
+msgstr "Ostopiste"
+
+msgid "Camera scanning is not supported in this browser. Type the code instead."
+msgstr "Tämä selain ei tue kameraskannausta. Kirjoita koodi käsin."
+
+msgid "Cannot be deleted: the location has events or users. It can only be marked inactive."
+msgstr "Ei voi poistaa: sijainnilla on tapahtumia tai käyttäjiä. Sen voi vain merkitä ei aktiiviseksi."
+
+msgid "Cannot be deleted: the party has traceability data or products. It can only be marked inactive."
+msgstr "Ei voi poistaa: toimijalla on jäljitysdataa tai tuotteita. Sen voi vain merkitä ei aktiiviseksi."
+
+msgid "Cannot be deleted: the product has traceability data. It can only be marked inactive."
+msgstr "Ei voi poistaa: tuotteella on jäljitysdataa. Sen voi vain merkitä ei aktiiviseksi."
+
+msgid "Cannot be deleted: the role has users, mobile screens or recorded events. It can only be marked inactive."
+msgstr "Ei voi poistaa: roolilla on käyttäjiä, mobiilinäyttöjä tai kirjattuja tapahtumia. Sen voi vain merkitä ei aktiiviseksi."
+
+msgid "Capture and query events with the standard REST interface"
+msgstr "Tapahtumien kirjaus ja haku standardilla REST-rajapinnalla"
+
+msgid "Capture events"
+msgstr "Kirjaa tapahtumia"
+
+msgid "Captured"
+msgstr "Kirjattu"
+
+msgid "Case"
+msgstr "Laatikko"
+
+msgid "Certificate (empty = from the product)"
+msgstr "Sertifikaatti (tyhjä = tuotteelta)"
+
+msgid "Certificates"
+msgstr "Sertifikaatit"
+
+msgid "Certificates (comma separated)"
+msgstr "Sertifikaatit (pilkulla eroteltuina)"
+
+msgid "Certification"
+msgstr "Sertifiointi"
+
+msgid "Change the values and press Update message. The technical name tells where the value goes in the EPCIS event; the text below tells what to put in it."
+msgstr "Muuta arvoja ja paina Päivitä sanoma. Tekninen nimi kertoo, mihin arvo menee EPCIS-tapahtumassa; alla oleva teksti kertoo, mitä kenttään laitetaan."
+
+msgid "Channel"
+msgstr "Kanava"
+
+msgid "Checks"
+msgstr "Tarkistukset"
+
+msgid "Checks are run on every lot of the process. Each check is independent of the product: choose the check, then fill in its fields. The info button of a check tells what each field means."
+msgstr "Tarkistukset ajetaan prosessin jokaiselle erälle. Tarkistukset eivät riipu tuotteesta: valitse tarkistus ja täytä sen kentät. Tarkistuksen info-painike kertoo, mitä kukin kenttä tarkoittaa."
+
+msgid "Choose a check from the list and press Add check. Then fill in its fields: the text under each field tells what to write there. An empty field uses the default."
+msgstr "Valitse tarkistus listasta ja paina Lisää tarkistus. Täytä sitten sen kentät: kentän alla oleva teksti kertoo, mitä siihen kirjoitetaan. Tyhjä kenttä käyttää oletusta."
+
+msgid "Choose a lot to see exactly what the consumer sees for it. The berry passport is generated from the EPCIS events; you choose which sections are shown."
+msgstr "Valitse erä nähdäksesi täsmälleen, mitä kuluttaja siitä näkee. Marjapassi muodostetaan EPCIS-tapahtumista; sinä valitset näytettävät osiot."
+
+msgid "Choose a party"
+msgstr "Valitse toimija"
+
+msgid "Choose a process model"
+msgstr "Valitse prosessimalli"
+
+msgid "Choose a process model and one of its steps. The example shows how the event of that step is recorded in EPCIS 2.0 with the real identifiers of this system: the GLN and location of the party of the step, the business step, the product GTIN with an example lot, and an SSCC formed from the party's GS1 company prefix. When shipping, the receiver is the party of the next step; when receiving, the sender is the party of the previous step. Use the example as it is or as a model for your own system."
+msgstr "Valitse prosessimalli ja sen vaihe. Esimerkki näyttää, miten vaiheen tapahtuma kirjataan EPCIS 2.0:lla tämän järjestelmän oikeilla tunnisteilla: vaiheen toimijan GLN ja sijainti, liiketoimintavaihe, tuotteen GTIN esimerkkierällä sekä toimijan GS1-yritystunnuksesta muodostettu SSCC. Lähetyksessä vastaanottaja on seuraavan vaiheen toimija, vastaanotossa lähettäjä edellisen vaiheen toimija. Käytä esimerkkiä sellaisenaan tai mallina omalle järjestelmällesi."
+
+msgid "Choose a product."
+msgstr "Valitse tuote."
+
+msgid "Choose a step"
+msgstr "Valitse vaihe"
+
+msgid "Choose a user…"
+msgstr "Valitse käyttäjä…"
+
+msgid "Choose an icon"
+msgstr "Valitse ikoni"
+
+msgid "Choose from the list the lot data (ILMD) fields that the events creating a lot must contain."
+msgstr "Valitse listasta erätietokentät (ILMD), jotka erän luovissa tapahtumissa pitää olla."
+
+msgid "Choose from the list the lot data fields the harvest event must contain."
+msgstr "Valitse listasta erätietokentät, jotka sadonkorjuutapahtumassa pitää olla."
+
+msgid "Choose several when the route branches, e.g. from the wholesaler to a terminal or straight to a store. Several steps can lead to the same step, where the branches join. The route of each lot comes from the receiver of its shipments."
+msgstr "Valitse useampi, kun reitti haarautuu, esim. tukusta terminaaliin tai suoraan kauppaan. Samaan vaiheeseen voi tulla useasta vaiheesta, jolloin haarat yhtyvät. Kunkin erän reitti päätellään sen lähetysten vastaanottajasta."
+
+msgid "Choose the brand owner."
+msgstr "Valitse tuotemerkin omistaja."
+
+msgid "Choose the participating parties and their products, then the steps and checks. An event belongs to the process when its product is in the process and it was recorded by a participating party. If a product or party is removed, later events are still stored, but the EPCIS monitor shows that the target was not found."
+msgstr "Valitse osalliset toimijat ja niiden tuotteet, sitten vaiheet ja tarkistukset. Tapahtuma kuuluu prosessiin, kun sen tuote on prosessissa ja sen on kirjannut osallinen toimija. Jos tuote tai toimija poistetaan, myöhemmät tapahtumat tallennetaan silti, mutta EPCIS-monitori kertoo, ettei kohdetta löytynyt."
+
+msgid "Choose the parties of the user and, under each party, the locations where the user works. If no location is chosen for a party, all its locations are the user's. The user sees only the products and data of these parties and records events only at their locations."
+msgstr "Valitse käyttäjän toimijat ja kunkin toimijan alta sijainnit, joissa käyttäjä työskentelee. Jos toimijalle ei valita sijaintia, kaikki sen sijainnit ovat käyttäjän. Käyttäjä näkee vain näiden toimijoiden tuotteet ja tiedot ja kirjaa tapahtumia vain niiden sijainneista."
+
+msgid "Choose the party and enter the address and token of its system"
+msgstr "Valitse toimija ja anna sen järjestelmän osoite ja token"
+
+msgid "Choose the party of the step in the process model first."
+msgstr "Valitse ensin vaiheen toimija prosessimallissa."
+
+msgid "Choose the party the location belongs to and give it a name in each language. Use either a GLN of its own for the location, or the party's GLN with an extension such as a field parcel number. The extension is free text up to 20 characters."
+msgstr "Valitse toimija, jolle sijainti kuuluu, ja anna sille nimi kaikilla kielillä. Käytä sijainnille joko omaa GLN:ää tai toimijan GLN:ää ja laajennusta, esimerkiksi peltolohkon numeroa. Laajennus on vapaata tekstiä, enintään 20 merkkiä."
+
+msgid "Choose the party."
+msgstr "Valitse toimija."
+
+msgid "Choose…"
+msgstr "Valitse…"
+
+msgid "City"
+msgstr "Kaupunki"
+
+msgid "Claimed certificate"
+msgstr "Ilmoitettu sertifikaatti"
+
+msgid "Claude API key"
+msgstr "Clauden API-avain"
+
+msgid "Clear"
+msgstr "Tyhjennä"
+
+msgid "Clear area"
+msgstr "Tyhjennä alue"
+
+msgid "Click the map to add the corners of the area in order. Drag a corner to move it."
+msgstr "Napsauta karttaa lisätäksesi alueen kulmat järjestyksessä. Siirrä kulmaa vetämällä."
+
+msgid "Click to choose the icon of the step from all icons."
+msgstr "Napsauta ja valitse vaiheen ikoni kaikista ikoneista."
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Code"
+msgstr "Koodi"
+
+msgid "Code is required."
+msgstr "Koodi vaaditaan."
+
+msgid "Cold chain"
+msgstr "Kylmäketju"
+
+msgid "Cold chain alert"
+msgstr "Kylmäketjuhälytys"
+
+msgid "Cold chain alerts"
+msgstr "Kylmäketjuhälytykset"
+
+msgid "Cold store"
+msgstr "Kylmävarasto"
+
+msgid "Colour"
+msgstr "Väri"
+
+msgid "Commercial references of another party are hidden (business confidentiality)."
+msgstr "Toisen toimijan kaupalliset viitteet on piilotettu (liikesalaisuus)."
+
+msgid "Commercial references of other parties are hidden; internal processes never leave the system"
+msgstr "Muiden toimijoiden kaupalliset viitteet peitetään; sisäiset prosessit eivät koskaan lähde järjestelmästä"
+
+msgid "Commissioning (harvest, creation)"
+msgstr "Käyttöönotto (sadonkorjuu, luonti)"
+
+msgid "Conformant"
+msgstr "Vaatimustenmukainen"
+
+msgid "Connect"
+msgstr "Yhdistä"
+
+msgid "Connected"
+msgstr "Kytketty"
+
+msgid "Connected Bluupick systems"
+msgstr "Yhdistetyt Bluupick-järjestelmät"
+
+msgid "Connected to %(party)s. The other system created the return connection automatically."
+msgstr "Yhdistetty: %(party)s. Toinen järjestelmä loi vastayhteyden automaattisesti."
+
+msgid "Connection saved, but the other system did not answer: %(err)s"
+msgstr "Yhteys tallennettu, mutta toinen järjestelmä ei vastannut: %(err)s"
+
+msgid "Consumer"
+msgstr "Kuluttaja"
+
+msgid "Consumer pack"
+msgstr "Kuluttajapakkaus"
+
+msgid "Consumer scans"
+msgstr "Kuluttajaskannaukset"
+
+msgid "Consumer unit"
+msgstr "Kuluttajapakkaus"
+
+msgid "Consumer view"
+msgstr "Kuluttajan näkymä"
+
+msgid "Consumers who scanned the pack"
+msgstr "Pakkauksen skannanneet kuluttajat"
+
+msgid "Container closed"
+msgstr "Kuormayksikkö suljettu"
+
+msgid "Container open"
+msgstr "Kuormayksikkö avattu"
+
+msgid "Contains"
+msgstr "Sisältää"
+
+msgid "Content has changed"
+msgstr "Sisältö on muuttunut"
+
+msgid "Contents"
+msgstr "Sisältö"
+
+msgid "Contents of the pallet: lot"
+msgstr "Lavan sisältö: erä"
+
+msgid "Contents of the pallet: product"
+msgstr "Lavan sisältö: tuote"
+
+msgid "Contents of the pallet: quantity"
+msgstr "Lavan sisältö: määrä"
+
+msgid "Country of origin"
+msgstr "Alkuperämaa"
+
+msgid "Create"
+msgstr "Luo"
+
+msgid "Create a role first in Roles and menus. Mobile screens belong to a role."
+msgstr "Luo ensin rooli kohdassa Roolit ja valikot. Mobiilinäytöt kuuluvat rooliin."
+
+msgid "Create a token for the party that connects to this system and give it the address and the token. A token acts only on behalf of its party: the other system receives the chains of the lots that party has handled, and commercial references of other parties are hidden."
+msgstr "Luo token toimijalle, joka yhdistää tähän järjestelmään, ja anna sille osoite ja token. Token toimii vain oman toimijansa puolesta: toinen järjestelmä saa sen toimijan käsittelemien erien ketjut, ja muiden toimijoiden kaupalliset viitteet peitetään."
+
+msgid "Create key"
+msgstr "Luo avain"
+
+msgid "Create the roles your chain needs and give each role its menus. A role is a Django group, and every menu item is its own permission. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive: an inactive role grants no menus and cannot be chosen for a user."
+msgstr "Luo ketjusi tarvitsemat roolit ja anna kullekin roolille sen valikot. Rooli on Django-ryhmä, ja jokainen valikon kohta on oma oikeutensa. Roolia, jolla on käyttäjiä, mobiilinäyttöjä tai kirjattuja tapahtumia, ei voi poistaa, vain merkitä ei aktiiviseksi: ei aktiivinen rooli ei anna valikoita eikä sitä voi valita käyttäjälle."
+
+msgid "Creating class instance"
+msgstr "Luokan ilmentymän luonti"
+
+msgid "Damaged"
+msgstr "Vaurioitunut"
+
+msgid "Data used"
+msgstr "Käytetyt tiedot"
+
+msgid "Date"
+msgstr "Päivämäärä"
+
+msgid "Days"
+msgstr "Päivää"
+
+msgid "Default colour"
+msgstr "Oletusväri"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Delete screen"
+msgstr "Poista näyttö"
+
+msgid "Delete the process of the lot"
+msgstr "Poista erän prosessi"
+
+msgid "Delete this location permanently?"
+msgstr "Poistetaanko sijainti pysyvästi?"
+
+msgid "Delete this party permanently?"
+msgstr "Poistetaanko toimija pysyvästi?"
+
+msgid "Delete this process? The recorded events are kept."
+msgstr "Poistetaanko prosessi? Kirjatut tapahtumat säilyvät."
+
+msgid "Delete this product permanently?"
+msgstr "Poistetaanko tuote pysyvästi?"
+
+msgid "Delete this role permanently?"
+msgstr "Poistetaanko rooli pysyvästi?"
+
+msgid "Delete this screen?"
+msgstr "Poistetaanko tämä näyttö?"
+
+msgid "Departing"
+msgstr "Lähtö"
+
+msgid "Description"
+msgstr "Kuvaus"
+
+msgid "Despatch advice"
+msgstr "Lähetysluettelo"
+
+msgid "Destroyed"
+msgstr "Hävitetty"
+
+msgid "Destroying"
+msgstr "Hävitys"
+
+msgid "Disposition"
+msgstr "Tila"
+
+msgid "Distribution centre"
+msgstr "Jakelukeskus"
+
+msgid "Document type"
+msgstr "Asiakirjan tyyppi"
+
+msgid "Drag a field onto the phone, or click it to add it to the end."
+msgstr "Raahaa kenttä puhelimeen tai napsauta lisätäksesi sen loppuun."
+
+msgid "Drag fields here"
+msgstr "Raahaa kentät tähän"
+
+msgid "Drag the step to change the order"
+msgstr "Raahaa vaihetta muuttaaksesi järjestystä"
+
+msgid "Draw on the map"
+msgstr "Piirrä kartalle"
+
+msgid "Draw the area on the map, or write it here: GeoJSON (Polygon or MultiPolygon) or coordinate pairs “latitude, longitude”, one corner per line. If the latitude and longitude are empty, the centre of the area is used."
+msgstr "Piirrä alue kartalle tai kirjoita se tähän: GeoJSON (Polygon tai MultiPolygon) tai koordinaattiparit ”leveysaste, pituusaste”, yksi kulma per rivi. Jos leveys- ja pituusaste ovat tyhjiä, käytetään alueen keskipistettä."
+
+msgid "EPCIS"
+msgstr "EPCIS"
+
+msgid "EPCIS 2.0 endpoints"
+msgstr "EPCIS 2.0 -päätepisteet"
+
+msgid "EPCIS event search (EPCIS 2.0 query)"
+msgstr "EPCIS-tapahtumahaku (EPCIS 2.0 -kysely)"
+
+msgid "EPCIS event this screen creates"
+msgstr "EPCIS-tapahtuma, jonka näyttö luo"
+
+msgid "EPCIS monitor"
+msgstr "EPCIS-monitori"
+
+msgid "EPCIS target"
+msgstr "EPCIS-kohde"
+
+msgid "EPCISDocument (JSON-LD or XML)"
+msgstr "EPCISDocument (JSON-LD tai XML)"
+
+msgid "Each party can have its own Bluupick system. Connect them by choosing the party and giving the address and token of its system. Events, master data and process models then move automatically upstream and downstream, and every system builds the process pictures from its own settings."
+msgstr "Jokaisella toimijalla voi olla oma Bluupick-järjestelmänsä. Yhdistä ne valitsemalla toimija ja antamalla sen järjestelmän osoite ja token. Tapahtumat, perustiedot ja prosessimallit liikkuvat sen jälkeen automaattisesti ylä- ja alavirtaan, ja jokainen järjestelmä rakentaa prosessikuvat omien asetustensa mukaan."
+
+msgid "Each role has a name in four languages, an icon, a colour and the process steps its users record (one role can have several). The counts show what has been done under the role: users assigned to it, mobile screens built for it and events recorded by its users. While any of these exist, the role can only be marked inactive."
+msgstr "Jokaisella roolilla on nimi neljällä kielellä, ikoni, väri ja prosessin vaiheet, jotka sen käyttäjät kirjaavat (roolilla voi olla monta). Lukumäärät kertovat, mitä roolin alla on tehty: sille annetut käyttäjät, sille rakennetut mobiilinäytöt ja sen käyttäjien kirjaamat tapahtumat. Kun jotain näistä on, roolin voi vain merkitä ei aktiiviseksi."
+
+msgid "Earlier limited by party stage"
+msgstr "Aiemmin rajattu toimijan vaiheella"
+
+msgid "Earlier several business steps"
+msgstr "Aiemmin useita liiketoimintavaiheita"
+
+msgid "Earlier step"
+msgstr "Aiempi vaihe"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Effort"
+msgstr "Työmäärä"
+
+msgid "Empty = the GLN of the party."
+msgstr "Tyhjä = toimijan GLN."
+
+msgid "Event integrity"
+msgstr "Tapahtumien eheys"
+
+msgid "Event time"
+msgstr "Tapahtuma-aika"
+
+msgid "Event type"
+msgstr "Tapahtumatyyppi"
+
+msgid "Event types (empty = all)"
+msgstr "Tapahtumatyypit (tyhjä = kaikki)"
+
+msgid "Events"
+msgstr "Tapahtumat"
+
+msgid "Events by process step"
+msgstr "Tapahtumat prosessin vaiheittain"
+
+msgid "Events in the monitor"
+msgstr "Tapahtumat monitorissa"
+
+msgid "Events outside the process model"
+msgstr "Prosessimallin ulkopuoliset tapahtumat"
+
+msgid "Events with these business steps take quantity out of the step, e.g. sold and destroyed."
+msgstr "Tapahtumat, joilla on nämä liiketoimintavaiheet, vievät määrää vaiheesta, esim. myyty ja hävitetty."
+
+msgid "Events with this business step bring quantity into the step, e.g. receiving into stock."
+msgstr "Tapahtumat, joilla on tämä liiketoimintavaihe, tuovat määrää vaiheeseen, esim. vastaanotto varastoon."
+
+msgid "Events, master data and process models – and the latest transfers"
+msgstr "Tapahtumat, perustiedot ja prosessimallit – sekä viimeisimmät siirrot"
+
+msgid "Events: the party's own events and the whole chain of the lots it has handled, upstream and downstream"
+msgstr "Tapahtumat: toimijan omat tapahtumat ja sen käsittelemien erien koko ketju ylä- ja alavirtaan"
+
+msgid "Every EPCIS 2.0 event from every party, newest first. Filter by party, stage, event type, business step, product or lot, or paste a scanned code (SSCC, GS1 Digital Link, element string). Click an event to see its content, objects and process."
+msgstr "Jokainen EPCIS 2.0 -tapahtuma kaikilta toimijoilta, uusin ensin. Suodata toimijan, vaiheen, tapahtumatyypin, liiketoimintavaiheen, tuotteen tai erän mukaan tai liitä skannattu koodi (SSCC, GS1 Digital Link, elementtijono). Napsauta tapahtumaa nähdäksesi sen sisällön, objektit ja prosessin."
+
+msgid "Every company in the chain records its steps in a shared GS1 standard (EPCIS). The information on this page is assembled from those records, and each record is protected against changes."
+msgstr "Jokainen ketjun yritys kirjaa vaiheensa yhteisellä GS1-standardilla (EPCIS). Tämän sivun tiedot on koottu noista kirjauksista, ja jokainen kirjaus on suojattu muutoksilta."
+
+msgid "Every event comes from a location registered in the GLN registry."
+msgstr "Jokainen tapahtuma tulee GLN-rekisteriin rekisteröidystä paikasta."
+
+msgid "Every event location resolves to a registered GLN (AI 414) and party (AI 417)."
+msgstr "Jokaisen tapahtuman sijainti löytyy rekisteröitynä GLN:nä (AI 414) ja toimijana (AI 417)."
+
+msgid "Every party is identified by its GLN as a party (AI 417) and every place by a GLN plus extension as a location (AI 414 + 254). An incoming EPCIS event is linked to its party through the GLN of its location."
+msgstr "Jokainen toimija tunnistetaan osapuolen GLN-tunnuksella (AI 417) ja jokainen paikka sijainnin GLN-tunnuksella ja laajennuksella (AI 414 + 254). Saapuva EPCIS-tapahtuma liitetään toimijaansa sijaintinsa GLN:n kautta."
+
+msgid "Every party records its own steps on a phone. Each screen creates a standard EPCIS 2.0 event at the party's own location, identified by its GLN."
+msgstr "Jokainen toimija kirjaa omat vaiheensa puhelimella. Jokainen näyttö luo standardin EPCIS 2.0 -tapahtuman toimijan omaan, GLN-tunnuksella tunnistettuun sijaintiin."
+
+msgid "Every shipment goes to the party of one of the next steps of the process, and every pallet is received by the party it was sent to. The route can branch and join; the route taken comes from the identifiers, not from time."
+msgstr "Jokainen lähetys menee jonkin prosessin seuraavan vaiheen toimijalle, ja jokaisen lavan vastaanottaa se, jolle se lähetettiin. Reitti voi haarautua ja yhtyä; kuljettu reitti päätellään tunnisteista, ei ajasta."
+
+msgid "Every shipped logistic unit (SSCC) has a receiving record. An open shipment is a state, not a deviation."
+msgstr "Jokaisella lähetetyllä kuljetusyksiköllä (SSCC) on vastaanottokirjaus. Avoin lähetys on tila, ei poikkeama."
+
+msgid "Every shipped pallet and roll cage (%(n)s SSCC) was received by the next party."
+msgstr "Seuraava toimija vastaanotti jokaisen lähetetyn lavan ja rullakon (%(n)s SSCC)."
+
+msgid "Example"
+msgstr "Esimerkki"
+
+msgid "Example EPCIS 1.2 XML"
+msgstr "Esimerkki EPCIS 1.2 XML"
+
+msgid "Example EPCIS 2.0 XML"
+msgstr "Esimerkki EPCIS 2.0 XML"
+
+msgid "Example JSON-LD"
+msgstr "Esimerkki JSON-LD"
+
+msgid "Example for a process step"
+msgstr "Esimerkki prosessin vaiheelle"
+
+msgid "Expired"
+msgstr "Vanhentunut"
+
+msgid "Expiry date"
+msgstr "Viimeinen käyttöpäivä"
+
+msgid "Explain the cold chain alerts and which lots they affect."
+msgstr "Selitä kylmäketjuhälytykset ja mihin eriin ne vaikuttavat."
+
+msgid "Explain the origin verification result of this lot in plain language."
+msgstr "Selitä tämän erän alkuperän todentamisen tulos selkokielellä."
+
+msgid "Explain the processes of this chain."
+msgstr "Selitä tämän ketjun prosessit."
+
+msgid "Explain the route this lot has taken along the chain and where it is now."
+msgstr "Selitä, mitä reittiä tämä erä on kulkenut ketjussa ja missä se on nyt."
+
+msgid "Explain which events move to the connected Bluupick systems and why."
+msgstr "Selitä, mitkä tapahtumat siirtyvät yhdistettyihin Bluupick-järjestelmiin ja miksi."
+
+msgid "Farm"
+msgstr "Tila"
+
+msgid "Farms"
+msgstr "Tilat"
+
+msgid "Field"
+msgstr "Lohko"
+
+msgid "Field / picking area"
+msgstr "Lohko / keruualue"
+
+msgid "Field name"
+msgstr "Lohkon nimi"
+
+msgid "Field parcel"
+msgstr "Peltolohko"
+
+msgid "Field parcel ID"
+msgstr "Peltolohkon tunnus"
+
+msgid "Fields"
+msgstr "Kentät"
+
+msgid "Fields of the event"
+msgstr "Tapahtuman kentät"
+
+msgid "File"
+msgstr "Tiedosto"
+
+msgid "Filter"
+msgstr "Suodatin"
+
+msgid "Finland"
+msgstr "Suomi"
+
+msgid "First name"
+msgstr "Etunimi"
+
+msgid "Font Awesome 6 class, for example fa-truck or fa-flask."
+msgstr "Font Awesome 6 -luokka, esimerkiksi fa-truck tai fa-flask."
+
+msgid "Format"
+msgstr "Muoto"
+
+msgid "Freshness"
+msgstr "Tuoreus"
+
+msgid "From"
+msgstr "Alkaen"
+
+msgid "From stock"
+msgstr "Varastosta"
+
+msgid "From whom the goods come. By default the party of the previous step of the process."
+msgstr "Keneltä tavara tulee. Oletuksena prosessin edellisen vaiheen toimija."
+
+msgid "GLN extension"
+msgstr "GLN-laajennus"
+
+msgid "GLN extension (AI 254)"
+msgstr "GLN-laajennus (AI 254)"
+
+msgid "GLN must be 13 digits with a valid check digit."
+msgstr "GLN:ssä pitää olla 13 numeroa ja oikea tarkistenumero."
+
+msgid "GPS location"
+msgstr "GPS-sijainti"
+
+msgid "GS1 EPCIS 2.0 · CBV 2.0 · GS1 Digital Link · GLN · GTIN · SSCC"
+msgstr "GS1 EPCIS 2.0 · CBV 2.0 · GS1 Digital Link · GLN · GTIN · SSCC"
+
+msgid "GS1 code interpretation and check digits"
+msgstr "GS1-koodien tulkinta ja tarkisteet"
+
+msgid "GS1 company prefix"
+msgstr "GS1-yritystunniste"
+
+msgid "GS1 traceability for the food chain"
+msgstr "GS1-jäljitettävyys ruokaketjulle"
+
+msgid "GTIN must be 8, 12, 13 or 14 digits with a valid check digit."
+msgstr "GTIN:ssä pitää olla 8, 12, 13 tai 14 numeroa ja oikea tarkistenumero."
+
+msgid "Get location"
+msgstr "Hae sijainti"
+
+msgid "Give a Font Awesome icon class, for example fa-truck."
+msgstr "Anna Font Awesome -ikoniluokka, esimerkiksi fa-truck."
+
+msgid "Give a password for the new user."
+msgstr "Anna uudelle käyttäjälle salasana."
+
+msgid "Give another system access on behalf of a party"
+msgstr "Anna toiselle järjestelmälle pääsy toimijan puolesta"
+
+msgid "Give the lot."
+msgstr "Anna erä."
+
+msgid "Give the number of packages as a whole number."
+msgstr "Anna pakkausten määrä kokonaislukuna."
+
+msgid "Give the reason for the recall."
+msgstr "Anna takaisinvedon syy."
+
+msgid "Grower / producer"
+msgstr "Viljelijä / tuottaja"
+
+msgid "Grown at"
+msgstr "Kasvattanut"
+
+msgid "HMAC secret (optional)"
+msgstr "HMAC-salaisuus (valinnainen)"
+
+msgid "Harvest details"
+msgstr "Sadonkorjuun tiedot"
+
+msgid "Harvest end date"
+msgstr "Sadonkorjuun loppupäivä"
+
+msgid "Harvest lot"
+msgstr "Sadonkorjuuerä"
+
+msgid "Harvest recorded by %(p)s with harvest date, field and producer GLN."
+msgstr "Sadonkorjuun kirjasi %(p)s korjuupäivän, lohkon ja tuottajan GLN-tunnuksen kanssa."
+
+msgid "Harvest start date"
+msgstr "Sadonkorjuun alkupäivä"
+
+msgid "Harvested"
+msgstr "Korjattu"
+
+msgid "Harvested kg"
+msgstr "Korjattu kg"
+
+msgid "Heading / instruction"
+msgstr "Otsikko / ohje"
+
+msgid "Hi! I know GS1 standards and the EPCIS events of this chain. Ask about a lot, a pallet, a party or the season."
+msgstr "Hei! Tunnen GS1-standardit ja tämän ketjun EPCIS-tapahtumat. Kysy erästä, lavasta, toimijasta tai kaudesta."
+
+msgid "Higher packaging levels"
+msgstr "Ylemmät pakkaustasot"
+
+msgid "Highest allowed output / input ratio"
+msgstr "Suurin sallittu tuotos/syöte-suhde"
+
+msgid "Highest allowed temperature in degrees Celsius. Empty = the limit comes from the storage class of the product (fresh or frozen)."
+msgstr "Suurin sallittu lämpötila celsiusasteina. Tyhjä = raja tulee tuotteen säilytysluokasta (tuore tai pakaste)."
+
+msgid "Holding"
+msgstr "Pidätys"
+
+msgid "How does the packaging level change from field to consumer?"
+msgstr "Miten pakkaustaso muuttuu pellolta kuluttajalle?"
+
+msgid "How much of the lot is on the pallet: kilograms for a bulk product, otherwise the number of packs."
+msgstr "Kuinka paljon erää lavalla on: irtotuotteella kilot, muuten pakkausten määrä."
+
+msgid "How much: kilograms for a bulk product sold by weight, otherwise the number of packs."
+msgstr "Kuinka paljon: painon mukaan myytävällä irtotuotteella kilot, muuten pakkausten määrä."
+
+msgid "How we know"
+msgstr "Mistä tiedämme"
+
+msgid "I record as"
+msgstr "Kirjaan toimijana"
+
+msgid "Icon"
+msgstr "Kuvake"
+
+msgid "If the later step is recorded, the earlier step must be found in the chain. Order comes from the chain, not from time."
+msgstr "Jos myöhempi vaihe on kirjattu, aiemman vaiheen pitää löytyä ketjusta. Järjestys tulee ketjusta, ei ajasta."
+
+msgid "If you change the GLN, the party's locations and the steps of the process models follow it."
+msgstr "Jos vaihdat GLN:n, toimijan sijainnit ja prosessimallien vaiheet seuraavat sitä."
+
+msgid "In progress"
+msgstr "Käsittelyssä"
+
+msgid "In transit"
+msgstr "Kuljetuksessa"
+
+msgid "In use"
+msgstr "Käytössä"
+
+msgid "Inactive"
+msgstr "Ei aktiivinen"
+
+msgid "Incoming business step"
+msgstr "Saapuva liiketoimintavaihe"
+
+msgid "Incoming to me"
+msgstr "Minulle saapuvat"
+
+msgid "Input"
+msgstr "Syöte"
+
+msgid "Input lots from stock"
+msgstr "Raaka-aine-erät varastosta"
+
+msgid "Inspecting"
+msgstr "Tarkastus"
+
+msgid "Instruction"
+msgstr "Ohje"
+
+msgid "Integrity"
+msgstr "Eheys"
+
+msgid "Invalid SSCC: %(c)s"
+msgstr "Virheellinen SSCC: %(c)s"
+
+msgid "Invoice"
+msgstr "Lasku"
+
+msgid "Journey"
+msgstr "Matka"
+
+msgid "Journey of the lot"
+msgstr "Erän matka"
+
+msgid "Key"
+msgstr "Avain"
+
+msgid "Kind"
+msgstr "Laji"
+
+msgid "Label"
+msgstr "Nimike"
+
+msgid "Label for the consumer"
+msgstr "Teksti kuluttajalle"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Last name"
+msgstr "Sukunimi"
+
+msgid "Last sale"
+msgstr "Viimeisin myynti"
+
+msgid "Last synchronised"
+msgstr "Viimeksi synkronoitu"
+
+msgid "Last used"
+msgstr "Viimeksi käytetty"
+
+msgid "Later step"
+msgstr "Myöhempi vaihe"
+
+msgid "Latest capture jobs"
+msgstr "Viimeisimmät kirjauserät"
+
+msgid "Latest deliveries"
+msgstr "Viimeisimmät lähetykset"
+
+msgid "Latest questions"
+msgstr "Viimeisimmät kysymykset"
+
+msgid "Latest transfers"
+msgstr "Viimeisimmät siirrot"
+
+msgid "Latitude"
+msgstr "Leveysaste"
+
+msgid "Level"
+msgstr "Taso"
+
+msgid "Light / dark"
+msgstr "Vaalea / tumma"
+
+msgid "Line colours"
+msgstr "Viivojen värit"
+
+msgid "Loading"
+msgstr "Lastaus"
+
+msgid "Loading dock"
+msgstr "Lastauslaituri"
+
+msgid "Location"
+msgstr "Sijainti"
+
+msgid "Location GLN (AI 414)"
+msgstr "Sijainnin GLN (AI 414)"
+
+msgid "Location saved."
+msgstr "Sijainti tallennettu."
+
+msgid "Location, GLN, party…"
+msgstr "Sijainti, GLN, toimija…"
+
+msgid "Locations"
+msgstr "Sijainnit"
+
+msgid "Locations on the map"
+msgstr "Sijainnit kartalla"
+
+msgid "Locked after creation."
+msgstr "Lukittu luonnin jälkeen."
+
+msgid "Locked: the location has traceability data."
+msgstr "Lukittu: sijainnilla on jäljitysdataa."
+
+msgid "Locked: the party has traceability data."
+msgstr "Lukittu: toimijalla on jäljitysdataa."
+
+msgid "Locked: the product has traceability data."
+msgstr "Lukittu: tuotteella on jäljitysdataa."
+
+msgid "Log in"
+msgstr "Kirjaudu"
+
+msgid "Log out"
+msgstr "Kirjaudu ulos"
+
+msgid "Logistics"
+msgstr "Logistiikka"
+
+msgid "Longitude"
+msgstr "Pituusaste"
+
+msgid "Lot"
+msgstr "Erä"
+
+msgid "Lot %(l)s has been recalled and cannot be recorded: %(r)s"
+msgstr "Erä %(l)s on vedetty takaisin, eikä sitä voi kirjata: %(r)s"
+
+msgid "Lot %(l)s was recalled."
+msgstr "Erä %(l)s vedettiin takaisin."
+
+msgid "Lot data (ILMD) stored with the lot when it is created."
+msgstr "Erätieto (ILMD), joka tallennetaan erän mukana, kun erä luodaan."
+
+msgid "Lot data field"
+msgstr "Erätietokenttä"
+
+msgid "Lot data field (ILMD)"
+msgstr "Erätietokenttä (ILMD)"
+
+msgid "Lot data required by the checks of the step"
+msgstr "Vaiheen tarkistusten vaatimat erätiedot"
+
+msgid "Lot master data (ILMD)"
+msgstr "Erän perustiedot (ILMD)"
+
+msgid "Lot or product…"
+msgstr "Erä tai tuote…"
+
+msgid "Lot, harvest lot or product…"
+msgstr "Erä, sadonkorjuuerä tai tuote…"
+
+msgid "Main location (GLN of the party)"
+msgstr "Päätoimipaikka (toimijan GLN)"
+
+msgid "Main processes"
+msgstr "Pääprosessit"
+
+msgid "Main user"
+msgstr "Pääkäyttäjä"
+
+msgid "Main user: sees and changes everything regardless of the parties."
+msgstr "Pääkäyttäjä: näkee ja muuttaa kaikkea toimijoista riippumatta."
+
+msgid "Map"
+msgstr "Kartta"
+
+msgid "Mark active"
+msgstr "Merkitse aktiiviseksi"
+
+msgid "Mark inactive"
+msgstr "Merkitse ei aktiiviseksi"
+
+msgid "Mass balance"
+msgstr "Massatase"
+
+msgid "Master data"
+msgstr "Perustiedot"
+
+msgid "Master data the events refer to: parties, locations and products (only missing ones are created)"
+msgstr "Perustiedot, joihin tapahtumat viittaavat: toimijat, sijainnit ja tuotteet (vain puuttuvat luodaan)"
+
+msgid "Meet the producer"
+msgstr "Tutustu tuottajaan"
+
+msgid "Menu item"
+msgstr "Valikon kohta"
+
+msgid "Menus"
+msgstr "Valikot"
+
+msgid "Menus by role"
+msgstr "Valikot rooleittain"
+
+msgid "Method"
+msgstr "Metodi"
+
+msgid "Mobile"
+msgstr "Mobiili"
+
+msgid "Mobile capture"
+msgstr "Mobiilikirjaus"
+
+msgid "Mobile screens"
+msgstr "Mobiilinäytöt"
+
+msgid "Mobile screens that record this step"
+msgstr "Mobiilinäytöt, jotka kirjaavat tämän vaiheen"
+
+msgid "Model"
+msgstr "Malli"
+
+msgid "More has been packed from harvest lot %(lot)s (%(used)s kg) than was harvested (%(kg)s kg)."
+msgstr "Sadonkorjuuerästä %(lot)s on pakattu enemmän (%(used)s kg) kuin korjattiin (%(kg)s kg)."
+
+msgid "Move earlier"
+msgstr "Siirrä aiemmaksi"
+
+msgid "Move later"
+msgstr "Siirrä myöhemmäksi"
+
+msgid "Movement starts after every recorded event, after a process model is saved, and with the Synchronise now button. An event received from a system is never sent back to it, but it is passed on to other connections whose chain it belongs to."
+msgstr "Siirto käynnistyy jokaisen kirjauksen jälkeen, kun prosessimalli tallennetaan, ja Synkronoi nyt -painikkeella. Järjestelmästä saatua tapahtumaa ei lähetetä sille takaisin, mutta se välitetään muille yhteyksille, joiden ketjuun se kuuluu."
+
+msgid "My pallets"
+msgstr "Omat lavat"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Name and describe the process in each language. Add the participating parties and products as rows: choose the party, then one of its products (or party only, e.g. a carrier) and press Add row. Only events recorded by the parties about the products join the process. A row whose product or party already has EPCIS events in the process is locked until the events are deleted."
+msgstr "Anna prosessille nimi ja kuvaus kaikilla kielillä. Lisää osalliset toimijat ja tuotteet riveinä: valitse toimija, sitten sen tuote (tai vain toimija, esim. kuljetusliike) ja paina Lisää rivi. Prosessiin liittyvät vain toimijoiden kirjaamat tapahtumat prosessin tuotteista. Rivi, jonka tuotteella tai toimijalla on jo EPCIS-sanomia prosessissa, on lukittu, kunnes sanomat poistetaan."
+
+msgid "Name is required in at least one language."
+msgstr "Nimi vaaditaan vähintään yhdellä kielellä."
+
+msgid "Name is required."
+msgstr "Nimi on pakollinen."
+
+msgid "Name of the certificate every producer must hold, as written on the party card. Empty = the certificate on the product card."
+msgstr "Sertifikaatin nimi, joka jokaisella tuottajalla pitää olla, samoin kirjoitettuna kuin toimijan tiedoissa. Tyhjä = tuotteen tiedoissa oleva sertifikaatti."
+
+msgid "Name of the lot data field exactly as in the message, e.g. cbvmda:harvestStartDate"
+msgstr "Erätietokentän nimi täsmälleen kuten sanomassa, esim. cbvmda:harvestStartDate"
+
+msgid "Name of the new process"
+msgstr "Uuden prosessin nimi"
+
+msgid "Name, GLN, city…"
+msgstr "Nimi, GLN, paikkakunta…"
+
+msgid "Name, GTIN, brand, owner…"
+msgstr "Nimi, GTIN, tuotemerkki, omistaja…"
+
+msgid "Net content (g)"
+msgstr "Nettosisältö (g)"
+
+msgid "New connection"
+msgstr "Uusi yhteys"
+
+msgid "New key – copy it now, it is shown only once"
+msgstr "Uusi avain – kopioi se nyt, se näytetään vain kerran"
+
+msgid "New location"
+msgstr "Uusi sijainti"
+
+msgid "New main process"
+msgstr "Uusi pääprosessi"
+
+msgid "New mobile screen for this step"
+msgstr "Uusi mobiilinäyttö tälle vaiheelle"
+
+msgid "New pallet label (SSCC)"
+msgstr "Uusi lavatunniste (SSCC)"
+
+msgid "New party"
+msgstr "Uusi toimija"
+
+msgid "New password"
+msgstr "Uusi salasana"
+
+msgid "New product"
+msgstr "Uusi tuote"
+
+msgid "New role"
+msgstr "Uusi rooli"
+
+msgid "New screen"
+msgstr "Uusi näyttö"
+
+msgid "New user"
+msgstr "Uusi käyttäjä"
+
+msgid "Next lot"
+msgstr "Seuraava erä"
+
+msgid "Next steps"
+msgstr "Seuraavat vaiheet"
+
+msgid "No API keys yet."
+msgstr "Ei vielä API-avaimia."
+
+msgid "No access"
+msgstr "Ei pääsyä"
+
+msgid "No answer"
+msgstr "Ei vastaa"
+
+msgid "No area"
+msgstr "Ei aluetta"
+
+msgid "No capture jobs yet."
+msgstr "Ei vielä kirjauseriä."
+
+msgid "No checks yet."
+msgstr "Ei vielä tarkistuksia."
+
+msgid "No connection to the AI service."
+msgstr "Ei yhteyttä AI-palveluun."
+
+msgid "No connections yet. Ask the other party for the address of its Bluupick system and a token it has created for your party."
+msgstr "Ei vielä yhteyksiä. Pyydä toiselta toimijalta sen Bluupick-järjestelmän osoite ja token, jonka se on luonut sinun toimijallesi."
+
+msgid "No consumer lots yet. A passport is created when a consumer pack lot is recorded, for example in packing."
+msgstr "Ei vielä kuluttajaeriä. Passi syntyy, kun kuluttajapakkauksen erä kirjataan, esimerkiksi pakkauksessa."
+
+msgid "No consumer pack products in your processes."
+msgstr "Prosesseissasi ei ole kuluttajapakkauksia."
+
+msgid "No events in this step yet."
+msgstr "Tässä vaiheessa ei ole vielä tapahtumia."
+
+msgid "No events match the filters."
+msgstr "Suodattimia vastaavia tapahtumia ei ole."
+
+msgid "No locations yet."
+msgstr "Ei vielä sijainteja."
+
+msgid "No lots match the filters."
+msgstr "Suodattimia vastaavia eriä ei ole."
+
+msgid "No mobile screen records this step yet."
+msgstr "Mikään mobiilinäyttö ei vielä kirjaa tätä vaihetta."
+
+msgid "No more products: party only"
+msgstr "Ei enempää tuotteita: vain toimija"
+
+msgid "No packing event (TransformationEvent) found for this lot."
+msgstr "Erälle ei löydy pakkaustapahtumaa (TransformationEvent)."
+
+msgid "No parties yet."
+msgstr "Ei vielä toimijoita."
+
+msgid "No parties yet. Choose a party and its product and press Add row."
+msgstr "Ei vielä toimijoita. Valitse toimija ja sen tuote ja paina Lisää rivi."
+
+msgid "No process models in use yet. Create a process in Process models first."
+msgstr "Käytössä olevia prosessimalleja ei vielä ole. Luo ensin prosessi Prosessimallit-sivulla."
+
+msgid "No process models in use."
+msgstr "Ei käytössä olevia prosessimalleja."
+
+msgid "No process models yet."
+msgstr "Prosessimalleja ei ole vielä."
+
+msgid "No processes in use yet."
+msgstr "Käytössä olevia prosesseja ei vielä ole."
+
+msgid "No roles yet."
+msgstr "Ei vielä rooleja."
+
+msgid "No rows match the filters."
+msgstr "Suodattimia vastaavia rivejä ei ole."
+
+msgid "No screens yet for this role."
+msgstr "Roolilla ei ole vielä näyttöjä."
+
+msgid "No sensor data."
+msgstr "Ei anturitietoa."
+
+msgid "No shipments yet."
+msgstr "Ei vielä lähetyksiä."
+
+msgid "No steps of the process are shown to consumers yet."
+msgstr "Prosessin vaiheita ei ole vielä valittu näytettäväksi kuluttajalle."
+
+msgid "No steps yet."
+msgstr "Vaiheita ei ole vielä."
+
+msgid "Non-conformant"
+msgstr "Poikkeava"
+
+msgid "None of your parties records a step of this process."
+msgstr "Mikään toimijoistasi ei kirjaa tämän prosessin vaiheita."
+
+msgid "Not chosen: the next step in order"
+msgstr "Ei valittu: järjestyksessä seuraava vaihe"
+
+msgid "Not connected"
+msgstr "Ei kytketty"
+
+msgid "Not in use"
+msgstr "Ei käytössä"
+
+msgid "Not known"
+msgstr "Ei tiedossa"
+
+msgid "Not linked to a party"
+msgstr "Ei liitetty toimijaan"
+
+msgid "Not linked to a process step"
+msgstr "Ei sidottu prosessin vaiheeseen"
+
+msgid "Not on the map, because the location has no coordinates:"
+msgstr "Ei kartalla, koska sijainnilla ei ole koordinaatteja:"
+
+msgid "Not on the route of this lot"
+msgstr "Ei tämän erän reitillä"
+
+msgid "Not published"
+msgstr "Ei julkaistu"
+
+msgid "Not verified"
+msgstr "Ei todennettu"
+
+msgid "Not yet in stores."
+msgstr "Ei vielä kaupoissa."
+
+msgid "Not yet recorded"
+msgstr "Ei vielä kirjattu"
+
+msgid "Note"
+msgstr "Huomio"
+
+msgid "Nothing sent yet. Capture a shipping event, e.g. from the mobile app."
+msgstr "Mitään ei ole vielä lähetetty. Kirjaa lähetystapahtuma esimerkiksi mobiilisovelluksella."
+
+msgid "Nothing to choose from"
+msgstr "Ei valittavaa"
+
+msgid "Number"
+msgstr "Luku"
+
+msgid "Number of contained units"
+msgstr "Sisältyvien yksiköiden määrä"
+
+msgid "Number of crates"
+msgstr "Laatikoiden määrä"
+
+msgid "Object event"
+msgstr "Objektitapahtuma"
+
+msgid "Objects and packaging level"
+msgstr "Objektit ja pakkaustaso"
+
+msgid "Observe"
+msgstr "Havainto"
+
+msgid "Office"
+msgstr "Toimisto"
+
+msgid "On shelf"
+msgstr "Hyllyyn"
+
+msgid "On the map"
+msgstr "Kartalla"
+
+msgid "One box for each step of the process model. The lines show the route: a step can branch (e.g. from the wholesaler to a terminal or straight to a store) and the branches join again. The route taken by this lot comes from the identifiers in the events (to whom each pallet was sent) and is drawn as a solid line; a step that is not on the route of this lot is faded. Each box shows the units identified in the events of that step: product and lot with quantities (input and output of a transformation) and logistic units (SSCC). A step on the route without events waits for records."
+msgstr "Yksi laatikko jokaista prosessimallin vaihetta kohden. Viivat näyttävät reitin: vaihe voi haarautua (esim. tukusta terminaaliin tai suoraan kauppaan) ja haarat yhtyvät taas. Tämän erän kulkema reitti päätellään tapahtumien tunnisteista (kenelle kukin lava lähetettiin) ja piirretään yhtenäisenä viivana; vaihe, joka ei ole tämän erän reitillä, näkyy himmeänä. Laatikko näyttää vaiheen tapahtumissa tunnistetut yksiköt: tuote ja erä määrineen (muunnoksen syötteet ja tuotokset) sekä kuljetusyksiköt (SSCC). Reitin vaihe ilman tapahtumia odottaa kirjauksia."
+
+msgid "One row for each consumer lot. Every pack of the lot carries the same lot-level GS1 Digital Link, so one lot can be one pack or hundreds. The passport shows the steps of the process that are marked to be shown to the consumer."
+msgstr "Yksi rivi jokaista kuluttajaerää kohden. Erän kaikissa pakkauksissa on sama erätasoinen GS1 Digital Link, joten erä voi olla yksi pakkaus tai satoja. Passi näyttää prosessin vaiheet, jotka on merkitty näytettäväksi kuluttajalle."
+
+msgid "Only %(q)s %(u)s of lot %(l)s is left."
+msgstr "Erää %(l)s on jäljellä vain %(q)s %(u)s."
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Open as consumer"
+msgstr "Avaa kuluttajana"
+
+msgid "Open in the monitor"
+msgstr "Avaa monitorissa"
+
+msgid "Open the mobile app"
+msgstr "Avaa mobiilisovellus"
+
+msgid "Order"
+msgstr "Järjestys"
+
+msgid "Order number"
+msgstr "Tilausnumero"
+
+msgid "Origin"
+msgstr "Alkuperä"
+
+msgid "Origin data is being checked"
+msgstr "Alkuperätietoja tarkistetaan"
+
+msgid "Origin event"
+msgstr "Alkuperätapahtuma"
+
+msgid "Origin not verified"
+msgstr "Alkuperää ei todennettu"
+
+msgid "Origin verification"
+msgstr "Alkuperän todentaminen"
+
+msgid "Origin verification of this lot"
+msgstr "Tämän erän alkuperän todentaminen"
+
+msgid "Origin verified"
+msgstr "Alkuperä todennettu"
+
+msgid "Origin, transformation, logistics or sale: used in checks and on the consumer page."
+msgstr "Alkuperä, jalostus, logistiikka tai myynti: käytetään tarkistuksissa ja kuluttajasivulla."
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Other EPCIS systems"
+msgstr "Muut EPCIS-järjestelmät"
+
+msgid "Other field…"
+msgstr "Muu kenttä…"
+
+msgid "Other users open mobile capture at its own address. On a phone it shows the screens of the user's role."
+msgstr "Muut käyttäjät avaavat mobiilikirjauksen omasta osoitteestaan. Puhelimella se näyttää käyttäjän roolin näytöt."
+
+msgid "Outgoing business steps"
+msgstr "Lähtevät liiketoimintavaiheet"
+
+msgid "Own party"
+msgstr "Oma toimija"
+
+msgid "Owner"
+msgstr "Omistaja"
+
+msgid "Packed"
+msgstr "Pakattu"
+
+msgid "Packed %(o)s kg from %(i)s kg harvested berries (yield %(p)s %%)."
+msgstr "Pakattu %(o)s kg %(i)s kg:sta korjattuja marjoja (saanto %(p)s %%)."
+
+msgid "Packed into product"
+msgstr "Pakataan tuotteeksi"
+
+msgid "Packed weight divided by the weight of the input lots may be at most this. 1 = no more out than in, 1.05 = 5 % tolerance."
+msgstr "Pakatun painon ja raaka-aine-erien painon suhde saa olla enintään tämä. 1 = ulos ei enempää kuin sisään, 1,05 = 5 %:n toleranssi."
+
+msgid "Packed weight is %(p)s %% of the harvested input: berries of unknown origin may have been added."
+msgstr "Pakattu paino on %(p)s %% korjatusta määrästä: joukkoon on voitu lisätä tuntemattoman alkuperän marjoja."
+
+msgid "Packing"
+msgstr "Pakkaus"
+
+msgid "Packing date"
+msgstr "Pakkauspäivä"
+
+msgid "Packing house"
+msgstr "Pakkaamo"
+
+msgid "Page %(a)s of %(b)s"
+msgstr "Sivu %(a)s / %(b)s"
+
+msgid "Pallet (SSCC)"
+msgstr "Lava (SSCC)"
+
+msgid "Participating parties and products"
+msgstr "Osalliset toimijat ja tuotteet"
+
+msgid "Parties"
+msgstr "Toimijat"
+
+msgid "Parties and locations"
+msgstr "Toimijat ja sijainnit"
+
+msgid "Parties and locations of the user"
+msgstr "Käyttäjän toimijat ja sijainnit"
+
+msgid "Parties identified by GLN"
+msgstr "Toimijat tunnistettu GLN:llä"
+
+msgid "Party"
+msgstr "Toimija"
+
+msgid "Party GLN (AI 417)"
+msgstr "Osapuolen GLN (AI 417)"
+
+msgid "Party of the step"
+msgstr "Vaiheen toimija"
+
+msgid "Party only, no product"
+msgstr "Vain toimija, ei tuotetta"
+
+msgid "Party saved."
+msgstr "Toimija tallennettu."
+
+msgid "Party stage of the origin"
+msgstr "Alkuperän toimijan vaihe"
+
+msgid "Passport settings by product"
+msgstr "Passin asetukset tuotteittain"
+
+msgid "Password"
+msgstr "Salasana"
+
+msgid "Paste"
+msgstr "Liitä"
+
+msgid "Path"
+msgstr "Polku"
+
+msgid "Pause"
+msgstr "Keskeytä"
+
+msgid "Paused"
+msgstr "Keskeytetty"
+
+msgid "Picked"
+msgstr "Poimittu"
+
+msgid "Picked by"
+msgstr "Poimijoita"
+
+msgid "Pickers"
+msgstr "Poimijat"
+
+msgid "Picking"
+msgstr "Keräily"
+
+msgid "Picking area"
+msgstr "Keruualue"
+
+msgid "Previous lot"
+msgstr "Edellinen erä"
+
+msgid "Printed on the pack as a QR code or GS1 DataMatrix. The same URI identifies the lot in the EPCIS events (GTIN + lot), so the code on the pack and the traceability data are one and the same key."
+msgstr "Painetaan pakkaukseen QR-koodina tai GS1 DataMatrixina. Sama URI tunnistaa erän EPCIS-tapahtumissa (GTIN + erä), joten pakkauksen koodi ja jäljitystieto ovat yksi ja sama avain."
+
+msgid "Process"
+msgstr "Prosessi"
+
+msgid "Process as a picture"
+msgstr "Prosessi kuvana"
+
+msgid "Process deleted. The recorded events are kept."
+msgstr "Prosessi poistettu. Kirjatut tapahtumat säilyvät."
+
+msgid "Process model"
+msgstr "Prosessimalli"
+
+msgid "Process models"
+msgstr "Prosessimallit"
+
+msgid "Process models in which the party participates"
+msgstr "Prosessimallit, joissa toimija on osallisena"
+
+msgid "Process step"
+msgstr "Prosessin vaihe"
+
+msgid "Process steps"
+msgstr "Prosessin vaiheet"
+
+msgid "Process steps of the role"
+msgstr "Roolin prosessin vaiheet"
+
+msgid "Processes"
+msgstr "Prosessit"
+
+msgid "Producer"
+msgstr "Tuottaja"
+
+msgid "Product"
+msgstr "Tuote"
+
+msgid "Product group"
+msgstr "Tuoteryhmä"
+
+msgid "Product level"
+msgstr "Tuotetaso"
+
+msgid "Product saved."
+msgstr "Tuote tallennettu."
+
+msgid "Product, lot and quantity"
+msgstr "Tuote, erä ja määrä"
+
+msgid "Production order"
+msgstr "Valmistustilaus"
+
+msgid "Products"
+msgstr "Tuotteet"
+
+msgid "Products not in any process in use (their events show “target not found” in the EPCIS monitor)"
+msgstr "Tuotteet, jotka eivät kuulu mihinkään käytössä olevaan prosessiin (niiden tapahtumille EPCIS-monitori näyttää ”kohdetta ei löytynyt”)"
+
+msgid "Published"
+msgstr "Julkaistu"
+
+msgid "Purchase order"
+msgstr "Ostotilaus"
+
+msgid "Purpose"
+msgstr "Käyttötarkoitus"
+
+msgid "Push new events to partner systems as webhooks"
+msgstr "Uudet tapahtumat kumppanien järjestelmiin webhookeina"
+
+msgid "Quality"
+msgstr "Laatu"
+
+msgid "Quality check"
+msgstr "Laaduntarkastus"
+
+msgid "Quality class"
+msgstr "Laatuluokka"
+
+msgid "Quantity"
+msgstr "Määrä"
+
+msgid "Quantity balance"
+msgstr "Määrätase"
+
+msgid "Quantity must be a number."
+msgstr "Määrän on oltava luku."
+
+msgid "Quantity must be greater than zero."
+msgstr "Määrän on oltava suurempi kuin nolla."
+
+msgid "Question"
+msgstr "Kysymys"
+
+msgid "Read point"
+msgstr "Lukupiste"
+
+msgid "Ready"
+msgstr "Valmis"
+
+msgid "Reason for the recall"
+msgstr "Takaisinvedon syy"
+
+msgid "Recall"
+msgstr "Takaisinveto"
+
+msgid "Recall the lot"
+msgstr "Vedä erä takaisin"
+
+msgid "Recall: do not eat this product"
+msgstr "Takaisinveto: älä syö tätä tuotetta"
+
+msgid "Recalled"
+msgstr "Takaisinvedetty"
+
+msgid "Received"
+msgstr "Vastaanotettu"
+
+msgid "Received pallets"
+msgstr "Vastaanotetut lavat"
+
+msgid "Receiver"
+msgstr "Vastaanottaja"
+
+msgid "Receiver stage"
+msgstr "Vastaanottajan vaihe"
+
+msgid "Receiving"
+msgstr "Vastaanotto"
+
+msgid "Receiving advice"
+msgstr "Vastaanottoilmoitus"
+
+msgid "Record"
+msgstr "Kirjaa"
+
+msgid "Record another"
+msgstr "Kirjaa uusi"
+
+msgid "Record as"
+msgstr "Kirjaa käyttäjänä"
+
+msgid "Record this event"
+msgstr "Kirjaa tämä tapahtuma"
+
+msgid "Recorded"
+msgstr "Kirjattu"
+
+msgid "Recorded as an EPCIS event"
+msgstr "Kirjattu EPCIS-tapahtumana"
+
+msgid "Recorded events"
+msgstr "Kirjatut tapahtumat"
+
+msgid "Recording failed. Check the connection and try again."
+msgstr "Kirjaus epäonnistui. Tarkista yhteys ja yritä uudelleen."
+
+msgid "Recording…"
+msgstr "Kirjataan…"
+
+msgid "Records"
+msgstr "Kirjaukset"
+
+msgid "Region"
+msgstr "Maakunta"
+
+msgid "Rejected"
+msgstr "Hylätty"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Remove key"
+msgstr "Poista avain"
+
+msgid "Remove the connection? Events already moved stay in both systems."
+msgstr "Poistetaanko yhteys? Jo siirretyt tapahtumat jäävät molempiin järjestelmiin."
+
+msgid "Repackaging"
+msgstr "Uudelleenpakkaus"
+
+msgid "Required"
+msgstr "Pakollinen"
+
+msgid "Required by the checks of the step."
+msgstr "Vaiheen tarkistukset vaativat tämän."
+
+msgid "Required lot data"
+msgstr "Pakollinen erätieto"
+
+msgid "Required lot data (ILMD)"
+msgstr "Pakolliset erätiedot (ILMD)"
+
+msgid "Required lot data is missing: %(f)s."
+msgstr "Pakollinen erätieto puuttuu: %(f)s."
+
+msgid "Required preceding step"
+msgstr "Pakollinen edeltävä vaihe"
+
+msgid "Required step"
+msgstr "Pakollinen vaihe"
+
+msgid "Result"
+msgstr "Tulos"
+
+msgid "Resume"
+msgstr "Jatka"
+
+msgid "Retail selling"
+msgstr "Myynti kuluttajalle"
+
+msgid "Retail store"
+msgstr "Kauppa"
+
+msgid "Revoke"
+msgstr "Peru"
+
+msgid "Role"
+msgstr "Rooli"
+
+msgid "Role %(n)s saved."
+msgstr "Rooli %(n)s tallennettu."
+
+msgid "Roles"
+msgstr "Roolit"
+
+msgid "Roles and menus"
+msgstr "Roolit ja valikot"
+
+msgid "Route"
+msgstr "Reitti"
+
+msgid "Route follows the process"
+msgstr "Reitti mallin mukainen"
+
+msgid "Route of the lot on a map of Finland"
+msgstr "Erän reitti Suomen kartalla"
+
+msgid "Route on a map of Finland"
+msgstr "Reitti Suomen kartalla"
+
+msgid "SHA-256 content hash matches"
+msgstr "SHA-256-sisältötiiviste täsmää"
+
+msgid "SSCC, GTIN and GLN check digits in URN and Digital Link form"
+msgstr "SSCC-, GTIN- ja GLN-tarkisteet URN- ja Digital Link -muodossa"
+
+msgid "SSCC, lot, GTIN, Digital Link, event ID…"
+msgstr "SSCC, erä, GTIN, Digital Link, tapahtuman ID…"
+
+msgid "Sale"
+msgstr "Myynti"
+
+msgid "Sales floor"
+msgstr "Myymälä"
+
+msgid "Same query as EPCIS 2.0 API"
+msgstr "Sama kysely EPCIS 2.0 -rajapinnasta"
+
+msgid "Sampling"
+msgstr "Näytteenotto"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Save the process first."
+msgstr "Tallenna prosessi ensin."
+
+msgid "Saved"
+msgstr "Tallennettu"
+
+msgid "Saving failed"
+msgstr "Tallennus epäonnistui"
+
+msgid "Scan"
+msgstr "Skannaa"
+
+msgid "Scan or type the lot label (GTIN + lot)"
+msgstr "Skannaa tai syötä erälappu (GTIN + erä)"
+
+msgid "Scan pallet (SSCC)"
+msgstr "Skannaa lava (SSCC)"
+
+msgid "Scan the code on the pack to see the journey of your lot."
+msgstr "Skannaa pakkauksen koodi nähdäksesi eräsi matkan."
+
+msgid "Scans"
+msgstr "Skannaukset"
+
+msgid "Scans are counted without personal data: only city and language."
+msgstr "Skannaukset lasketaan ilman henkilötietoja: vain kaupunki ja kieli."
+
+msgid "Screen"
+msgstr "Näyttö"
+
+msgid "Screen builder"
+msgstr "Näyttörakentaja"
+
+msgid "Screens of the role"
+msgstr "Roolin näytöt"
+
+msgid "Search icons…"
+msgstr "Hae ikoneita…"
+
+msgid "Sections shown to the consumer"
+msgstr "Kuluttajalle näytettävät osiot"
+
+msgid "Sees all events"
+msgstr "Näkee kaikki tapahtumat"
+
+msgid "Select a field in the phone to edit it."
+msgstr "Valitse kenttä puhelimesta muokataksesi sitä."
+
+msgid "Select a step to edit it."
+msgstr "Valitse vaihe muokataksesi sitä."
+
+msgid "Sellable, not accessible"
+msgstr "Myytävissä, ei saatavilla"
+
+msgid "Sellable, on the shelf"
+msgstr "Myytävissä, hyllyssä"
+
+msgid "Send"
+msgstr "Lähetä"
+
+msgid "Send an EPCIS document from any EPCIS-capable system: EPCIS 2.0 JSON-LD, EPCIS 2.0 XML or EPCIS 1.2 XML. Identifiers may be EPC URNs or GS1 Digital Link URIs. Every event is validated (event type, time, GS1 check digits, CBV vocabulary, GLN registry) and stored with a SHA-256 content hash."
+msgstr "Lähetä EPCIS-dokumentti mistä tahansa EPCIS-kyvykkäästä järjestelmästä: EPCIS 2.0 JSON-LD, EPCIS 2.0 XML tai EPCIS 1.2 XML. Tunnisteet voivat olla EPC URN- tai GS1 Digital Link -muodossa. Jokainen tapahtuma validoidaan (tyyppi, aika, GS1-tarkisteet, CBV-sanasto, GLN-rekisteri) ja tallennetaan SHA-256-sisältötiivisteen kanssa."
+
+msgid "Sender"
+msgstr "Lähettäjä"
+
+msgid "Sensor"
+msgstr "Anturi"
+
+msgid "Sensor readings stay within the limit. Without a limit, the product temperature class is used."
+msgstr "Anturilukemat pysyvät rajan sisällä. Ilman rajaa käytetään tuotteen lämpötilaluokkaa."
+
+msgid "Sensor reporting"
+msgstr "Anturiraportointi"
+
+msgid "Sent"
+msgstr "Lähetetty"
+
+msgid "Settings of the selected step. Party = who records the step (one party per step). Business step = what happens (one per step). Event types = which EPCIS event types are accepted, none ticked = all. Next steps = where the route continues; several make a branch. Required step = the lot waits for this record when the step is on its route. Shown to the consumer = the step is part of the journey on the berry passport."
+msgstr "Valitun vaiheen asetukset. Toimija = kuka kirjaa vaiheen (yksi toimija per vaihe). Liiketoimintavaihe = mitä tapahtuu (yksi per vaihe). Tapahtumatyypit = mitkä EPCIS-tapahtumatyypit hyväksytään, ei valintaa = kaikki. Seuraavat vaiheet = mihin reitti jatkuu; useampi tekee haaran. Pakollinen vaihe = erä odottaa tätä kirjausta, kun vaihe on sen reitillä. Näytetään kuluttajalle = vaihe näkyy Marjapassin matkassa."
+
+msgid "Several codes"
+msgstr "Useita koodeja"
+
+msgid "Shelf life (days)"
+msgstr "Säilyvyys (päivää)"
+
+msgid "Shipping"
+msgstr "Lähetys"
+
+msgid "Short technical name of the step, letters and digits without spaces. Checks refer to it."
+msgstr "Vaiheen lyhyt tekninen nimi, kirjaimia ja numeroita ilman välilyöntejä. Tarkistukset viittaavat siihen."
+
+msgid "Show in the monitor"
+msgstr "Näytä monitorissa"
+
+msgid "Show the EPCIS event"
+msgstr "Näytä EPCIS-tapahtuma"
+
+msgid "Show the events in the EPCIS monitor"
+msgstr "Näytä tapahtumat EPCIS-monitorissa"
+
+msgid "Show the process"
+msgstr "Näytä prosessi"
+
+msgid "Shown to consumers"
+msgstr "Näkyy kuluttajille"
+
+msgid "Shown to the consumer"
+msgstr "Näytetään kuluttajalle"
+
+msgid "Sold"
+msgstr "Myyty"
+
+msgid "Sold to the consumer"
+msgstr "Myyty kuluttajalle"
+
+msgid "Something went wrong."
+msgstr "Jokin meni pieleen."
+
+msgid "Species"
+msgstr "Laji"
+
+msgid "Stage"
+msgstr "Vaihe"
+
+msgid "State"
+msgstr "Tila"
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "Step"
+msgstr "Vaihe"
+
+msgid "Steps"
+msgstr "Vaiheet"
+
+msgid "Steps (empty = all)"
+msgstr "Vaiheet (tyhjä = kaikki)"
+
+msgid "Steps and their order come from the process model, not from the recording time. Click an event to see its EPCIS content."
+msgstr "Vaiheet ja niiden järjestys tulevat prosessimallista, eivät kirjausajasta. Napsauta tapahtumaa nähdäksesi sen EPCIS-sisällön."
+
+msgid "Steps of the process"
+msgstr "Prosessin vaiheet"
+
+msgid "Stocking the shelf"
+msgstr "Hyllytys"
+
+msgid "Storage"
+msgstr "Säilytys"
+
+msgid "Storage: not known"
+msgstr "Säilytys: ei tiedossa"
+
+msgid "Store"
+msgstr "Kauppa"
+
+msgid "Store back room"
+msgstr "Kaupan takavarasto"
+
+msgid "Stores"
+msgstr "Kaupat"
+
+msgid "Storing"
+msgstr "Varastointi"
+
+msgid "Story"
+msgstr "Tarina"
+
+msgid "Subscriptions (push to partner systems)"
+msgstr "Tilaukset (lähetys kumppanien järjestelmiin)"
+
+msgid "Sugar content must be a number."
+msgstr "Sokeripitoisuuden on oltava luku."
+
+msgid "Sugar content °Brix"
+msgstr "Sokeripitoisuus °Brix"
+
+msgid "Suggestions"
+msgstr "Ehdotukset"
+
+msgid "Summarise this season: harvested kilograms, packs sold and waste."
+msgstr "Tiivistä tämä kausi: korjatut kilot, myydyt pakkaukset ja hävikki."
+
+msgid "Supported query parameters: eventType, GE_/LT_eventTime, GE_/LT_recordTime, EQ_bizStep, EQ_disposition, EQ_action, EQ_readPoint, EQ_bizLocation, MATCH_epc, MATCH_anyEPC, MATCH_parentID, MATCH_inputEPC, MATCH_outputEPC, MATCH_epcClass, EQ_eventID, perPage, nextPageToken."
+msgstr "Tuetut kyselyparametrit: eventType, GE_/LT_eventTime, GE_/LT_recordTime, EQ_bizStep, EQ_disposition, EQ_action, EQ_readPoint, EQ_bizLocation, MATCH_epc, MATCH_anyEPC, MATCH_parentID, MATCH_inputEPC, MATCH_outputEPC, MATCH_epcClass, EQ_eventID, perPage, nextPageToken."
+
+msgid "Sweetness (°Brix)"
+msgstr "Makeus (°Brix)"
+
+msgid "Switch a menu item on or off for a role; the change applies at the next page load. A role that sees all events (authority, administrator) is not limited to its own party. Inactive roles are shown dimmed: their settings are kept but not in force until the role is active again."
+msgstr "Kytke valikon kohta roolille päälle tai pois; muutos tulee voimaan seuraavalla sivulatauksella. Rooli, joka näkee kaikki tapahtumat (viranomainen, pääkäyttäjä), ei ole rajattu omaan toimijaansa. Ei aktiiviset roolit näkyvät himmennettyinä: niiden asetukset säilyvät, mutta eivät ole voimassa ennen kuin rooli on taas aktiivinen."
+
+msgid "Synchronise now"
+msgstr "Synkronoi nyt"
+
+msgid "Synchronised: %(n)s events sent."
+msgstr "Synkronoitu: %(n)s tapahtumaa lähetetty."
+
+msgid "System name, e.g. ERP"
+msgstr "Järjestelmän nimi, esim. ERP"
+
+msgid "Systems other than Bluupick use the standard EPCIS 2.0 REST interface: they send events with a token and receive new events through subscriptions (webhook push)."
+msgstr "Muut kuin Bluupick-järjestelmät käyttävät standardia EPCIS 2.0 REST -rajapintaa: ne lähettävät tapahtumia tokenilla ja saavat uudet tapahtumat tilauksina (webhook-push)."
+
+msgid "Take into use"
+msgstr "Ota käyttöön"
+
+msgid "Take out of use"
+msgstr "Poista käytöstä"
+
+msgid "Target not found"
+msgstr "Kohdetta ei löytynyt"
+
+msgid "Target not found: %(p)s is not a participant of the process."
+msgstr "Kohdetta ei löytynyt: %(p)s ei ole prosessin osallinen."
+
+msgid "Target not found: product %(g)s is not in any process."
+msgstr "Kohdetta ei löytynyt: tuote %(g)s ei kuulu mihinkään prosessiin."
+
+msgid "Target not found: the party of the location is not known."
+msgstr "Kohdetta ei löytynyt: sijainnin toimija ei ole tiedossa."
+
+msgid "Temperature"
+msgstr "Lämpötila"
+
+msgid "Temperature must be a number."
+msgstr "Lämpötilan on oltava luku."
+
+msgid "Temperature rose to %(t)s °C (limit %(l)s °C) in %(n)s event(s)."
+msgstr "Lämpötila nousi %(t)s °C:seen (raja %(l)s °C) %(n)s tapahtumassa."
+
+msgid "Text"
+msgstr "Teksti"
+
+msgid "The 18-digit code of the pallet label (SSCC). The contents below are added to this pallet."
+msgstr "Lavalapun 18-numeroinen tunnus (SSCC). Alla oleva sisältö lisätään tälle lavalle."
+
+msgid "The 18-digit code of the pallet or roll cage label (SSCC) that is shipped or received."
+msgstr "Lähetettävän tai vastaanotettavan lavan tai rullakon lapun 18-numeroinen tunnus (SSCC)."
+
+msgid "The AI assistant could not answer this question."
+msgstr "AI-apuri ei voinut vastata tähän kysymykseen."
+
+msgid "The AI assistant is not connected yet. An administrator can add a Claude API key under Administration > AI settings."
+msgstr "AI-apuria ei ole vielä kytketty. Pääkäyttäjä voi lisätä Clauden API-avaimen kohdassa Ylläpito > AI-asetukset."
+
+msgid "The AI service is busy. Try again in a moment."
+msgstr "AI-palvelu on ruuhkautunut. Yritä hetken kuluttua uudelleen."
+
+msgid "The AI service returned an error (%(e)s)."
+msgstr "AI-palvelu palautti virheen (%(e)s)."
+
+msgid "The Claude API key was rejected."
+msgstr "Clauden API-avain hylättiin."
+
+msgid "The GS1 company prefix is 6–12 digits."
+msgstr "GS1-yritystunniste on 6–12 numeroa."
+
+msgid "The SHA-256 content hash of all %(n)s events matches the captured content."
+msgstr "Kaikkien %(n)s tapahtuman SHA-256-sisältötiiviste vastaa kirjattua sisältöä."
+
+msgid "The SHA-256 content hash of every event matches the captured content."
+msgstr "Jokaisen tapahtuman SHA-256-sisältötiiviste vastaa kirjattua sisältöä."
+
+msgid "The address is not allowed: %(why)s"
+msgstr "Osoite ei ole sallittu: %(why)s"
+
+msgid "The administrator role cannot be deleted."
+msgstr "Pääkäyttäjäroolia ei voi poistaa."
+
+msgid "The administrator role is always active and cannot be deleted."
+msgstr "Pääkäyttäjärooli on aina aktiivinen, eikä sitä voi poistaa."
+
+msgid "The administrator role is always active."
+msgstr "Pääkäyttäjärooli on aina aktiivinen."
+
+msgid "The area is not valid GeoJSON."
+msgstr "Alue ei ole kelvollista GeoJSONia."
+
+msgid "The area is too large."
+msgstr "Alue on liian suuri."
+
+msgid "The area must be a polygon (GeoJSON Polygon or MultiPolygon)."
+msgstr "Alueen pitää olla monikulmio (GeoJSON Polygon tai MultiPolygon)."
+
+msgid "The checks are computed from the EPCIS events: the harvest event and its ILMD, GLN registry, mass balance between harvested and packed weight, receiving of every shipped SSCC, sensor data against limits, SHA-256 hash of each event and the producer certificates."
+msgstr "Tarkistukset lasketaan EPCIS-tapahtumista: sadonkorjuutapahtuma ja sen ILMD, GLN-rekisteri, korjatun ja pakatun painon massatase, jokaisen lähetetyn SSCC:n vastaanotto, anturitieto raja-arvoja vasten, jokaisen tapahtuman SHA-256-tiiviste ja tuottajan sertifikaatit."
+
+msgid "The claimed %(c)s certificate was not found for every producer."
+msgstr "Ilmoitettua %(c)s-sertifikaattia ei löytynyt kaikilta tuottajilta."
+
+msgid "The code must contain a GTIN (01) and a lot (10): %(c)s"
+msgstr "Koodissa pitää olla GTIN (01) ja erä (10): %(c)s"
+
+msgid "The colour of the line to each next step in the process pictures, e.g. to highlight one route. Press – to return to the default colour."
+msgstr "Viivan väri kuhunkin seuraavaan vaiheeseen prosessikuvissa, esim. yhden reitin korostamiseen. Paina – palataksesi oletusväriin."
+
+msgid "The connection of the AI assistant to Claude: the API key, the model and the effort level. The key is stored encrypted in the database; a key set as ANTHROPIC_API_KEY in the .env file takes precedence."
+msgstr "AI-apurin yhteys Claudeen: API-avain, malli ja päättelyn taso. Avain tallennetaan salattuna tietokantaan; .env-tiedoston ANTHROPIC_API_KEY menee sen edelle."
+
+msgid "The consumer sees the reason as a warning on top of the berry passport."
+msgstr "Kuluttaja näkee syyn varoituksena marjapassin päällä."
+
+msgid "The document could not be read: %(e)s"
+msgstr "Dokumenttia ei voitu lukea: %(e)s"
+
+msgid "The event could not be recorded. Check the values and try again."
+msgstr "Tapahtumaa ei voitu kirjata. Tarkista arvot ja yritä uudelleen."
+
+msgid "The event type, business step and disposition come from the step, and the screen is shown only to users recording as the party of the step. Products come from the process and the receiver is the party of the next step."
+msgstr "Tapahtumatyyppi, liiketoimintavaihe ja tila tulevat vaiheesta, ja näyttö näkyy vain käyttäjille, jotka kirjaavat vaiheen toimijana. Tuotteet tulevat prosessista ja vastaanottaja on seuraavan vaiheen toimija."
+
+msgid "The event was deleted. Processes were updated accordingly."
+msgstr "Tapahtuma poistettiin. Prosessit päivitettiin sen mukaisesti."
+
+msgid "The event was rejected."
+msgstr "Tapahtuma hylättiin."
+
+msgid "The events that create a lot in this step (transformation or commissioning) contain the named lot master data (ILMD) fields."
+msgstr "Vaiheen erän luovissa tapahtumissa (muunnos tai erän luonti) on nimetyt erätietokentät (ILMD)."
+
+msgid "The file is not a Bluugo process model."
+msgstr "Tiedosto ei ole Bluugon prosessimalli."
+
+msgid "The harvest must be recorded by a party of this stage. – = any party."
+msgstr "Sadonkorjuun pitää kirjata tämän ketjuvaiheen toimija. – = kuka tahansa toimija."
+
+msgid "The journey of the lot along the chain"
+msgstr "Erän matka ketjussa"
+
+msgid "The journey of this pack"
+msgstr "Tämän rasian matka"
+
+msgid "The linked step is no longer in a process in use."
+msgstr "Sidottu vaihe ei ole enää käytössä olevassa prosessissa."
+
+msgid "The lot cannot be recorded any more in any step of the process."
+msgstr "Erää ei voi enää kirjata missään prosessin vaiheessa."
+
+msgid "The lot code printed on the pack or pallet label, e.g. the harvest date and field."
+msgstr "Pakkaukseen tai lavalappuun merkitty eränumero, esim. sadonkorjuupäivä ja lohko."
+
+msgid "The lot has an origin (harvest) event with the required lot data, recorded by a registered producer."
+msgstr "Erällä on alkuperätapahtuma (sadonkorjuu) pakollisine erätietoineen, ja sen on kirjannut rekisteröity tuottaja."
+
+msgid "The lot may have at most 20 letters, digits and the characters - . / _"
+msgstr "Erässä voi olla enintään 20 kirjainta, numeroa ja merkkejä - . / _"
+
+msgid "The lot on the pallet. Leave empty if the contents were recorded in a pallet assembly step."
+msgstr "Lavalla oleva erä. Jätä tyhjäksi, jos sisältö on kirjattu lavan kokoamisvaiheessa."
+
+msgid "The map is switched off (BEPCIS_MAP_TILES is empty)."
+msgstr "Kartta on pois käytöstä (BEPCIS_MAP_TILES on tyhjä)."
+
+msgid "The number of crates must be a whole number."
+msgstr "Laatikoiden määrän on oltava kokonaisluku."
+
+msgid "The number of the purchase order or other business document the event belongs to."
+msgstr "Ostotilauksen tai muun liiketoiminta-asiakirjan numero, johon tapahtuma liittyy."
+
+msgid "The other system creates a token for your party"
+msgstr "Toinen järjestelmä luo tokenin sinun toimijallesi"
+
+msgid "The packages need %(need)s kg, but the input lots have only %(kg)s kg."
+msgstr "Pakkauksiin tarvitaan %(need)s kg, mutta raaka-aine-eriä on annettu vain %(kg)s kg."
+
+msgid "The packed lot has no harvest event: origin cannot be shown."
+msgstr "Pakatulla erällä ei ole sadonkorjuutapahtumaa: alkuperää ei voida osoittaa."
+
+msgid "The packed product does not match the berry of the input lots."
+msgstr "Pakattu tuote ei vastaa raaka-aine-erien marjaa."
+
+msgid "The party who records this step. One step has one party; choosing it also adds the party to the participating parties."
+msgstr "Toimija, joka kirjaa tämän vaiheen. Yhdellä vaiheella on yksi toimija; valinta lisää toimijan myös prosessin osallisiin."
+
+msgid "The places of this party, for example field parcels, a packing house or a store. Each location can have its own GLN, or the party's GLN with an extension."
+msgstr "Toimijan paikat, esimerkiksi peltolohkot, pakkaamo tai kauppa. Jokaisella sijainnilla voi olla oma GLN tai toimijan GLN ja laajennus."
+
+msgid "The process is in use as soon as it is saved. Events about its products from its parties join it automatically. A process that is not in use is kept but no lots are linked to it."
+msgstr "Prosessi on käytössä heti tallennuksen jälkeen. Sen toimijoiden tapahtumat sen tuotteista liittyvät siihen automaattisesti. Käytöstä poistettu prosessi säilyy, mutta siihen ei liity eriä."
+
+msgid "The process is in use."
+msgstr "Prosessi on käytössä."
+
+msgid "The process is no longer in use."
+msgstr "Prosessi ei ole enää käytössä."
+
+msgid "The process of lot %(l)s was deleted: %(n)s EPCIS events."
+msgstr "Erän %(l)s prosessi poistettiin: %(n)s EPCIS-sanomaa."
+
+msgid "The producers hold the certificate the product claims."
+msgstr "Tuottajilla on tuotteen väittämä sertifikaatti."
+
+msgid "The reason is shown as a warning on top of the berry passport. After the recall the lot cannot be recorded in any step of the process."
+msgstr "Syy näytetään varoituksena marjapassin päällä. Takaisinvedon jälkeen erää ei voi enää kirjata missään prosessin vaiheessa."
+
+msgid "The recall could not be recorded: the lot has no party."
+msgstr "Takaisinvetoa ei voitu kirjata: erällä ei ole toimijaa."
+
+msgid "The return connection is created and data starts to move"
+msgstr "Vastayhteys syntyy ja tiedot alkavat liikkua"
+
+msgid "The role decides which menus the user has. Leave the password empty to keep the current one."
+msgstr "Rooli määrää käyttäjän valikot. Jätä salasana tyhjäksi, niin nykyinen säilyy."
+
+msgid "The role is inactive: the user has no menus until an active role is chosen."
+msgstr "Rooli ei ole aktiivinen: käyttäjällä ei ole valikoita ennen kuin aktiivinen rooli valitaan."
+
+msgid "The same input lots are also used in these lots, whose origin data is deleted too:"
+msgstr "Samoja raaka-aine-eriä on käytetty myös näissä erissä, joiden alkuperätiedot poistuvat samalla:"
+
+msgid "The same raw material lots are also in"
+msgstr "Samat raaka-aine-erät ovat myös näissä"
+
+msgid "The sections, story and publishing are set once for each consumer pack product and apply to all its lots."
+msgstr "Osiot, tarina ja julkaisu asetetaan kerran kullekin kuluttajapakkaukselle, ja ne koskevat kaikkia sen eriä."
+
+msgid "The step is no longer in a process in use and is removed when you save"
+msgstr "Vaihe ei ole enää käytössä olevassa prosessissa ja poistuu tallennettaessa"
+
+msgid "The step that must be found in the chain."
+msgstr "Vaihe, jonka pitää löytyä ketjusta."
+
+msgid "The step whose lot-creating events (packing or harvest) are checked."
+msgstr "Vaihe, jonka erän luovat tapahtumat (pakkaus tai sadonkorjuu) tarkistetaan."
+
+msgid "The step whose quantities are compared."
+msgstr "Vaihe, jonka määriä verrataan."
+
+msgid "The steps as a route. A branch shows the alternatives; the lot takes one or, when it is split, several of them."
+msgstr "Vaiheet reittinä. Haara näyttää vaihtoehdot; erä kulkee yhtä niistä tai jaettuna useampaa."
+
+msgid "The steps of the process in order and the checks run on every lot. An event belongs to the first step it matches, so the chain forms the same way whatever order the parties record in."
+msgstr "Prosessin vaiheet järjestyksessä ja jokaiselle erälle ajettavat tarkistukset. Tapahtuma kuuluu ensimmäiseen vaiheeseen, jonka ehdot se täyttää, joten ketju muodostuu samoin riippumatta siitä, missä järjestyksessä toimijat kirjaavat."
+
+msgid "The steps of the process in order, from origin to the consumer. Press Add step and choose the party and business step of the step below. An event belongs to the first step whose party, business step and event type it matches. Drag a step to another place or move it with the arrows; the order comes from here, not from the recording time. A step continues to the next step in order unless you choose its next steps: several next steps make a branch, and the branches can join again in a later step."
+msgstr "Prosessin vaiheet järjestyksessä alkuperästä kuluttajaan. Paina Lisää vaihe ja valitse alla vaiheen toimija ja liiketoimintavaihe. Tapahtuma kuuluu ensimmäiseen vaiheeseen, jonka toimija, liiketoimintavaihe ja tapahtumatyyppi täsmäävät. Raahaa vaihe toiseen kohtaan tai siirrä sitä nuolilla; järjestys tulee tästä, ei kirjausajasta. Vaihe jatkuu järjestyksessä seuraavaan vaiheeseen, ellet valitse sen seuraavia vaiheita: useampi seuraava vaihe tekee haaran, ja haarat voivat yhtyä taas myöhemmässä vaiheessa."
+
+msgid "The storage temperature of the product is not known: give the rule a temperature limit."
+msgstr "Tuotteen säilytyslämpötila ei ole tiedossa: anna säännölle lämpötilaraja."
+
+msgid "The text is not a valid area yet."
+msgstr "Teksti ei ole vielä kelvollinen alue."
+
+msgid "The weight packed may not exceed the weight of the input lots."
+msgstr "Pakattu paino ei saa ylittää syöte-erien painoa."
+
+msgid "The whole journey of one consumer lot, assembled from the EPCIS events of every party: origin, packing, logistics, store and consumer."
+msgstr "Yhden kuluttajaerän koko matka koottuna kaikkien toimijoiden EPCIS-tapahtumista: alkuperä, pakkaus, logistiikka, kauppa ja kuluttaja."
+
+msgid "Thinking"
+msgstr "Mietin"
+
+msgid "This check needs no settings."
+msgstr "Tämä tarkistus ei tarvitse asetuksia."
+
+msgid "This event is not linked to any consumer lot yet."
+msgstr "Tapahtumaa ei ole vielä liitetty mihinkään kuluttajaerään."
+
+msgid "This step is recorded by another party. You can record only the steps of your own parties, so use the example as a model."
+msgstr "Tämän vaiheen kirjaa toinen toimija. Voit kirjata vain omien toimijoidesi vaiheita, joten käytä esimerkkiä mallina."
+
+msgid "Tick a party to give it to the user; its locations open below it. Tick the locations where the user works, or none to give all the locations of the party. In the mobile app the user chooses which party and location to record as."
+msgstr "Valitse toimija antaaksesi sen käyttäjälle; sen sijainnit avautuvat alle. Valitse sijainnit, joissa käyttäjä työskentelee, tai ei yhtään, jolloin käyttäjä saa kaikki toimijan sijainnit. Mobiilissa käyttäjä valitsee, minkä toimijan ja sijainnin nimissä hän kirjaa."
+
+msgid "Tick the menu items the role may open. The same settings can be switched on the Roles and menus page. The administrator role always keeps Roles and menus."
+msgstr "Valitse valikot, jotka rooli saa avata. Samat asetukset voi kytkeä Roolit ja valikot -sivulla. Pääkäyttäjäroolilla säilyy aina Roolit ja valikot."
+
+msgid "Tick the steps of the process chain that the users of this role record. One role can have several steps, also of different parties, e.g. receiving and shipping, or a wholesaler and a terminal. The mobile app shows the users the screens of these steps, and an event is recorded as the party of the step when the user belongs to that party."
+msgstr "Valitse prosessin ketjun vaiheet, jotka tämän roolin käyttäjät kirjaavat. Roolilla voi olla monta vaihetta, myös eri toimijoiden, esim. vastaanotto ja lähetys tai tukku ja terminaali. Mobiili näyttää käyttäjille näiden vaiheiden näytöt, ja tapahtuma kirjataan vaiheen toimijan nimissä, kun käyttäjä kuuluu siihen toimijaan."
+
+msgid "Tick the steps whose sensor readings are checked. Nothing ticked = every step."
+msgstr "Valitse vaiheet, joiden anturilukemat tarkistetaan. Ei valintaa = kaikki vaiheet."
+
+msgid "Time"
+msgstr "Aika"
+
+msgid "Time of the event"
+msgstr "Tapahtuman aika"
+
+msgid "Tip"
+msgstr "Vinkki"
+
+msgid "Tips"
+msgstr "Vinkit"
+
+msgid "Title"
+msgstr "Otsikko"
+
+msgid "To whom the goods are sent. By default the party of the next step of the process."
+msgstr "Kenelle tavara lähetetään. Oletuksena prosessin seuraavan vaiheen toimija."
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Tokens for other systems"
+msgstr "Tokenit toisille järjestelmille"
+
+msgid "Too many failed sign-in attempts. Try again in 15 minutes."
+msgstr "Liian monta epäonnistunutta kirjautumista. Yritä uudelleen 15 minuutin kuluttua."
+
+msgid "Transaction event"
+msgstr "Liiketoimitapahtuma"
+
+msgid "Transformation"
+msgstr "Muunnos"
+
+msgid "Transformation event"
+msgstr "Muunnostapahtuma"
+
+msgid "Transporting"
+msgstr "Kuljetus"
+
+msgid "Try asking"
+msgstr "Kokeile kysyä"
+
+msgid "Two checks have the same key: %(k)s"
+msgstr "Kahdella tarkistuksella on sama avain: %(k)s"
+
+msgid "Two steps have the same key: %(k)s"
+msgstr "Kahdella vaiheella on sama avain: %(k)s"
+
+msgid "Type"
+msgstr "Tyyppi"
+
+msgid "Type or paste a code"
+msgstr "Kirjoita tai liitä koodi"
+
+msgid "Typed"
+msgstr "Kirjoitettu"
+
+msgid "Unbroken chain"
+msgstr "Katkeamaton ketju"
+
+msgid "Undo point"
+msgstr "Kumoa piste"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Unpacking"
+msgstr "Purku"
+
+msgid "Unsaved changes"
+msgstr "Tallentamattomia muutoksia"
+
+msgid "Until"
+msgstr "Asti"
+
+msgid "Update message"
+msgstr "Päivitä sanoma"
+
+msgid "Upper limit °C (empty = by product)"
+msgstr "Yläraja °C (tyhjä = tuotteen mukaan)"
+
+msgid "Use JSON-LD example"
+msgstr "Käytä JSON-LD-esimerkkiä"
+
+msgid "Use XML example"
+msgstr "Käytä XML-esimerkkiä"
+
+msgid "Used in this lot kg"
+msgstr "Käytetty tähän erään kg"
+
+msgid "User"
+msgstr "Käyttäjä"
+
+msgid "User %(u)s created."
+msgstr "Käyttäjä %(u)s luotu."
+
+msgid "User %(u)s saved."
+msgstr "Käyttäjä %(u)s tallennettu."
+
+msgid "Username"
+msgstr "Käyttäjätunnus"
+
+msgid "Username is empty or already taken."
+msgstr "Käyttäjätunnus on tyhjä tai jo käytössä."
+
+msgid "Users"
+msgstr "Käyttäjät"
+
+msgid "Validate and capture"
+msgstr "Validoi ja kirjaa"
+
+msgid "Variety"
+msgstr "Lajike"
+
+msgid "Vehicle"
+msgstr "Ajoneuvo"
+
+msgid "Verification"
+msgstr "Todentaminen"
+
+msgid "Verified"
+msgstr "Todennettu"
+
+msgid "Verified with remarks"
+msgstr "Todennettu, huomioita"
+
+msgid "Waiting"
+msgstr "Odottaa"
+
+msgid "Waiting for records"
+msgstr "Odottaa kirjauksia"
+
+msgid "Waste"
+msgstr "Hävikki"
+
+msgid "What does SSCC 364301000000010565 contain and where is it now?"
+msgstr "Mitä SSCC 364301000000010565 sisältää ja missä se on nyt?"
+
+msgid "What happens in the step (CBV bizStep), e.g. harvesting, packing, shipping or receiving. One business step per step."
+msgstr "Mitä vaiheessa tapahtuu (CBV bizStep), esim. sadonkorjuu, pakkaus, lähetys tai vastaanotto. Yksi liiketoimintavaihe per vaihe."
+
+msgid "What is checked"
+msgstr "Mitä tarkistetaan"
+
+msgid "What is never shown to consumers: purchase orders, despatch advices, quantities per store and other commercial data."
+msgstr "Kuluttajille ei koskaan näytetä: ostotilauksia, lähetysluetteloita, kauppakohtaisia määriä eikä muuta kaupallista tietoa."
+
+msgid "What is on the pallet. When the product and lot are given, the shipment is linked to the lot without a separate pallet assembly event."
+msgstr "Mitä lavalla on. Kun tuote ja erä annetaan, lähetys liittyy erään ilman erillistä lavan kokoamistapahtumaa."
+
+msgid "What is this?"
+msgstr "Mikä tämä on?"
+
+msgid "What moves automatically"
+msgstr "Mikä liikkuu automaattisesti"
+
+msgid "What the assistant can use"
+msgstr "Mitä apuri voi käyttää"
+
+msgid "When the check fails"
+msgstr "Kun tarkistus ei täyty"
+
+msgid "When the event happened. Usually the moment of recording; the time zone is added automatically."
+msgstr "Milloin tapahtuma tapahtui. Yleensä kirjaushetki; aikavyöhyke lisätään automaattisesti."
+
+msgid "When this step has been recorded, the earlier step is required."
+msgstr "Kun tämä vaihe on kirjattu, aiempi vaihe vaaditaan."
+
+msgid "Where it comes from"
+msgstr "Mistä se tulee"
+
+msgid "Where the berries were harvested"
+msgstr "Missä marjat korjattiin"
+
+msgid "Where the event was done, e.g. the field parcel, packing house or store of the party of the step."
+msgstr "Missä tapahtuma tehtiin, esim. vaiheen toimijan peltolohko, pakkaamo tai kauppa."
+
+msgid "Where were the strawberries of lot 260711MA picked, and which stores sold them?"
+msgstr "Missä erän 260711MA mansikat poimittiin ja mitkä kaupat myivät ne?"
+
+msgid "Which lots did not pass origin verification and why?"
+msgstr "Mitkä erät eivät läpäisseet alkuperän todentamista ja miksi?"
+
+msgid "Which product the event concerns. The products of the process are listed."
+msgstr "Mitä tuotetta tapahtuma koskee. Listassa ovat prosessin tuotteet."
+
+msgid "While origin is not verified, the consumer sees 'Origin data is being checked' instead of the verified badge."
+msgstr "Niin kauan kuin alkuperää ei ole todennettu, kuluttaja näkee merkinnän 'Alkuperätietoja tarkistetaan' todennetun merkin sijaan."
+
+msgid "Wholesale / logistics"
+msgstr "Tukku / logistiikka"
+
+msgid "Wild berries from"
+msgstr "Luonnonmarjoja toimittaa"
+
+msgid "Within a step, the quantity leaving (e.g. sold and waste) may not exceed the quantity that came in."
+msgstr "Vaiheen sisällä lähtevä määrä (esim. myyty ja hävikki) ei saa ylittää sisään tullutta määrää."
+
+msgid "Write a question."
+msgstr "Kirjoita kysymys."
+
+msgid "Write the area as GeoJSON or as coordinate pairs “latitude, longitude”, one point per line."
+msgstr "Kirjoita alue GeoJSONina tai koordinaattipareina ”leveysaste, pituusaste”, yksi piste per rivi."
+
+msgid "Wrong username or password."
+msgstr "Väärä käyttäjätunnus tai salasana."
+
+msgid "Yes"
+msgstr "Kyllä"
+
+msgid "You can view the process but not change it."
+msgstr "Voit katsoa prosessia, mutta et muuttaa sitä."
+
+msgid "You see the whole journey of a lot you have handled. Commercial references of other parties are hidden."
+msgstr "Näet käsittelemäsi erän koko matkan. Muiden toimijoiden kaupalliset viitteet on piilotettu."
+
+msgid "Your party is inactive. New events cannot be recorded."
+msgstr "Toimijasi ei ole aktiivinen. Uusia tapahtumia ei voi kirjata."
+
+msgid "Your role has no access to the EPCIS monitor"
+msgstr "Roolillasi ei ole oikeutta EPCIS-monitoriin"
+
+msgid "Your role has no access to the berry passports"
+msgstr "Roolillasi ei ole oikeutta marjapasseihin"
+
+msgid "Your role has no menu items or it has been marked inactive. Ask an administrator to give your user an active role."
+msgstr "Roolillasi ei ole valikoita tai se on merkitty ei aktiiviseksi. Pyydä pääkäyttäjää antamaan tunnuksellesi aktiivinen rooli."
+
+msgid "Your session has expired. Log in again and record the event once more."
+msgstr "Istunto on vanhentunut. Kirjaudu uudelleen ja tee kirjaus uudestaan."
+
+msgid "Your user is not linked to a party."
+msgstr "Käyttäjääsi ei ole liitetty toimijaan."
+
+msgid "a single event as JSON-LD"
+msgstr "yksittäinen tapahtuma JSON-LD-muodossa"
+
+msgid "address of its system"
+msgstr "sen järjestelmän osoite"
+
+msgid "address of this system"
+msgstr "tämän järjestelmän osoite"
+
+msgid "all locations of the parties"
+msgstr "toimijoiden kaikki sijainnit"
+
+msgid "any"
+msgstr "mikä tahansa"
+
+msgid "best before"
+msgstr "parasta ennen"
+
+msgid "business step and disposition against CBV 2.0"
+msgstr "liiketoimintavaihe ja tila CBV 2.0 -sanastoa vasten"
+
+msgid "capture job status"
+msgstr "kirjauserän tila"
+
+msgid "case"
+msgstr "laatikko"
+
+msgid "cases"
+msgstr "laatikkoa"
+
+msgid "chain overview and season totals"
+msgstr "ketjun yleiskuva ja kauden kokonaismäärät"
+
+msgid "checks from"
+msgstr "tarkistusta"
+
+msgid "consumer scans"
+msgstr "kuluttajaskannausta"
+
+msgid "corners"
+msgstr "kulmaa"
+
+msgid "created automatically"
+msgstr "muodostetaan automaattisesti"
+
+msgid "days"
+msgstr "päivää"
+
+msgid "duplicates by eventID (idempotent capture)"
+msgstr "kaksoiskappaleet eventID:n perusteella (idempotentti kirjaus)"
+
+msgid "e.g. carrier (letters, digits and hyphens)"
+msgstr "esim. kuljettaja (kirjaimia, numeroita ja väliviivoja)"
+
+msgid "e.g. parcel number"
+msgstr "esim. lohkonumero"
+
+msgid "event type, action, eventTime and time zone"
+msgstr "tapahtumatyyppi, action, eventTime ja aikavyöhyke"
+
+msgid "events"
+msgstr "tapahtumaa"
+
+msgid "fresh"
+msgstr "tuore"
+
+msgid "from another system"
+msgstr "toisesta järjestelmästä"
+
+msgid "from the process step"
+msgstr "prosessin vaiheesta"
+
+msgid "frozen"
+msgstr "pakaste"
+
+msgid "full trace of a lot from harvest to store"
+msgstr "erän koko jäljitys sadonkorjuusta kauppaan"
+
+msgid "hidden"
+msgstr "piilotettu"
+
+msgid "input"
+msgstr "syöte"
+
+msgid "kept at %(a)s…%(b)s °C"
+msgstr "säilytetty %(a)s…%(b)s °C:ssa"
+
+msgid "kg"
+msgstr "kg"
+
+msgid "logistic units (SSCC)"
+msgstr "kuljetusyksikköä (SSCC)"
+
+msgid "lot"
+msgstr "erä"
+
+msgid "lots and their verification status"
+msgstr "erät ja niiden todentamisen tila"
+
+msgid "master data"
+msgstr "perustietoa"
+
+msgid "mean"
+msgstr "keskiarvo"
+
+msgid "missing: add a field"
+msgstr "puuttuu: lisää kenttä"
+
+msgid "models"
+msgstr "mallia"
+
+msgid "not limited to the user's own party (authority, administrator)"
+msgstr "ei rajattu käyttäjän omaan toimijaan (viranomainen, pääkäyttäjä)"
+
+msgid "one event"
+msgstr "yksi tapahtuma"
+
+msgid "output"
+msgstr "tuotos"
+
+msgid "packed"
+msgstr "pakattu"
+
+msgid "pallet"
+msgstr "lava"
+
+msgid "pcs"
+msgstr "kpl"
+
+msgid "pickers"
+msgstr "poimijaa"
+
+msgid "query (JSON-LD, or XML with Accept: application/xml)"
+msgstr "kysely (JSON-LD tai XML, kun Accept: application/xml)"
+
+msgid "read point and business location GLN against the party registry"
+msgstr "lukupisteen ja sijainnin GLN toimijarekisteriä vasten"
+
+msgid "received from"
+msgstr "vastaanotettu:"
+
+msgid "required"
+msgstr "pakollinen"
+
+msgid "revoked"
+msgstr "peruttu"
+
+msgid "roll cage"
+msgstr "rullakko"
+
+msgid "saved, encrypted"
+msgstr "tallennettu salattuna"
+
+msgid "scans"
+msgstr "skannausta"
+
+msgid "sections"
+msgstr "osiota"
+
+msgid "sensor data against the cold chain limits"
+msgstr "anturitieto kylmäketjun raja-arvoja vasten"
+
+msgid "sent to"
+msgstr "lähetetty:"
+
+msgid "shelf life"
+msgstr "säilyvyys"
+
+msgid "single event"
+msgstr "yksittäinen tapahtuma"
+
+msgid "steps"
+msgstr "vaihetta"
+
+msgid "updates automatically"
+msgstr "päivittyy automaattisesti"
+
+msgid "vocabularies"
+msgstr "sanastot"
+
+msgid "written by this screen"
+msgstr "näyttö kirjaa"
+
+msgid "°C"
+msgstr "°C"
+
+msgid "–"
+msgstr "–"

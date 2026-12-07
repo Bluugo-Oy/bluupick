@@ -1,0 +1,131 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block title %}{{ d.model.name|loc|default:d.model.code }} · {{ d.lot }}{% endblock %}
+{% block heading %}<h1>{% icon "fa-diagram-project" %} {% translate "Process" %}</h1>
+<div class="sub">{% translate "The whole journey of one consumer lot, assembled from the EPCIS events of every party: origin, packing, logistics, store and consumer." %}</div>{% endblock %}
+{% block actions %}
+<form method="get" action="" onsubmit="location.href='../'+this.lot.value+'/';return false" class="toolbar" style="margin:0">
+  {% if prev %}<a class="btn sm ghost" href="{% url 'epcis:process' d.gtin prev %}" title="{% translate 'Previous lot' %}">{% icon "fa-chevron-left" %}</a>{% endif %}
+  <select name="lot" onchange="this.form.onsubmit()" aria-label="{% translate 'Lot' %}">{% for l in all_lots %}<option value="{{ l }}" {% if l == d.lot %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  {% if next %}<a class="btn sm ghost" href="{% url 'epcis:process' d.gtin next %}" title="{% translate 'Next lot' %}">{% icon "fa-chevron-right" %}</a>{% endif %}
+</form>
+{% if can_monitor %}<a class="btn ghost" href="{% url 'epcis:monitor' %}?gtin={{ d.gtin }}&lot={{ d.lot }}">{% icon "fa-wave-square" %} {% translate "Events in the monitor" %}</a>{% else %}<span class="btn ghost off" aria-disabled="true" title="{% translate 'Your role has no access to the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Events in the monitor" %}</span>{% endif %}
+{% if d.item.level == "consumer" or d.item.level == "case" %}{% if can_passports %}<a class="btn" href="{% url 'passport:detail' d.gtin d.lot %}">{% icon "fa-passport" %} {% translate "Berry passport" %}</a>{% else %}<span class="btn off" aria-disabled="true" title="{% translate 'Your role has no access to the berry passports' %}">{% icon "fa-passport" %} {% translate "Berry passport" %}</span>{% endif %}{% endif %}
+{% if request.user.is_superuser %}
+  {% if not recall %}<button type="button" class="btn warn" onclick="document.getElementById('dlg-recall').showModal()">{% icon "fa-triangle-exclamation" %} {% translate "Recall" %}</button>{% endif %}
+  <form method="post" action="{% url 'epcis:process_delete' d.gtin d.lot %}" style="margin:0"
+        onsubmit="return confirm(this.dataset.q)" data-q="{% blocktranslate with n=d.events|length lot=d.lot %}Are you sure? This deletes all {{ n }} EPCIS events of the process of lot {{ lot }} (harvest, packing, pallets, shipments, receipts and sales) and everything linked to them: the lot's recall and the passport scans.{% endblocktranslate %}{% if shared %} {% translate "The same input lots are also used in these lots, whose origin data is deleted too:" %}{% for s in shared %} {{ s.lot }}{% endfor %}{% endif %}">{% csrf_token %}
+    <button class="btn danger">{% icon "fa-trash" %} {% translate "Delete the process of the lot" %}</button></form>
+{% endif %}
+{% endblock %}
+{% block content %}
+{% if recall %}<div class="recall-banner">{% icon "fa-triangle-exclamation" %} <div><b>{% translate "Recalled" %} {{ recall.created|date:"j.n.Y H:i" }}</b><span>{{ recall.reason }}</span>
+  <small>{% translate "The lot cannot be recorded any more in any step of the process." %}</small></div></div>{% endif %}
+{% if request.user.is_superuser and not recall %}<dialog id="dlg-recall"><form method="post" action="{% url 'epcis:process_recall' d.gtin d.lot %}" class="modal-in">{% csrf_token %}
+  <div class="modal-h"><h2>{% icon "fa-triangle-exclamation" %} {% translate "Recall" %} · {{ d.lot }}</h2><button class="x" type="button" onclick="this.closest('dialog').close()">✕</button></div>
+  <p class="muted small">{% translate "The reason is shown as a warning on top of the berry passport. After the recall the lot cannot be recorded in any step of the process." %}</p>
+  <div class="row"><label for="f-reason">{% translate "Reason for the recall" %} *</label><textarea id="f-reason" name="reason" rows="4" maxlength="1000" required></textarea></div>
+  <div class="toolbar" style="margin-top:12px"><button class="btn warn">{% icon "fa-triangle-exclamation" %} {% translate "Recall the lot" %}</button></div>
+</form></dialog>{% endif %}
+<section class="pv-hero" style="--bc:{{ d.item.color }}">
+  <img class="berry" src="{% static d.item.image %}" alt="">
+  <div>
+    <h1>{% icon "fa-sitemap" %} {{ d.model.name|loc|default:d.model.code }}</h1>
+    <div class="muted">{{ d.item.label }} · {% translate "Lot" %} <b class="mono" style="color:var(--text)">{{ d.lot }}</b>{% if d.packed_at %} · {% translate "packed" %} {{ d.packed_at|date:"j.n.Y H:i" }}{% endif %}{% if d.best_before %} · {% translate "best before" %} {{ d.best_before }}{% endif %}</div>
+    <div class="codes">
+      <span class="tag">GTIN {{ d.gtin }}</span>{% if d.case_item %}<span class="tag">{% translate "case" %} GTIN {{ d.case_item.gtin }} · {{ d.case_item.contains_qty }} ×</span>{% endif %}
+      {% for p in d.producers %}<span class="tag" data-stage="producer">{% icon "fa-seedling" %} {{ p.name }} · GLN {{ p.gln }}</span>{% endfor %}
+      <span class="tag">{% icon "fa-qrcode" %} <a href="{{ dl }}" target="_blank">{{ dl_text }}</a></span>
+      <a class="tag" href="{% url 'chain:list' %}" title="{% translate 'Process model' %}">{% icon "fa-sitemap" %} {{ d.model.name|loc }}{% if d.model.version %} v{{ d.model.version }}{% endif %}</a>
+    </div>
+  </div>
+  <div class="pv-verdict box">
+    {% if d.status == "ok" %}<i class="fa-solid fa-shield-halved st-ok"></i><b>{% translate "Origin verified" %}</b>
+    {% elif d.status == "warn" %}<i class="fa-solid fa-triangle-exclamation st-warn"></i><b>{% translate "Verified with remarks" %}</b>
+    {% else %}<i class="fa-solid fa-circle-xmark st-fail"></i><b>{% translate "Origin not verified" %}</b>{% endif %}
+    <small>{{ d.checks|length }} {% translate "checks from" %} {{ d.events|length }} {% translate "events" %}</small>
+  </div>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-route" %} {% translate "The journey of the lot along the chain" %}</h2>
+    {% include "core/_tools.html" with label=_("Journey of the lot") info=_("One box for each step of the process model. The lines show the route: a step can branch (e.g. from the wholesaler to a terminal or straight to a store) and the branches join again. The route taken by this lot comes from the identifiers in the events (to whom each pallet was sent) and is drawn as a solid line; a step that is not on the route of this lot is faded. Each box shows the units identified in the events of that step: product and lot with quantities (input and output of a transformation) and logistic units (SSCC). A step on the route without events waits for records.") ask=_("Explain the route this lot has taken along the chain and where it is now.") %}</div>
+  <div class="pk-flow" data-flow="pk-edges">{% for n in packaging %}
+    <div class="pk-node {% if n.state == 'pending' or n.state == 'optional' %}pk-wait{% elif n.state == 'skipped' %}pk-skip{% endif %}" data-key="{{ n.key }}" style="--sc:{{ n.color }}"><div class="ic">{% icon n.icon %}</div>
+      <b>{{ n.label }}</b>
+      {% for l in n.lines %}<span>{% if l.in %}{% icon "fa-arrow-right-to-bracket" %} {% endif %}{{ l.qty|num }}{% if l.unit %} {{ l.unit }}{% endif %} · {{ l.what }}{% if l.lot %} <span class="mono">{{ l.lot }}</span>{% endif %}</span>
+      {% empty %}<span>{% if n.n %}{{ n.n|num }} {% translate "events" %}{% elif n.state == "skipped" %}{% translate "Not on the route of this lot" %}{% else %}{% translate "Waiting for records" %}{% endif %}</span>{% endfor %}
+      {% if n.ids %}<em>{{ n.ids|join:" · " }}</em>{% endif %}</div>
+  {% endfor %}</div>
+  {{ flow|json_script:"pk-edges" }}
+  <div style="margin-top:6px">{% include "epcis/_pips.html" with pips=pips %}</div>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-shield-halved" %} {% translate "Origin verification" %}</h2>
+    {% include "core/_tools.html" with label=_("Origin verification") info=_("The checks are computed from the EPCIS events: the harvest event and its ILMD, GLN registry, mass balance between harvested and packed weight, receiving of every shipped SSCC, sensor data against limits, SHA-256 hash of each event and the producer certificates.") ask=_("Explain the origin verification result of this lot in plain language.") %}</div>
+  <div class="checks">{% for c in d.checks %}
+    <div class="check st-{{ c.status }}"><i class="fa-solid {% if c.status == 'ok' %}fa-circle-check{% elif c.status == 'warn' %}fa-triangle-exclamation{% elif c.status == 'fail' %}fa-circle-xmark{% else %}fa-circle-minus{% endif %} st-{{ c.status }}"></i>
+      <div><b>{% icon c.icon %} {{ c.label }}</b><span>{{ c.detail }}</span></div></div>{% endfor %}</div>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-seedling" %} {% translate "Where the berries were harvested" %}</h2></div>
+  <div class="tbl"><table><thead><tr><th>{% translate "Harvest lot" %}</th><th>{% translate "Producer" %}</th><th>{% translate "Field / picking area" %}</th><th>{% translate "Variety" %}</th><th>{% translate "Harvested" %}</th><th class="num">{% translate "Harvested kg" %}</th><th class="num">{% translate "Used in this lot kg" %}</th><th class="num">{% translate "Pickers" %}</th></tr></thead><tbody>
+  {% for h in d.harvests %}<tr><td class="mono">{{ h.lot }}</td><td>{{ h.party.name }}</td><td>{{ h.field }}<br><span class="muted small mono">{{ h.ilmd|get:"bg:fieldParcelID"|default_if_none:"" }}</span></td><td>{{ h.ilmd|get:"bg:variety"|default_if_none:"" }}</td>
+    <td>{{ h.event.event_time|date:"j.n.Y H:i" }}</td><td class="num">{{ h.kg|num }}</td><td class="num {% if h.used > h.kg %}st-fail{% endif %}">{{ h.used|num }}</td><td class="num">{{ h.ilmd|get:"bg:pickers"|default_if_none:"" }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+
+<section style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-timeline" %} {% translate "Events by process step" %}</h2><span class="muted small">{% translate "Steps and their order come from the process model, not from the recording time. Click an event to see its EPCIS content." %}</span></div>
+  <div class="lanes">{% for lane in lanes %}
+    <div class="lane" data-stage="{{ lane.stage }}" style="--sc:{{ lane.color }}">
+      <div class="lane-h">{% icon lane.icon %} <b>{{ lane.label }}</b><small>{{ lane.events|length }}</small></div>
+      <div class="lane-b">{% for x in lane.events %}
+        <div class="lev{% if x.e.temp_alert %} alert{% endif %}" {% if can_monitor %}hx-get="{% url 'epcis:event' x.e.id %}" hx-target="#modal-body"{% else %}style="cursor:default"{% endif %} {% if sel_event == x.e.id|stringformat:"s" %}data-open="1"{% endif %}>
+          <span class="d">{% icon x.d.icon %}</span>
+          <div><b>{{ x.d.title }}</b><span>{{ x.e.event_time|date:"j.n. H:i" }} · {{ x.d.location }}</span><span class="mono">{{ x.d.objects|truncatechars:90 }}</span>
+            {% if x.d.temp is not None %}<span class="{% if x.e.temp_alert %}st-fail{% else %}muted{% endif %}">{% icon "fa-temperature-half" %} {{ x.d.temp|floatformat:1 }} °C</span>{% endif %}</div>
+        </div>{% empty %}<div class="empty small">{% if lane.state == "pending" %}{% icon "fa-hourglass-half" %} {% translate "Waiting for records" %}{% else %}–{% endif %}</div>{% endfor %}
+      </div>
+    </div>{% endfor %}
+  </div>
+</section>
+
+
+{% if shared %}
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-arrows-split" %} {% translate "The same raw material lots are also in" %}</h2></div>
+  <div>{% for x in shared %}<a class="tag" href="{% url 'epcis:process' x.gtin x.lot %}">{{ x.item.label|default:x.gtin }} · <span class="mono">{{ x.lot }}</span> · {% icon "fa-sitemap" %} {{ x.model.name|loc }}</a>{% endfor %}</div>
+</section>
+{% endif %}
+
+<div class="grid g12" style="margin-top:16px">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-map-location-dot" %} {% translate "Route" %}</h2></div>
+    {% localize off %}<svg class="fi-map" viewBox="0 0 {{ map.w }} {{ map.h }}" role="img" aria-label="{% translate 'Route of the lot on a map of Finland' %}">
+      <path class="land" d="{{ outline }}"/>
+      {% for r in map.routes %}<line class="route" data-stage="{{ r.stage }}" style="stroke:var(--sc)" x1="{{ r.x1 }}" y1="{{ r.y1 }}" x2="{{ r.x2 }}" y2="{{ r.y2 }}"/>{% endfor %}
+      {% for p in map.points %}<g data-stage="{{ p.stage }}"><circle class="pt" cx="{{ p.x }}" cy="{{ p.y }}" r="6" style="fill:var(--sc)"/><text x="{{ p.lx }}" y="{{ p.ly }}">{{ p.label }}</text></g>{% endfor %}
+    </svg>{% endlocalize %}
+    {% if map.missing %}<p class="muted small" style="margin:8px 0 0">{% icon "fa-circle-info" %} {% translate "Not on the map, because the location has no coordinates:" %} {{ map.missing|join:" · " }}</p>{% endif %}
+  </section>
+  <div class="grid">
+    <section class="card">
+      <div class="card-h"><h2>{% icon "fa-store" %} {% translate "Stores" %}</h2></div>
+      <div class="tbl"><table><thead><tr><th>{% translate "Store" %}</th><th class="num">{% translate "On shelf" %}</th><th class="num">{% translate "Sold" %}</th><th class="num">{% translate "Waste" %}</th><th>{% translate "Last sale" %}</th></tr></thead><tbody>
+      {% for s in d.stores %}<tr><td>{{ s.name }}</td><td class="num">{{ s.stocked|num }}</td><td class="num">{{ s.sold|num }}</td><td class="num">{{ s.waste|num }}</td><td>{{ s.last|date:"j.n. H:i" }}</td></tr>{% empty %}<tr><td colspan="5" class="muted">{% translate "Not yet in stores." %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    <section class="card">
+      <div class="card-h"><h2>{% icon "fa-mobile-screen" %} {% translate "Consumers who scanned the pack" %}</h2></div>
+      <div class="grid g2"><div><h3>{% translate "City" %}</h3>{% for c, n in cities %}<div class="kv" style="grid-template-columns:1fr auto"><div>{{ c|default:"–" }}</div><div class="num">{{ n }}</div></div>{% empty %}<span class="muted">–</span>{% endfor %}</div>
+        <div><h3>{% translate "Language" %}</h3>{% for c, n in langs %}<div class="kv" style="grid-template-columns:1fr auto"><div>{{ c|upper }}</div><div class="num">{{ n }}</div></div>{% empty %}<span class="muted">–</span>{% endfor %}</div></div>
+      <p class="muted small">{% translate "Scans are counted without personal data: only city and language." %}</p>
+    </section>
+  </div>
+</div>
+{% if masked_any %}<p class="muted small" style="margin-top:12px">{% icon "fa-lock" %} {% translate "You see the whole journey of a lot you have handled. Commercial references of other parties are hidden." %}</p>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/flow_graph.js' %}?v={{ static_v }}" defer></script>{% endblock %}

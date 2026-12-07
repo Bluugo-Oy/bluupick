@@ -1,0 +1,9 @@
+# Bluupick – Copyright (c) 2026 Bluugo Oy
+# SPDX-License-Identifier: MIT
+# Asennetaan kontin buildissa, ei isäntäkoneelle.
+Django==5.2.18
+whitenoise==6.12.0
+gunicorn==26.2.0
+anthropic==1.8.0   # AI-apuri (Claude)
+qrcode==8.2        # GS1 Digital Link -QR
+cryptography==50.0.1

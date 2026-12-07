@@ -1,0 +1,46 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-passport" %} {% translate "Berry passports" %}</h1>
+<div class="sub">{% translate "One row for each consumer lot. Every pack of the lot carries the same lot-level GS1 Digital Link, so one lot can be one pack or hundreds. The passport shows the steps of the process that are marked to be shown to the consumer." %}</div>{% endblock %}
+{% block content %}
+<form method="get" class="toolbar">
+  <label class="searchbox">{% icon "fa-magnifying-glass" %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'Lot or product…' %}"></label>
+  <select name="item" onchange="this.form.submit()" aria-label="{% translate 'Product' %}"><option value="">{% translate "All products" %}</option>
+    {% for x in items %}<option value="{{ x.item.gtin }}" {% if f.item == x.item.gtin %}selected{% endif %}>{{ x.item.label }}</option>{% endfor %}</select>
+  <select name="status" onchange="this.form.submit()" aria-label="{% translate 'State' %}"><option value="">{% translate "All states" %}</option>
+    <option value="ok" {% if f.status == "ok" %}selected{% endif %}>{% translate "Origin verified" %}</option>
+    <option value="warn" {% if f.status == "warn" %}selected{% endif %}>{% translate "Attention" %}</option>
+    <option value="fail" {% if f.status == "fail" %}selected{% endif %}>{% translate "Not verified" %}</option></select>
+  <button class="btn sm">{% icon "fa-filter" %} {% translate "Filter" %}</button>
+  <span class="spacer"></span><span class="muted small">{% blocktranslate count n=total %}{{ n }} row{% plural %}{{ n }} rows{% endblocktranslate %}</span>
+</form>
+<section class="card"><div class="tbl"><table>
+<thead><tr><th>{% translate "Product" %}</th><th>{% translate "Lot" %}</th><th>{% translate "Process" %}</th><th>{% translate "Steps" %}</th><th>{% translate "State" %}</th><th class="num">{% translate "Scans" %}</th><th>GS1 Digital Link</th><th></th></tr></thead><tbody>
+{% for r in page %}<tr>
+  <td><b>{{ r.item.label }}</b><br><span class="muted small mono">{{ r.item.gtin }}</span></td>
+  <td class="mono">{{ r.lot }}{% if r.recalled %}<br><span class="pill st-fail">{% icon "fa-triangle-exclamation" %} {% translate "Recalled" %}</span>{% endif %}</td>
+  <td class="small">{% icon "fa-sitemap" %} {{ r.d.model.name|loc|default:r.d.model.code }}</td>
+  <td class="small">{{ r.done }} / {{ r.total }}</td>
+  <td><span class="pill st-{{ r.d.status }}">{% if r.d.status == "ok" %}{% translate "Origin verified" %}{% elif r.d.status == "warn" %}{% translate "Attention" %}{% else %}{% translate "Not verified" %}{% endif %}</span></td>
+  <td class="num">{{ r.scans|num }}</td>
+  <td class="mono small" style="overflow-wrap:anywhere;max-width:260px">{{ r.dl }}</td>
+  <td style="white-space:nowrap"><a class="btn sm ghost" href="{% url 'passport:detail' r.item.gtin r.lot %}">{% icon "fa-eye" %} {% translate "Open" %}</a>
+    <a class="btn sm ghost" href="{% url 'passport:qr' r.item.gtin r.lot %}" target="_blank" title="QR">{% icon "fa-qrcode" %}</a></td>
+</tr>{% empty %}<tr><td colspan="8" class="muted">{% translate "No consumer lots yet. A passport is created when a consumer pack lot is recorded, for example in packing." %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if page.has_other_pages %}<div class="pager">
+  {% if page.has_previous %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.previous_page_number }}">{% icon "fa-chevron-left" %}</a>{% endif %}
+  <span class="muted small">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.next_page_number }}">{% icon "fa-chevron-right" %}</a>{% endif %}
+</div>{% endif %}
+</section>
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-sliders" %} {% translate "Passport settings by product" %}</h2><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Passport settings by product") info=_("The sections, story and publishing are set once for each consumer pack product and apply to all its lots.") %}</div>
+  <div class="tbl"><table><tbody>{% for x in items %}<tr>
+    <td><b>{{ x.item.label }}</b> <span class="muted small mono">{{ x.item.gtin }}</span></td>
+    <td class="small">{% if x.pp.published %}{% icon "fa-eye" %} {% translate "Published" %}{% else %}{% icon "fa-eye-slash" %} {% translate "Not published" %}{% endif %}{% if x.pp %} · {{ x.pp.sections|length }} {% translate "sections" %}{% endif %}</td>
+    <td><a class="btn sm ghost" href="{% url 'passport:item' x.item.gtin %}">{% icon "fa-pen" %} {% translate "Edit" %}</a></td>
+  </tr>{% empty %}<tr><td class="muted">{% translate "No consumer pack products in your processes." %}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

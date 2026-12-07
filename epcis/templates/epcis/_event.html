@@ -1,0 +1,44 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}{% with st=e.stage|stage %}
+<div class="modal-in" data-stage="{{ e.stage }}">
+  <div class="modal-h ev-head">
+    <span class="stage-dot">{% icon d.icon %}</span>
+    <div><h2>{{ d.title }}</h2><div class="muted small">{{ e.event_type|evtype }}{% if e.action %} · action {{ e.action }}{% endif %} · {{ st.label }}</div></div>
+    <button class="x" type="button" onclick="this.closest('dialog').close()" aria-label="{% translate 'Close' %}">{% icon "fa-xmark" %}</button>
+  </div>
+  {% if target_note %}<p class="pill st-warn" style="margin:0 0 12px">{% icon "fa-circle-question" %} {{ target_note }}</p>{% endif %}
+  <div class="grid g2">
+    <div>
+      <div class="kv">
+        <div>{% translate "Event time" %}</div><div>{{ e.event_time|date:"j.n.Y H:i" }} <span class="muted">({{ e.tz_offset }})</span></div>
+        <div>{% translate "Recorded" %}</div><div>{{ e.record_time|date:"j.n.Y H:i:s" }} · {{ e.get_via_display|default:e.via }}</div>
+        <div>{% translate "Party" %}</div><div>{{ e.party.name|default:"–" }} <span class="mono muted">{{ e.party.gln }}</span></div>
+        <div>{% translate "Business step" %}</div><div>{% if e.disposition == "recalled" %}{% translate "Recall" %}{% else %}{{ e.biz_step|bizstep }}{% endif %} <span class="mono muted">{{ e.biz_step }}</span></div>
+        <div>{% translate "Disposition" %}</div><div>{{ e.disposition|disposition }} <span class="mono muted">{{ e.disposition }}</span></div>
+        <div>{% translate "Read point" %}</div><div>{{ d.read_point|default:"–" }}<br><span class="mono muted">{{ e.read_point|hri }}</span></div>
+        <div>{% translate "Business location" %}</div><div>{{ d.location|default:"–" }}<br><span class="mono muted">{{ e.biz_location|hri }}</span></div>
+        {% for b in doc.bizTransactionList %}<div>{{ b.type|bttype }}</div><div class="mono {% if masked %}masked{% endif %}">{{ b.bizTransaction }}</div>{% endfor %}
+        {% if doc.sensorElementList %}<div>{% translate "Sensor" %}</div><div>{% for se in doc.sensorElementList %}{% for r in se.sensorReport %}
+          <span class="pill {% if e.temp_alert %}st-fail{% else %}st-ok{% endif %}">{% icon "fa-temperature-half" %} {% if r.value is not None %}{{ r.value }}{% else %}{{ r.minValue }} … {{ r.maxValue }} ({% translate "mean" %} {{ r.meanValue }}){% endif %} °C</span>{% endfor %}
+          <div class="muted small mono">{{ se.sensorMetadata.deviceID }}</div>{% endfor %}</div>{% endif %}
+        <div>{% translate "Integrity" %}</div><div>{% if intact %}<span class="st-ok">{% icon "fa-fingerprint" %} {% translate "SHA-256 content hash matches" %}</span>{% else %}<span class="st-fail">{% icon "fa-triangle-exclamation" %} {% translate "Content has changed" %}</span>{% endif %}</div>
+        <div>eventID</div><div class="mono small" style="overflow-wrap:anywhere">{{ e.event_id }}</div>
+      </div>
+      {% if masked %}<p class="muted small">{% icon "fa-lock" %} {% translate "Commercial references of another party are hidden (business confidentiality)." %}</p>{% endif %}
+    </div>
+    <div>
+      <h3>{% translate "Objects and packaging level" %}</h3>
+      <div class="ev-objs">{% for o in d.objs %}
+        <div class="ev-obj">{% icon o.icon %}<div><b>{% if o.qty is not None %}{{ o.qty|num }} {{ o.unit }} · {% endif %}{{ o.name }}</b>{% if o.lot %} · {% translate "lot" %} <span class="mono">{{ o.lot }}</span>{% endif %}<br><span class="mono muted small">{{ o.uri }}</span></div><span class="role">{{ o.role }}</span></div>
+      {% endfor %}</div>
+      {% if doc.ilmd %}<h3 style="margin-top:12px">{% translate "Lot master data (ILMD)" %}</h3><div class="kv">{% for k, v in doc.ilmd.items %}<div class="mono small">{{ k }}</div><div class="small">{{ v|pretty }}</div>{% endfor %}</div>{% endif %}
+      {% if lot_items %}<h3 style="margin-top:12px">{% translate "Process" %}</h3>
+        <div class="toolbar">{% for lk, it, lot in lot_items %}<a class="btn sm" href="{% url 'epcis:process' it.gtin lot %}">{% icon "fa-diagram-project" %} {{ it.label }} · {{ lot }}</a>{% endfor %}</div>{% endif %}
+    </div>
+  </div>
+  <div class="tabs" style="margin-top:14px"><button class="active" type="button" data-tab="j">EPCIS 2.0 JSON-LD</button><button type="button" data-tab="x">EPCIS 2.0 XML</button>
+    <span class="spacer"></span><a class="btn sm ghost" href="{% url 'epcis:event_json' e.id %}" target="_blank">{% icon "fa-download" %} JSON</a> <a class="btn sm ghost" href="{% url 'epcis:event_json' e.id %}?fmt=xml" target="_blank">{% icon "fa-download" %} XML</a>
+    {% if can_delete %}<form method="post" action="{% url 'epcis:event_delete' e.id %}" style="display:inline" onsubmit="return confirm('{% filter escapejs %}{% translate "Are you sure you want to delete this event? It is removed from this system and the processes are recalculated without it. This cannot be undone." %}{% endfilter %}')">{% csrf_token %}<button class="btn sm danger" type="submit">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>{% endif %}</div>
+  <pre class="json" data-pane="j">{{ doc|jsonhl }}</pre>
+  <pre class="json" data-pane="x" hidden>{{ xml }}</pre>
+</div>
+{% endwith %}

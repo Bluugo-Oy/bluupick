@@ -1,0 +1,30 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-wave-square" %} {% translate "EPCIS monitor" %}</h1>
+<div class="sub">{% translate "Every EPCIS 2.0 event from every party, newest first. Filter by party, stage, event type, business step, product or lot, or paste a scanned code (SSCC, GS1 Digital Link, element string). Click an event to see its content, objects and process." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'epcis:api_events' %}?{{ qs }}&perPage=200" target="_blank">{% icon "fa-code" %} {% translate "Same query as EPCIS 2.0 API" %}</a>{% endblock %}
+{% block content %}
+{% if stages %}<div class="mon-chips">
+  <a class="mon-chip {% if not f.stage %}on{% endif %}" href="?{% for k, v in f.items %}{% if k != 'stage' and k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}">{% translate "All stages" %}</a>
+  {% for s in stages %}<a class="mon-chip {% if s.on %}on{% endif %}" data-stage="{{ s.key }}" href="?{% for k, v in f.items %}{% if k != 'stage' and k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}stage={{ s.key }}"><i class="fa-solid {{ s.icon }}" style="color:var(--sc)"></i> {{ s.label }} <b>{{ s.n|num }}</b></a>{% endfor %}
+</div>{% endif %}
+<form method="get" class="mon-filters" id="monf">
+  {% if f.stage %}<input type="hidden" name="stage" value="{{ f.stage }}">{% endif %}
+  {% if loc %}<input type="hidden" name="loc" value="{{ loc.uri }}"><span class="mon-chip on" title="{{ loc.uri }}">{% icon "fa-location-dot" %} {{ loc.label }} <a href="?{% for k, v in f.items %}{% if k != 'loc' and k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}" aria-label="{% translate 'Remove' %}">{% icon "fa-xmark" %}</a></span>{% endif %}
+  <label class="searchbox">{% icon "fa-magnifying-glass" %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% translate 'SSCC, lot, GTIN, Digital Link, event ID…' %}"></label>
+  <select name="party" onchange="this.form.submit()" aria-label="{% translate 'Party' %}"><option value="">{% translate "All parties" %}</option>{% for p in parties %}<option value="{{ p.id }}" {% if f.party == p.id|stringformat:"s" %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select>
+  <select name="eventType" onchange="this.form.submit()" aria-label="{% translate 'Event type' %}"><option value="">{% translate "All event types" %}</option>{% for k, v in event_types.items %}<option value="{{ k }}" {% if f.eventType == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="EQ_bizStep" onchange="this.form.submit()" aria-label="{% translate 'Business step' %}"><option value="">{% translate "All business steps" %}</option>{% for k, v in biz_steps %}<option value="{{ k }}" {% if f.EQ_bizStep == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <select name="gtin" onchange="this.form.submit()" aria-label="{% translate 'Product' %}"><option value="">{% translate "All products" %}</option>{% for p in products %}<option value="{{ p.gtin }}" {% if f.gtin == p.gtin %}selected{% endif %}>{{ p.label }} · {{ p.get_level_display }}</option>{% endfor %}</select>
+  <input type="text" name="lot" value="{{ f.lot }}" placeholder="{% translate 'Lot' %}" style="width:120px" aria-label="{% translate 'Lot' %}">
+  <input type="date" name="GE_eventTime" value="{{ f.GE_eventTime }}" aria-label="{% translate 'From' %}" title="{% translate 'From' %}">
+  <input type="date" name="LT_eventTime" value="{{ f.LT_eventTime }}" aria-label="{% translate 'Until' %}" title="{% translate 'Until' %}">
+  <select name="via" onchange="this.form.submit()" aria-label="{% translate 'Channel' %}"><option value="">{% translate "All channels" %}</option>{% for k, v in vias %}<option value="{{ k }}" {% if f.via == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+  <label class="chk"><input type="checkbox" name="alert" value="1" {% if f.alert == "1" %}checked{% endif %} onchange="this.form.submit()"> {% icon "fa-temperature-half" %} {% translate "Cold chain alerts" %}</label>
+  <button class="btn sm">{% icon "fa-filter" %} {% translate "Filter" %}</button>
+  {% if f %}<a class="btn sm ghost" href="{% url 'epcis:monitor' %}">{% icon "fa-xmark" %} {% translate "Clear" %}</a>{% endif %}
+</form>
+{% for err in errors %}<div class="pill st-fail">{{ err }}</div>{% endfor %}
+<p class="muted small">{% blocktranslate count n=total %}{{ n }} event{% plural %}{{ n }} events{% endblocktranslate %} · <span hx-get="?{{ qs }}&page={{ page.number }}&partial=1" hx-trigger="every 20s" hx-target="#rows">{% icon "fa-rotate" %} {% translate "updates automatically" %}</span></p>
+<div id="rows">{% include "epcis/_rows.html" %}</div>
+{% endblock %}

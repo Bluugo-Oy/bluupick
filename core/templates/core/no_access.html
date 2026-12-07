@@ -1,0 +1,9 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-user-lock" %} {% translate "No access" %}</h1>{% endblock %}
+{% block content %}
+<section class="card empty">
+  <p>{% translate "Your role has no menu items or it has been marked inactive. Ask an administrator to give your user an active role." %}</p>
+  <form method="post" action="{% url 'core:logout' %}" class="toolbar" style="justify-content:center">{% csrf_token %}<button class="btn ghost">{% icon "fa-right-from-bracket" %} {% translate "Log out" %}</button></form>
+</section>
+{% endblock %}

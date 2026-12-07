@@ -1,0 +1,118 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<!doctype html>
+<html lang="{{ lang }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ item.label }}{% if lot %} · {{ lot }}{% endif %}</title>
+<link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/icons.css' %}?v={{ static_v }}">
+<link rel="stylesheet" href="{% static 'css/consumer.css' %}?v={{ static_v }}">
+<meta name="theme-color" content="{{ item.color }}">
+</head>
+<body style="--pp:{{ item.color }}">
+{% if recall %}<div class="c-recall" role="alert"><i class="fa-solid fa-triangle-exclamation"></i><div><b>{% translate "Recall: do not eat this product" %}</b>
+  <span>{{ recall.reason }}</span><small>{% translate "Lot" %} {{ lot }} · {{ recall.created|date:"j.n.Y" }}</small></div></div>{% endif %}
+<header class="c-top">
+  <span class="c-brand">{{ item.brand|default:"Poimu" }}</span>
+  <nav class="c-lang">{% for lg in langs %}<a href="?lang={{ lg }}{% if preview %}&preview=1{% endif %}" class="{% if lg == lang %}on{% endif %}">{{ lg|upper }}</a>{% endfor %}</nav>
+</header>
+
+<section class="c-hero">
+  <img src="{% static item.image %}" alt="">
+  <h1>{{ item.label }}</h1>
+  {% if d and not recall %}
+    {% if verified %}<div class="c-badge ok"><i class="fa-solid fa-shield-halved"></i> {% translate "Origin verified" %}</div>
+    {% elif d.status == "warn" %}<div class="c-badge ok"><i class="fa-solid fa-shield-halved"></i> {% translate "Origin verified" %}</div>
+    {% else %}<div class="c-badge wait"><i class="fa-solid fa-magnifying-glass"></i> {% translate "Origin data is being checked" %}</div>{% endif %}
+  {% endif %}
+  {% if pp.story_text %}<p class="c-story">{{ pp.story_text }}</p>{% endif %}
+</section>
+
+{% if d %}
+{% if "origin" in sections and farm %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-seedling"></i> {% translate "Where it comes from" %}</h2>
+  <div class="c-origin">
+    <div class="c-big">{% if wild %}{% translate "Wild berries from" %}{% else %}{% translate "Grown at" %}{% endif %}<b>{{ farm.name }}</b><span>{{ farm.city }}, {{ farm.region }} · {% translate "Finland" %}</span></div>
+    <div class="c-tiles">
+      <div><span>{% if wild %}{% translate "Picking area" %}{% else %}{% translate "Field" %}{% endif %}</span><b>{{ field.label|default:h0.field }}</b></div>
+      <div><span>{% translate "Harvested" %}</span><b>{{ harvest_date }}</b></div>
+      {% if variety %}<div><span>{% if wild %}{% translate "Species" %}{% else %}{% translate "Variety" %}{% endif %}</span><b>{{ variety }}</b></div>{% endif %}
+      {% if pickers %}<div><span>{% translate "Picked by" %}</span><b>{{ pickers }} {% translate "pickers" %}</b></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if "journey" in sections %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-route"></i> {% translate "The journey of this pack" %}</h2>
+  <ol class="c-journey">
+    {% for j in journey %}<li class="{% if not j.done %}c-pending{% endif %}" style="--sc:{{ j.color }}"><i class="fa-solid {{ j.icon }}"></i><div><b>{{ j.label }}</b>
+      {% if j.note %}<span>{{ j.note }}</span>{% endif %}
+      {% if j.done %}<span>{{ j.date|date:"j.n.Y" }}{% if j.party %} · {{ j.party.name }}{% if j.party.city %}, {{ j.party.city }}{% endif %}{% endif %}{% if j.temp_range %} · {% blocktranslate with a=j.temp_range.0|floatformat:0 b=j.temp_range.1|floatformat:0 %}kept at {{ a }}…{{ b }} °C{% endblocktranslate %}{% endif %}</span>
+      {% else %}<span>{% translate "Not yet recorded" %}</span>{% endif %}</div></li>
+    {% empty %}<li class="c-pending"><i class="fa-solid fa-circle-info"></i><div><span>{% translate "No steps of the process are shown to consumers yet." %}</span></div></li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if "map" in sections and map.points %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-map-location-dot"></i> {% translate "On the map" %}</h2>
+  {% localize off %}<svg class="c-map" viewBox="0 0 {{ map.w }} {{ map.h }}" role="img" aria-label="{% translate 'Route on a map of Finland' %}">
+    <path class="land" d="{{ map.outline }}"/>
+    {% for r in map.routes %}<line class="route s-{{ r.stage }}" x1="{{ r.x1 }}" y1="{{ r.y1 }}" x2="{{ r.x2 }}" y2="{{ r.y2 }}"/>{% endfor %}
+    {% for p in map.points %}<circle class="pt s-{{ p.stage }}" cx="{{ p.x }}" cy="{{ p.y }}" r="7"/><text x="{{ p.lx }}" y="{{ p.ly }}">{{ p.label }}</text>{% endfor %}
+  </svg>{% endlocalize %}
+</section>
+{% endif %}
+
+{% if "freshness" in sections %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-calendar-check"></i> {% translate "Freshness" %}</h2>
+  <div class="c-tiles">
+    <div><span>{% translate "Picked" %}</span><b>{{ harvest_date|default:"–" }}</b></div>
+    <div><span>{% translate "Packed" %}</span><b>{{ pack_ev.event_time|date:"Y-m-d" }}</b></div>
+    <div><span>{% if item.temp_class == "frozen" %}{% translate "Best before" %}{% else %}{% translate "Best before" %}{% endif %}</span><b>{{ d.best_before|default:"–" }}</b></div>
+    <div><span>{% translate "Lot" %}</span><b class="mono">{{ lot }}</b></div>
+  </div>
+</section>
+{% endif %}
+
+{% if "quality" in sections and insp %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-star-half-stroke"></i> {% translate "Quality check" %}</h2>
+  <div class="c-tiles">
+    {% if insp.doc|get:"bg:brix" %}<div><span>{% translate "Sweetness (°Brix)" %}</span><b>{{ insp.doc|get:"bg:brix" }}</b></div>{% endif %}
+    {% if insp.doc|get:"bg:qualityClass" %}<div><span>{% translate "Quality class" %}</span><b>{{ insp.doc|get:"bg:qualityClass" }}</b></div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if "producer" in sections and farm %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-tractor"></i> {% translate "Meet the producer" %}</h2>
+  <p><b>{{ farm.name }}</b> – {{ farm.desc }}</p>
+  {% for c in farm.certifications %}<span class="c-cert"><i class="fa-solid fa-certificate"></i> {{ c }}</span>{% endfor %}
+</section>
+{% endif %}
+
+{% if "verify" in sections %}
+<section class="c-card">
+  <h2><i class="fa-solid fa-shield-halved"></i> {% translate "How we know" %}</h2>
+  <p class="c-muted">{% translate "Every company in the chain records its steps in a shared GS1 standard (EPCIS). The information on this page is assembled from those records, and each record is protected against changes." %}</p>
+  <ul class="c-checks">{% for c in checks_public %}<li class="{{ c.status }}"><i class="fa-solid {% if c.status == 'ok' %}fa-check{% elif c.status == 'na' %}fa-minus{% else %}fa-hourglass-half{% endif %}"></i> {{ c.label }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if "recipe" in sections and pp.tips_text %}
+<section class="c-card c-tip"><h2><i class="fa-solid fa-lightbulb"></i> {% translate "Tip" %}</h2><p>{{ pp.tips_text }}</p></section>
+{% endif %}
+{% else %}
+<section class="c-card"><p>{% translate "Scan the code on the pack to see the journey of your lot." %}</p></section>
+{% endif %}
+
+<footer class="c-foot">
+  <div><i class="fa-solid fa-qrcode"></i> GS1 Digital Link · GTIN {{ item.gtin13 }}{% if lot %} · {% translate "Lot" %} {{ lot }}{% endif %}</div>
+  <div>Bluupick</div>
+</footer>
+</body></html>

@@ -1,0 +1,12 @@
+# Bluupick – Copyright (c) 2026 Bluugo Oy
+# SPDX-License-Identifier: MIT
+# Portti ja muut ympäristökohtaiset arvot tulevat .env-tiedostosta (katso .env.example).
+services:
+  bepcis:
+    build: .
+    env_file: .env
+    ports:
+      - "${BEPCIS_PORT:-8000}:${BEPCIS_PORT:-8000}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,28 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-sitemap" %} {{ m.label }}</h1>
+<div class="sub">{% translate "The steps of the process in order and the checks run on every lot. An event belongs to the first step it matches, so the chain forms the same way whatever order the parties record in." %}</div>{% endblock %}
+{% block actions %}
+<a class="btn ghost" href="{% url 'chain:list' %}">{% icon "fa-arrow-left" %} {% translate "Process models" %}</a>
+{% if not readonly %}<button class="btn" id="pbsave" type="button">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button>{% endif %}
+{% endblock %}
+{% block content %}
+<details class="card fold pb-status" data-keep id="pb-state" open>
+  <summary><span class="fold-t"><h2>{% icon "fa-circle-dot" %} {% translate "State" %}</h2></span>
+    <span class="pill {% if m.active %}st-ok{% endif %}">{{ status_labels|get:m.status }}</span>
+    {% if m.origin == "imported" %}<span class="tag">{% translate "from another system" %}</span>{% endif %}</summary>
+  {% include "core/_tools.html" with label=_("State") info=_("The process is in use as soon as it is saved. Events about its products from its parties join it automatically. A process that is not in use is kept but no lots are linked to it.") %}
+  <div class="fold-b">
+  {% if can_main %}<div class="toolbar" style="margin:0">
+    <form method="post" action="{% url 'chain:action' m.pk 'state' %}">{% csrf_token %}<button class="btn ghost">{% if m.active %}{% icon "fa-circle-minus" %} {% translate "Take out of use" %}{% else %}{% icon "fa-circle-check" %} {% translate "Take into use" %}{% endif %}</button></form>
+    <form method="post" action="{% url 'chain:action' m.pk 'delete' %}" onsubmit="return confirm('{% translate "Delete this process? The recorded events are kept." %}')">{% csrf_token %}<button class="btn sm danger">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>
+  </div>{% else %}<p class="muted small" style="margin:0">{% translate "You can view the process but not change it." %}</p>{% endif %}
+  </div>
+</details>
+{% if readonly %}<p class="muted small" style="margin:12px 0 0">{% icon "fa-lock" %} {% translate "You can view the process but not change it." %}</p>{% endif %}
+<div id="pb" class="pb" style="margin-top:16px"></div>
+{{ data|json_script:"pb-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/icon_picker.js' %}?v={{ static_v }}" defer></script>
+<script src="{% static 'js/flow_graph.js' %}?v={{ static_v }}" defer></script>
+<script src="{% static 'js/process_builder.js' %}?v={{ static_v }}" defer></script>{% endblock %}

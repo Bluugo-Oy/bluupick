@@ -1,0 +1,33 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% load static %}
+{% block heading %}<h1>{% icon "fa-sitemap" %} {% translate "Process models" %}</h1>
+<div class="sub">{% translate "A process ties together its parties, their products, the steps and the checks. It is in use as soon as it is saved: when an EPCIS event about a product of the process comes from one of its parties, the process updates automatically." %}</div>{% endblock %}
+{% block actions %}
+{% if can_main %}<form method="post" action="{% url 'chain:new' %}" class="toolbar" style="margin:0">{% csrf_token %}
+  <input type="text" name="name" placeholder="{% translate 'Name of the new process' %}" required aria-label="{% translate 'Name of the new process' %}">
+  <button class="btn">{% icon "fa-plus" %} {% translate "New main process" %}</button></form>{% endif %}
+{% endblock %}
+{% block content %}
+<div class="folds">
+<details class="card fold" id="pm-main" data-keep open>
+  <summary><span class="fold-t"><h2>{% icon "fa-sitemap" %} {% translate "Main processes" %}</h2></span><span class="pill">{{ rows|length }}</span></summary>
+  {% include "core/_tools.html" with label=_("Main processes") info=_("Choose the participating parties and their products, then the steps and checks. An event belongs to the process when its product is in the process and it was recorded by a participating party. If a product or party is removed, later events are still stored, but the EPCIS monitor shows that the target was not found.") ask=_("Explain the processes of this chain.") picture="pm-pictures" %}
+  <div class="fold-b"><div class="tbl"><table><thead><tr><th>{% translate "Process" %}</th><th>{% translate "Parties" %}</th><th>{% translate "Products" %}</th><th>{% translate "Steps" %}</th><th>{% translate "State" %}</th><th></th></tr></thead><tbody>
+  {% for r in rows %}{% with m=r.current %}<tr>
+    <td><b>{{ m.label }}</b>{% if m.origin == "imported" %} <span class="tag">{% translate "from another system" %}</span>{% endif %}<br><span class="muted small">{{ m.desc|truncatechars:110 }}</span></td>
+    <td class="small">{{ r.parties|join:", "|default:"–" }}</td>
+    <td>{% for it in m.items.all %}<span class="tag">{{ it.label }}</span>{% empty %}<span class="muted">–</span>{% endfor %}</td>
+    <td>{% for s in m.steps.all %}<span class="tag" style="border-color:{{ s.color }}">{% icon s.icon %} {{ s.label }}</span>{% empty %}<span class="muted">–</span>{% endfor %}</td>
+    <td><span class="pill {% if m.active %}st-ok{% endif %}">{{ status_labels|get:m.status }}</span></td>
+    <td><a class="btn sm" href="{% url 'chain:edit' m.pk %}">{% icon "fa-pen" %} {% translate "Open" %}</a></td>
+  </tr>{% endwith %}{% empty %}<tr><td colspan="6" class="muted">{% translate "No process models yet." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if no_model %}<p class="muted small">{% icon "fa-circle-info" %} {% translate "Products not in any process in use (their events show “target not found” in the EPCIS monitor)" %}: {% for it in no_model %}{{ it.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+</details>
+{{ pictures|json_script:"pm-pictures" }}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/flow_graph.js' %}?v={{ static_v }}" defer></script>
+<script src="{% static 'js/process_picture.js' %}?v={{ static_v }}" defer></script>{% endblock %}

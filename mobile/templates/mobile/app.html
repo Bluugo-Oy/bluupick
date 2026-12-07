@@ -1,0 +1,42 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ theme|default:'dark' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% translate "Mobile capture" %} · Bluupick</title>
+<link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/icons.css' %}?v={{ static_v }}">
+<link rel="stylesheet" href="{% static 'css/mobile.css' %}?v={{ static_v }}">
+<link rel="icon" href="{% static 'img/logo-icon.png' %}" type="image/png">
+<meta name="theme-color" content="{% if theme == 'light' %}#f3f6f9{% else %}#14212b{% endif %}">
+</head>
+<body data-csrf="{{ csrf_token }}">
+<div class="m-wrap">
+  <aside class="m-side">
+    <a href="{% url 'core:home' %}" class="m-back"><i class="fa-solid fa-arrow-left"></i> {% translate "Back to the portal" %}</a>
+    <h1><img src="{% static 'img/logo-icon.png' %}" width="34" height="34" alt=""> {% translate "Mobile capture" %}</h1>
+    <p>{% translate "Every party records its own steps on a phone. Each screen creates a standard EPCIS 2.0 event at the party's own location, identified by its GLN." %}</p>
+    {% if act_users %}
+    <form method="post" class="m-actas">{% csrf_token %}
+      <label>{% translate "Record as" %}</label>
+      <select name="act_as" onchange="this.form.submit()"><option value="">{% translate "Choose a user…" %}</option>
+        {% for u in act_users %}<option value="{{ u.id }}" {% if act_as == u.id %}selected{% endif %}>{{ u.username }} · {{ u.profile.party.name }}{% if u.profile.location %} · {{ u.profile.location.label }}{% endif %}</option>{% endfor %}</select>
+    </form>{% endif %}
+    <p class="m-hint"><i class="fa-solid fa-mobile-screen"></i> {% translate "Other users open mobile capture at its own address. On a phone it shows the screens of the user's role." %}<br>
+      <a href="{{ phone_url }}" target="_blank" rel="noopener" class="m-back mono">{{ phone_url }}</a></p>
+  </aside>
+  <div class="m-phone"><div class="m-screen" id="app">
+    <header class="m-head" id="mhead">
+      <div class="m-who"><i class="fa-solid fa-circle-user"></i> <span>{{ actor.get_full_name|default:actor.username }}</span></div>
+      <div class="m-party">{% if party %}{{ party.name }}{% if location %} · {{ location.label }}{% endif %}<br><span class="mono">GLN {{ party.gln }}</span>{% else %}{% translate "Not linked to a party" %}{% endif %}</div>
+        {% if roles|length > 1 %}<form method="post" action="{% url 'mobile:acting' %}" class="m-acting">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="role" onchange="this.form.submit()" aria-label="{% translate 'Role' %}">{% for r in roles %}<option value="{{ r.id }}" {% if r.id == role_now.id %}selected{% endif %}>{{ r.label }}</option>{% endfor %}</select></form>
+        {% elif role_now %}<div class="m-party">{{ role_now.label }}</div>{% endif %}
+        {% if acting %}<form method="post" action="{% url 'mobile:acting' %}" class="m-acting">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="acting" onchange="this.form.submit()" aria-label="{% translate 'I record as' %}">{% for c in acting %}<option value="{{ c.value }}" {% if c.value == acting_now %}selected{% endif %}>{{ c.label }}</option>{% endfor %}</select></form>{% endif %}
+    </header>
+    <main id="mbody" class="m-body"></main>
+  </div></div>
+</div>
+{{ screens|json_script:"m-screens" }}
+{{ texts|json_script:"m-texts" }}
+<script src="{% static 'js/mobile.js' %}?v={{ static_v }}"></script>
+</body></html>

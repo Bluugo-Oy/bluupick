@@ -1,0 +1,68 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ theme|default:'dark' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title }}{% endblock %} · Bluupick</title>
+<link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/icons.css' %}?v={{ static_v }}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ static_v }}">
+<link rel="icon" href="{% static 'img/logo-icon.png' %}" type="image/png">
+<script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+<script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+<script src="{% static 'js/app.js' %}?v={{ static_v }}" defer></script>
+{% if can_ai %}<script src="{% static 'js/ai.js' %}?v={{ static_v }}" defer></script>{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' data-csrf="{{ csrf_token }}" data-theme-url="{% url 'core:theme' %}">
+<div class="layout">
+  <aside class="side">
+    <a class="brand" href="{% url 'core:home' %}">
+      <img src="{% static 'img/logo-icon.png' %}" alt="" width="38" height="38">
+      <span><b>Bluupick</b><small>{% translate "GS1 traceability for the food chain" %}</small></span>
+    </a>
+    <nav class="nav">
+      {% for sec in nav %}
+        {% if sec.title %}<div class="sec">{{ sec.title }}</div>{% endif %}
+        {% for it in sec.items %}<a href="{{ it.url }}" class="{% if it.active %}active{% endif %}"{% if it.blank %} target="_blank" rel="noopener"{% endif %}>{% icon it.icon %} <span>{{ it.label }}</span></a>{% endfor %}
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <div class="who">
+        <b>{% icon "fa-user" %} {{ user.get_full_name|default:user.username }}</b>
+        <div class="party">{% for g in user.groups.all %}{{ g.role.label }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if my_party %} · {{ my_party.name }}{% endif %}</div>
+        <div class="links">
+          <form method="post" action="{% url 'core:logout' %}">{% csrf_token %}<button class="link" type="submit">{% translate "Log out" %}</button></form>
+        </div>
+      </div>
+      <div class="side-row">
+        <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+          <input name="next" type="hidden" value="{{ request.get_full_path }}">
+          <select name="language" onchange="this.form.submit()" aria-label="{% translate 'Language' %}">
+            {% get_available_languages as LANGUAGES %}{% get_language_info_list for LANGUAGES as LANGINFO %}
+            {% for l in LANGINFO %}<option value="{{ l.code }}" {% if l.code == LANGUAGE_CODE %}selected{% endif %}>{{ l.name_local|capfirst }}</option>{% endfor %}
+          </select>
+        </form>
+        <button type="button" class="btn ghost sm" id="themebtn" title="{% translate 'Light / dark' %}">{% if theme == "light" %}{% icon "fa-moon" %}{% else %}{% icon "fa-sun" %}{% endif %}</button>
+      </div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>{% block heading %}<h1>{{ title }}</h1>{% endblock %}</div>
+      <div class="top-actions">{% block actions %}{% endblock %}</div>
+    </header>
+    {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+    <div class="footer">
+      <span>{% translate "GS1 EPCIS 2.0 · CBV 2.0 · GS1 Digital Link · GLN · GTIN · SSCC" %}</span>
+      <span><img class="logo-dark" src="{% static 'img/bluugo-logo.svg' %}" alt="Bluugo"><img class="logo-light" src="{% static 'img/bluugo-logo-light.svg' %}" alt="Bluugo"> Bluupick · MIT</span>
+    </div>
+  </main>
+</div>
+<dialog id="modal"><div id="modal-body"></div></dialog>
+<div id="toasts"></div>
+{% if can_ai %}{% include "assistant/_popup.html" %}{% endif %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}{% with d=e|describe st=e.stage|stage %}
+<div class="mon-row{% if e.temp_alert %} alert{% endif %}" data-stage="{{ e.stage }}" hx-get="{% url 'epcis:event' e.id %}" hx-target="#modal-body" role="button" tabindex="0">
+  <span class="bar"></span>
+  <span class="t"><b>{{ e.event_time|date:"j.n.Y" }}</b>{{ e.event_time|time:"H:i" }}</span>
+  <span class="stage-dot" title="{{ st.label }}">{% icon d.icon %}</span>
+  <span class="what"><b>{{ d.title }}</b><span>{{ e.event_type|evtype }}{% if e.action %} · {{ e.action }}{% endif %}</span></span>
+  <span class="objs" title="{{ d.objects }}">{{ d.objects }}{% if d.lots %} · <span class="muted">{% translate "lot" %}</span> <span class="mono">{{ d.lots|join:", " }}</span>{% endif %}</span>
+  <span class="who2">{{ e.party.name|default:"?" }}<small>{{ d.location }}</small></span>
+  <span class="flags">
+    {% if e.target_note %}<span class="pill st-warn" title="{{ e.target_note }}">{% icon "fa-circle-question" %} {% translate "Target not found" %}</span>{% endif %}
+    {% if d.temp is not None %}<span class="pill {% if e.temp_alert %}st-fail{% endif %}">{% icon "fa-temperature-half" %} {{ d.temp|floatformat:1 }} °C</span>{% endif %}
+    {% if e.via == "mobile" %}<span class="pill">{% icon "fa-mobile-screen-button" %}</span>{% elif e.via == "api" %}<span class="pill">API</span>{% elif e.via == "peer" %}<span class="pill" title="Bluupick">{% icon "fa-arrow-right-arrow-left" %}</span>{% elif e.via == "upload" %}<span class="pill">{% icon "fa-file-import" %}</span>{% endif %}
+  </span>
+</div>
+{% endwith %}

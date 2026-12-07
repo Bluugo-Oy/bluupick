@@ -1,0 +1,67 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-location-dot" %} {% translate "Parties and locations" %}</h1>
+<div class="sub">{% translate "Every party is identified by its GLN as a party (AI 417) and every place by a GLN plus extension as a location (AI 414 + 254). An incoming EPCIS event is linked to its party through the GLN of its location." %}</div>{% endblock %}
+{% block actions %}{% if can_manage %}{% if tab != "parties" %}<a class="btn" href="{% url 'core:location_new' %}{% if party_f %}?party={{ party_f.id }}{% endif %}">{% icon "fa-plus" %} {% translate "New location" %}</a>{% else %}<a class="btn" href="{% url 'core:party_new' %}">{% icon "fa-plus" %} {% translate "New party" %}</a>{% endif %}{% endif %}{% endblock %}
+{% block content %}
+<nav class="tabs">
+  <a href="?tab=parties" class="{% if tab == 'parties' %}active{% endif %}">{% icon "fa-building" %} {% translate "Parties" %} <span class="muted small">{{ n_parties|num }}</span></a>
+  <a href="?tab=locations" class="{% if tab == 'locations' %}active{% endif %}">{% icon "fa-location-dot" %} {% translate "Locations" %} <span class="muted small">{{ n_locations|num }}</span></a>
+  <a href="?tab=map" class="{% if tab == 'map' %}active{% endif %}">{% icon "fa-map-location-dot" %} {% translate "Locations on the map" %}</a>
+</nav>
+<form method="get" class="toolbar">
+  <input type="hidden" name="tab" value="{{ tab }}">
+  <label class="searchbox">{% icon "fa-magnifying-glass" %}<input type="search" name="q" value="{{ f.q }}" placeholder="{% if tab == 'parties' %}{% translate 'Name, GLN, city…' %}{% else %}{% translate 'Location, GLN, party…' %}{% endif %}"></label>
+  <select name="stage" onchange="this.form.submit()" aria-label="{% translate 'Stage' %}"><option value="">{% translate "All stages" %}</option>{% for k, lbl, ic, c in stages %}<option value="{{ k }}" {% if f.stage == k %}selected{% endif %}>{{ lbl }}</option>{% endfor %}</select>
+  {% if party_f %}<input type="hidden" name="party" value="{{ party_f.id }}"><span class="mon-chip on">{% icon "fa-building" %} {{ party_f.name }} <a href="?tab={{ tab }}" aria-label="{% translate 'Remove' %}">{% icon "fa-xmark" %}</a></span>{% endif %}
+  <select name="state" onchange="this.form.submit()" aria-label="{% translate 'State' %}"><option value="">{% translate "All states" %}</option><option value="active" {% if f.state == "active" %}selected{% endif %}>{% translate "Active" %}</option><option value="inactive" {% if f.state == "inactive" %}selected{% endif %}>{% translate "Inactive" %}</option></select>
+  {% if tab != "parties" %}<select name="kind" onchange="this.form.submit()" aria-label="{% translate 'Type' %}"><option value="">{% translate "All types" %}</option>{% for k, v in kinds %}<option value="{{ k }}" {% if f.kind == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>{% endif %}
+  <button class="btn sm">{% icon "fa-filter" %} {% translate "Filter" %}</button>
+  {% if f.q or f.stage or f.kind or f.party or f.state %}<a class="btn sm ghost" href="?tab={{ tab }}">{% icon "fa-xmark" %} {% translate "Clear" %}</a>{% endif %}
+  <span class="spacer"></span>{% if tab == "map" %}<span class="muted small">{% blocktranslate count n=n_geo %}{{ n }} location on the map{% plural %}{{ n }} locations on the map{% endblocktranslate %}</span>
+  {% else %}<span class="muted small">{% blocktranslate count n=page.paginator.count %}{{ n }} row{% plural %}{{ n }} rows{% endblocktranslate %}</span>{% endif %}
+</form>
+{% if tab == "map" %}
+<section class="card">
+  <div class="card-h"><h2>{% icon "fa-map-location-dot" %} {% translate "Locations on the map" %}</h2><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Locations on the map") info=_("All locations that have a point (latitude and longitude) or an area. An area, such as a field parcel, is drawn as a polygon and a point as a circle in the colour of the party's stage. Click a location to see its party, identifier and links. The filters above limit the map like the table.") %}</div>
+  {% if map.tiles %}<div id="loc-map"></div>{% else %}<p class="muted">{% translate "The map is switched off (BEPCIS_MAP_TILES is empty)." %}</p>{% endif %}
+  <div class="toolbar" style="margin:10px 0 0">{% for k, lbl, ic, c in stages %}<span class="small"><span class="stage-dot" style="--sc:{{ c }}">{% icon ic %}</span> {{ lbl }}</span>{% endfor %}</div>
+  {% if n_nogeo %}<p class="muted small" style="margin:8px 0 0">{% icon "fa-circle-info" %} {% blocktranslate count n=n_nogeo %}{{ n }} location has no point or area and is not on the map.{% plural %}{{ n }} locations have no point or area and are not on the map.{% endblocktranslate %} <a href="?tab=locations">{% translate "Locations" %}</a></p>{% endif %}
+</section>
+{{ map|json_script:"locmap-data" }}
+{% else %}
+<section class="card"><div class="tbl"><table>
+{% if tab == "parties" %}
+<thead><tr><th>{% translate "Party" %}</th><th>{% translate "Stage" %}</th><th>{% translate "City" %}</th><th>{% translate "Party GLN (AI 417)" %}</th><th>{% translate "GS1 company prefix" %}</th><th>{% translate "Certificates" %}</th><th class="num">{% translate "Locations" %}</th><th class="num">{% translate "Events" %}</th><th>{% translate "State" %}</th><th></th></tr></thead><tbody>
+{% for p in page %}{% with st=p.stage|stage %}<tr data-stage="{{ p.stage }}" class="{% if not p.active %}inactive{% endif %}">
+  <td><b>{{ p.name }}</b>{% if p.business_id %}<br><span class="muted small">{{ p.business_id }}</span>{% endif %}</td>
+  <td><span class="stage-dot" style="--sc:{{ st.color }}">{% icon st.icon %}</span> {{ st.label }}</td>
+  <td>{{ p.city }}{% if p.region %}<span class="muted small"> · {{ p.region }}</span>{% endif %}</td>
+  <td class="mono">{{ p.gln }}</td><td class="mono">{{ p.gcp }}</td>
+  <td>{% for c in p.certifications %}<span class="tag">{{ c }}</span> {% endfor %}</td>
+  <td class="num"><a href="?tab=locations&party={{ p.id }}">{{ p.n_loc|num }}</a></td>
+  <td class="num">{{ p.n|num }}</td>
+  <td>{% if p.active %}<span class="pill st-ok">{% translate "Active" %}</span>{% else %}<span class="pill">{% translate "Inactive" %}</span>{% endif %}</td>
+  <td style="white-space:nowrap">{% if can_monitor %}<a class="btn sm ghost" href="{% url 'epcis:monitor' %}?party={{ p.id }}" title="{% translate 'Show the events in the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Events" %}</a>{% else %}<span class="btn sm ghost off" aria-disabled="true" title="{% translate 'Your role has no access to the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Events" %}</span>{% endif %}
+    {% if can_manage %}<a class="btn sm ghost" href="{% url 'core:party_edit' p.id %}">{% icon "fa-pen" %} {% translate "Edit" %}</a>{% endif %}</td>
+</tr>{% endwith %}{% empty %}<tr><td colspan="10" class="muted">{% translate "No rows match the filters." %}</td></tr>{% endfor %}
+{% else %}
+<thead><tr><th>{% translate "Location" %}</th><th>{% translate "Type" %}</th><th>{% translate "Party" %}</th><th>GLN (414) + 254</th><th class="num">{% translate "Events" %}</th><th>{% translate "State" %}</th><th></th></tr></thead><tbody>
+{% for l in page %}{% with st=l.party.stage|stage %}<tr data-stage="{{ l.party.stage }}" class="{% if not l.active %}inactive{% endif %}">
+  <td><b>{{ l.label }}</b>{% if l.area %} <span class="tag" title="{% translate 'Area' %}">{% icon "fa-draw-polygon" %}</span>{% endif %}</td>
+  <td class="muted">{{ l.get_kind_display }}</td>
+  <td><span class="stage-dot" style="--sc:{{ st.color }}">{% icon st.icon %}</span> {{ l.party.name }}</td>
+  <td class="mono">{{ l.gln }}{% if l.ext %}<span class="muted"> / {{ l.ext }}</span>{% endif %}</td>
+  <td class="num">{{ l.n|num }}</td>
+  <td>{% if l.active %}<span class="pill st-ok">{% translate "Active" %}</span>{% else %}<span class="pill">{% translate "Inactive" %}</span>{% endif %}</td>
+  <td style="white-space:nowrap">{% if can_monitor %}<a class="btn sm ghost" href="{% url 'epcis:monitor' %}?loc={{ l.uri|urlencode }}" title="{% translate 'Show the events in the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Events" %}</a>{% else %}<span class="btn sm ghost off" aria-disabled="true" title="{% translate 'Your role has no access to the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Events" %}</span>{% endif %}
+    {% if can_manage %}<a class="btn sm ghost" href="{% url 'core:location_edit' l.id %}">{% icon "fa-pen" %} {% translate "Edit" %}</a>{% endif %}</td>
+</tr>{% endwith %}{% empty %}<tr><td colspan="7" class="muted">{% translate "No rows match the filters." %}</td></tr>{% endfor %}
+{% endif %}
+</tbody></table></div>{% include "core/_pager.html" %}</section>
+{% endif %}
+{% endblock %}
+{% block head %}{% if tab == "map" and map.tiles %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}?v={{ static_v }}">{% endif %}{% endblock %}
+{% block scripts %}{% if tab == "map" and map.tiles %}<script src="{% static 'vendor/leaflet/leaflet.js' %}?v={{ static_v }}" defer></script>
+<script src="{% static 'js/locations_map.js' %}?v={{ static_v }}" defer></script>{% endif %}{% endblock %}

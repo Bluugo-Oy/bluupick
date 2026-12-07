@@ -1,0 +1,25 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-wand-magic-sparkles" %} {% translate "AI assistant" %}</h1>
+<div class="sub">{% translate "Ask in your own language. The assistant (Claude) reads the EPCIS events with your permissions only, traces lots, explains verification results and interprets GS1 codes. It never sees more than you do." %}</div>{% endblock %}
+{% block content %}
+<div class="ai-page">
+  <div>
+    <form class="ai-in" id="aiform2" style="border:0;padding:0 0 10px"><textarea id="aiq2" placeholder="{% translate 'Ask about lots, pallets, parties…' %}" aria-label="{% translate 'Question' %}"></textarea>
+      <button class="btn" type="submit">{% icon "fa-paper-plane" %} {% translate "Send" %}</button></form>
+    <div class="ai-log" id="ailog2"></div>
+    {% if not configured %}<div class="check st-warn">{% icon "fa-plug-circle-xmark" "st-warn" %}<div><b>{% translate "Not connected" %}</b><span>{% translate "An administrator can add a Claude API key under Administration > AI settings, or set ANTHROPIC_API_KEY in the .env file." %}{% if perms.core.menu_ai_settings %} <a href="{% url 'assistant:settings_page' %}">{% translate "AI settings" %} ›</a>{% endif %}</span></div></div>{% endif %}
+  </div>
+  <div class="grid" style="align-content:start">
+    <section class="card"><h3>{% icon "fa-lightbulb" %} {% translate "Try asking" %}</h3>
+      <div class="ai-sugg" id="aisugg2">{% for q in sugg %}<button type="button">{{ q }}</button>{% endfor %}</div></section>
+    <section class="card"><h3>{% icon "fa-toolbox" %} {% translate "What the assistant can use" %}</h3>
+      <ul class="muted small" style="padding-left:18px;margin:0">
+        <li>{% translate "chain overview and season totals" %}</li><li>{% translate "lots and their verification status" %}</li>
+        <li>{% translate "full trace of a lot from harvest to store" %}</li><li>{% translate "EPCIS event search (EPCIS 2.0 query)" %}</li>
+        <li>{% translate "a single event as JSON-LD" %}</li><li>{% translate "GS1 code interpretation and check digits" %}</li></ul></section>
+    <section class="card"><h3>{% icon "fa-clock-rotate-left" %} {% translate "Latest questions" %}</h3>
+      {% for l in logs %}<div class="small" style="margin-bottom:6px"><span class="muted">{{ l.created|date:"j.n. H:i" }} · {{ l.user.username }}</span><br>{{ l.question|truncatechars:110 }}</div>{% empty %}<span class="muted small">–</span>{% endfor %}</section>
+  </div>
+</div>
+{% endblock %}

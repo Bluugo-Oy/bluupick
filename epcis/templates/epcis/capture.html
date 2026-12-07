@@ -1,0 +1,89 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-file-import" %} {% translate "Capture events" %}</h1>
+<div class="sub">{% translate "Send an EPCIS document from any EPCIS-capable system: EPCIS 2.0 JSON-LD, EPCIS 2.0 XML or EPCIS 1.2 XML. Identifiers may be EPC URNs or GS1 Digital Link URIs. Every event is validated (event type, time, GS1 check digits, CBV vocabulary, GLN registry) and stored with a SHA-256 content hash." %}</div>{% endblock %}
+{% block content %}
+<section class="card" style="margin-bottom:16px">
+  <div class="card-h"><h2>{% icon "fa-sitemap" %} {% translate "Example for a process step" %}</h2><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Example for a process step") info=_("Choose a process model and one of its steps. The example shows how the event of that step is recorded in EPCIS 2.0 with the real identifiers of this system: the GLN and location of the party of the step, the business step, the product GTIN with an example lot, and an SSCC formed from the party's GS1 company prefix. When shipping, the receiver is the party of the next step; when receiving, the sender is the party of the previous step. Use the example as it is or as a model for your own system.") %}</div>
+  <form method="get" class="toolbar" style="margin:0">
+    <select name="model" onchange="this.form.step && (this.form.step.value='');this.form.submit()" aria-label="{% translate 'Process model' %}"><option value="">{% translate "Choose a process model" %}</option>
+      {% for m in models %}<option value="{{ m.code }}" {% if model and m.pk == model.pk %}selected{% endif %}>{{ m.label }}</option>{% endfor %}</select>
+    {% if model %}<select name="step" onchange="this.form.submit()" aria-label="{% translate 'Step' %}"><option value="">{% translate "Choose a step" %}</option>
+      {% for st in steps %}<option value="{{ st.key }}" {% if step and st.pk == step.pk %}selected{% endif %}>{{ st.pos }}. {{ st.label }}</option>{% endfor %}</select>
+      {% if not steps %}<span class="muted small">{% icon "fa-lock" %} {% translate "None of your parties records a step of this process." %}</span>{% endif %}{% endif %}
+    {% if not models %}<span class="muted small">{% translate "No process models in use." %}</span>{% endif %}
+  </form>
+  {% if step and not ex.doc %}<p class="muted small">{% icon "fa-circle-info" %} {% translate "Choose the party of the step in the process model first." %}</p>{% endif %}
+  {% if ex.doc %}
+  <div class="grid g12" style="margin-top:12px">
+    <div>
+      <div class="kv">{% for k, v in ex.facts %}<div>{% if k == "party" %}{% translate "Party" %}{% elif k == "location" %}{% translate "Location" %}{% elif k == "bizStep" %}{% translate "Business step" %}{% elif k == "type" %}{% translate "Event type" %}{% else %}{% translate "Product" %}{% endif %}</div><div class="mono small" style="word-break:break-all">{{ v }}</div>{% endfor %}</div>
+      {% if not ex_own %}<p class="muted small">{% icon "fa-lock" %} {% translate "This step is recorded by another party. You can record only the steps of your own parties, so use the example as a model." %}</p>{% endif %}
+      <div class="toolbar" style="margin-top:10px">
+        <button type="button" class="btn sm" data-fill="ej">{% icon "fa-file-import" %} {% translate "Use JSON-LD example" %}</button>
+        <button type="button" class="btn sm ghost" data-fill="ex">{% icon "fa-code" %} {% translate "Use XML example" %}</button></div>
+      <form method="post" class="ex-form">{% csrf_token %}
+        <h3>{% icon "fa-pen" %} {% translate "Fields of the event" %}</h3>
+        <p class="muted small">{% translate "Change the values and press Update message. The technical name tells where the value goes in the EPCIS event; the text below tells what to put in it." %}</p>
+        {% for f in ex.form %}<div class="ex-f">
+          <label for="xf-{{ forloop.counter }}">{{ f.label }}</label>
+          {% if f.input == "select" %}<select id="xf-{{ forloop.counter }}" name="{{ f.name }}">{% for v, l in f.options %}<option value="{{ v }}" {% if v == f.value %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+          {% elif f.input == "datetime" %}<input id="xf-{{ forloop.counter }}" type="datetime-local" name="{{ f.name }}" value="{{ f.value }}">
+          {% elif f.input == "date" %}<input id="xf-{{ forloop.counter }}" type="date" name="{{ f.name }}" value="{{ f.value }}">
+          {% elif f.input == "number" %}<input id="xf-{{ forloop.counter }}" type="text" inputmode="decimal" name="{{ f.name }}" value="{{ f.value }}">
+          {% else %}<input id="xf-{{ forloop.counter }}" type="text" name="{{ f.name }}" value="{{ f.value }}">{% endif %}
+          <span class="ex-tech mono">{{ f.tech }}</span><span class="hint">{{ f.help }}</span>
+        </div>{% endfor %}
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn sm ghost" name="act" value="build">{% icon "fa-rotate" %} {% translate "Update message" %}</button>
+          {% if ex_own %}<button class="btn sm" name="act" value="send">{% icon "fa-paper-plane" %} {% translate "Record this event" %}</button>{% endif %}</div>
+      </form>
+    </div>
+    <pre class="ex-pre">{{ ex_json }}</pre>
+  </div>
+  <script type="application/json" id="ej">{{ ex_json_js|safe }}</script>
+  <template id="ex">{{ ex_xml }}</template>
+  {% endif %}
+</section>
+<div class="grid g21">
+  <section class="card">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="tabs"><button type="button" class="active" data-tab="paste">{% translate "Paste" %}</button><button type="button" data-tab="file">{% translate "File" %}</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn sm ghost" data-fill="sj">{% icon "fa-flask" %} {% translate "Example JSON-LD" %}</button>
+        <button type="button" class="btn sm ghost" data-fill="sx2">{% icon "fa-flask" %} {% translate "Example EPCIS 2.0 XML" %}</button>
+        <button type="button" class="btn sm ghost" data-fill="sx">{% icon "fa-flask" %} {% translate "Example EPCIS 1.2 XML" %}</button></div>
+      <div data-pane="paste"><textarea name="payload" id="payload" rows="18" placeholder='{"type": "EPCISDocument", ...}'></textarea></div>
+      <div data-pane="file" hidden><input type="file" name="file" accept=".json,.jsonld,.xml"></div>
+      <div class="toolbar" style="margin-top:10px"><button class="btn">{% icon "fa-paper-plane" %} {% translate "Validate and capture" %}</button></div>
+    </form>
+    <script type="application/json" id="sj">{{ sample_json|safe }}</script>
+    <template id="sx">{{ sample_xml }}</template>
+    <template id="sx2">{{ sample_xml2 }}</template>
+  </section>
+  <section class="card">
+    {% if job %}
+      <h2>{% if job.status == "done" %}{% icon "fa-circle-check" "st-ok" %}{% elif job.status == "partial" %}{% icon "fa-triangle-exclamation" "st-warn" %}{% else %}{% icon "fa-circle-xmark" "st-fail" %}{% endif %} {% translate "Result" %}</h2>
+      <div class="kv"><div>{% translate "Format" %}</div><div>{{ job.fmt }}</div><div>{% translate "Captured" %}</div><div>{{ job.n_events }}</div><div>{% translate "Rejected" %}</div><div>{{ job.n_failed }}</div></div>
+      {% for e in job.errors %}<div class="check st-fail" style="margin-top:8px">{% icon "fa-circle-xmark" "st-fail" %}<div><b>#{{ e.index }} {{ e.type }}</b>{% for m in e.errors %}<span>{{ m }}</span>{% endfor %}</div></div>{% endfor %}
+      {% for w in job.warnings %}<div class="check st-warn" style="margin-top:8px">{% icon "fa-triangle-exclamation" "st-warn" %}<div><b>#{{ w.index }}</b><span>{{ w.warning }}</span></div></div>{% endfor %}
+      {% if job.n_events %}<p>{% if can_monitor %}<a class="btn sm" href="{% url 'epcis:monitor' %}?via=upload">{% icon "fa-wave-square" %} {% translate "Show in the monitor" %}</a>{% else %}<span class="btn sm off" aria-disabled="true" title="{% translate 'Your role has no access to the EPCIS monitor' %}">{% icon "fa-wave-square" %} {% translate "Show in the monitor" %}</span>{% endif %}</p>{% endif %}
+    {% else %}
+      <h2>{% icon "fa-circle-info" %} {% translate "What is checked" %}</h2>
+      <ul class="muted small" style="padding-left:18px;margin:0">
+        <li>{% translate "event type, action, eventTime and time zone" %}</li>
+        <li>{% translate "SSCC, GTIN and GLN check digits in URN and Digital Link form" %}</li>
+        <li>{% translate "business step and disposition against CBV 2.0" %}</li>
+        <li>{% translate "read point and business location GLN against the party registry" %}</li>
+        <li>{% translate "duplicates by eventID (idempotent capture)" %}</li>
+        <li>{% translate "sensor data against the cold chain limits" %}</li>
+      </ul>
+    {% endif %}
+  </section>
+</div>
+<section class="card" style="margin-top:16px"><h2>{% icon "fa-list" %} {% translate "Latest capture jobs" %}</h2>
+<div class="tbl"><table><thead><tr><th>{% translate "Time" %}</th><th>{% translate "Channel" %}</th><th>{% translate "Party" %}</th><th>{% translate "Format" %}</th><th class="num">{% translate "Captured" %}</th><th class="num">{% translate "Rejected" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+{% for j in jobs %}<tr><td>{{ j.created|date:"j.n.Y H:i:s" }}</td><td>{{ j.get_via_display }}</td><td>{{ j.party.name|default:"–" }}</td><td>{{ j.fmt }}</td><td class="num">{{ j.n_events }}</td><td class="num">{{ j.n_failed }}</td><td><span class="pill {% if j.status == 'done' %}st-ok{% elif j.status == 'partial' %}st-warn{% else %}st-fail{% endif %}">{{ j.status }}</span></td></tr>
+{% empty %}<tr><td colspan="7" class="muted">{% translate "No capture jobs yet." %}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

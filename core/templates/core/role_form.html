@@ -1,0 +1,66 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-user-shield" %} {% if role.pk %}{{ role.label }}{% else %}{% translate "New role" %}{% endif %}</h1>
+<div class="sub">{% translate "A role gives its users the menus ticked below. The code is used in links and in the mobile screen builder, so it cannot be changed after the role is created." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:roles' %}">{% icon "fa-arrow-left" %} {% translate "Roles and menus" %}</a>{% endblock %}
+{% block content %}
+<form method="post" class="md-form">{% csrf_token %}
+<div class="grid g21">
+  <div>
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-user-shield" %} {% translate "Role" %}</h2></div>
+    <div class="row"><label>{% translate "Name" %} *</label><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="name_{{ lg }}" value="{{ role.names|get:lg|default:'' }}" aria-label="{% translate 'Name' %} {{ lg|upper }}" maxlength="80">{% endfor %}</div>{% if errors.name %}<span class="err">{{ errors.name }}</span>{% endif %}</div>
+    <div class="grid g2">
+      <div class="row"><label for="f-code">{% translate "Code" %} {% if not role.pk %}*{% endif %}</label><input id="f-code" type="text" name="code" value="{{ role.code }}" maxlength="40" pattern="[a-z0-9-]*" {% if role.pk %}readonly{% else %}placeholder="{% translate 'e.g. carrier (letters, digits and hyphens)' %}"{% endif %}>
+        {% if role.pk %}<span class="hint">{% icon "fa-lock" %} {% translate "Locked after creation." %}</span>{% endif %}{% if errors.code %}<span class="err">{{ errors.code }}</span>{% endif %}</div>
+      <div class="row"><label for="f-icon">{% translate "Icon" %}</label><span class="role-icon"><span class="stage-dot" id="f-icon-prev" style="--sc:{{ role.color }}">{% icon role.icon %}</span><input id="f-icon" type="text" name="icon" value="{{ role.icon }}" maxlength="40" style="flex:1"></span>
+        <span class="hint">{% translate "Font Awesome 6 class, for example fa-truck or fa-flask." %}</span>{% if errors.icon %}<span class="err">{{ errors.icon }}</span>{% endif %}</div>
+      <div class="row"><label for="f-color">{% translate "Colour" %}</label><input id="f-color" type="color" name="color" value="{{ role.color }}"></div>
+      <div class="row"><label for="f-order">{% translate "Order" %}</label><input id="f-order" type="number" name="order" value="{{ role.order }}" min="0" max="999" style="width:110px"></div>
+    </div>
+    <label class="chk"><input type="checkbox" name="sees_all" {% if role.sees_all %}checked{% endif %}> {% icon "fa-eye" %} {% translate "Sees all events" %} <span class="muted small">· {% translate "not limited to the user's own party (authority, administrator)" %}</span></label>
+    <div class="toolbar" style="margin:14px 0 0"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button></div>
+  </section>
+  <section class="card role-steps-card">
+    <div class="card-h"><h2>{% icon "fa-timeline" %} {% translate "Process steps of the role" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("Process steps of the role") info=_("Tick the steps of the process chain that the users of this role record. One role can have several steps, also of different parties, e.g. receiving and shipping, or a wholesaler and a terminal. The mobile app shows the users the screens of these steps, and an event is recorded as the party of the step when the user belongs to that party.") %}</div>
+    {% for model, steps in step_groups %}<h3 class="role-steps-h">{% icon "fa-sitemap" %} {{ model }}</h3>
+      <div class="role-steps">{% for c in steps %}<label class="chk"><input type="checkbox" name="steps" value="{{ c.value }}" {% if c.on %}checked{% endif %}>
+        <span class="stage-dot sm" style="--sc:{{ c.color }}">{% icon c.icon %}</span> {{ c.label }}{% if c.party %} <span class="muted small">· {{ c.party }}</span>{% endif %}</label>{% endfor %}</div>
+    {% empty %}<p class="muted small">{% translate "No process models in use yet. Create a process in Process models first." %}</p>{% endfor %}
+    {% for r in lost_steps %}<p class="muted small">{% icon "fa-triangle-exclamation" %} {% translate "The step is no longer in a process in use and is removed when you save" %}: {{ r.ref }}</p>{% endfor %}
+  </section>
+  </div>
+  <div>
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-table-cells" %} {% translate "Menus" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("Menus") info=_("Tick the menu items the role may open. The same settings can be switched on the Roles and menus page. The administrator role always keeps Roles and menus.") %}</div>
+    <div class="menu-picks">
+    {% for title, items in sections %}{% if title %}<h3>{{ title }}</h3>{% endif %}
+      {% for k, label, icon, on in items %}<label class="chk"><input type="checkbox" name="menu_{{ k }}" {% if on %}checked{% endif %} {% if role.protected and k == "roles" %}disabled{% endif %}> {% icon icon %} {{ label }}</label>{% endfor %}
+    {% endfor %}
+    </div>
+  </section>
+  {% if role.pk %}<section class="card" style="margin-top:16px">
+    <div class="card-h"><h2>{% icon "fa-circle-dot" %} {% translate "State" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("State") info=_("A role is active or inactive. An inactive role cannot be chosen for a user, its menus are not in force and its mobile screens are not offered; users who already have the role keep it until an administrator changes it. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive.") %}</div>
+    <p><span class="pill {% if role.active %}st-ok{% endif %}">{% if role.active %}{% icon "fa-circle-check" %} {% translate "Active" %}{% else %}{% icon "fa-circle-minus" %} {% translate "Inactive" %}{% endif %}</span></p>
+    <div class="kv"><div>{% translate "Users" %}</div><div>{{ usage.users|num }}</div><div>{% translate "Mobile screens" %}</div><div>{{ usage.screens|num }}</div><div>{% translate "Recorded events" %}</div><div>{{ usage.events|num }}</div></div>
+  </section>{% endif %}
+  </div>
+</div>
+</form>
+{% if role.pk %}<div class="toolbar" style="margin-top:12px">
+  {% if role.protected %}<span class="muted small">{% icon "fa-lock" %} {% translate "The administrator role is always active and cannot be deleted." %}</span>
+  {% else %}<form method="post" action="{% url 'core:role_state' role.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'core:role_edit' role.pk %}">
+    <button class="btn ghost">{% if role.active %}{% icon "fa-circle-minus" %} {% translate "Mark inactive" %}{% else %}{% icon "fa-circle-check" %} {% translate "Mark active" %}{% endif %}</button></form>
+  {% if role.deletable %}<form method="post" action="{% url 'core:role_delete' role.pk %}" onsubmit="return confirm('{% translate "Delete this role permanently?" %}')">{% csrf_token %}<button class="btn danger">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>
+  {% else %}<span class="muted small">{% icon "fa-lock" %} {% translate "Cannot be deleted: the role has users, mobile screens or recorded events. It can only be marked inactive." %}</span>{% endif %}{% endif %}
+</div>{% endif %}
+{% endblock %}
+{% block scripts %}<script>
+// ikonin esikatselu seuraa valittua väriä ja ikonia
+(function(){const p=document.getElementById('f-icon-prev'),c=document.getElementById('f-color'),i=document.getElementById('f-icon');if(!p)return;
+c&&c.addEventListener('input',()=>p.style.setProperty('--sc',c.value));
+i&&i.addEventListener('input',()=>{let v=i.value.trim().toLowerCase();if(v&&!v.startsWith('fa-'))v='fa-'+v;if(/^fa-[a-z0-9-]+$/.test(v))p.innerHTML='<i class="fa-solid '+v+'" aria-hidden="true"></i>';});})();
+</script>{% endblock %}

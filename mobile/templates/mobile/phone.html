@@ -1,0 +1,38 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<!doctype html>
+{# Puhelimen kirjausnäkymä omassa osoitteessa: käyttäjän roolin näytöt koko näytöllä, ei portaalin valikkoa. #}
+<html lang="{{ LANGUAGE_CODE }}" data-theme="{{ theme|default:'dark' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% translate "Mobile capture" %} · Bluupick</title>
+<link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/icons.css' %}?v={{ static_v }}">
+<link rel="stylesheet" href="{% static 'css/mobile.css' %}?v={{ static_v }}">
+<link rel="icon" href="{% static 'img/logo-icon.png' %}" type="image/png">
+<link rel="apple-touch-icon" href="{% static 'img/logo-icon.png' %}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14212b">
+</head>
+<body class="m-full" data-csrf="{{ csrf_token }}">
+<div class="m-wrap">
+  <div class="m-phone"><div class="m-screen" id="app">
+    <header class="m-head" id="mhead">
+      <div>
+        <div class="m-who"><i class="fa-solid fa-circle-user"></i> <span>{{ actor.get_full_name|default:actor.username }}</span></div>
+        <div class="m-party">{% if party %}{{ party.name }}{% if location %} · {{ location.label }}{% endif %}<br><span class="mono">GLN {{ party.gln }}</span>{% else %}{% translate "Not linked to a party" %}{% endif %}</div>
+        {% if roles|length > 1 %}<form method="post" action="{% url 'mobile:acting' %}" class="m-acting">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="role" onchange="this.form.submit()" aria-label="{% translate 'Role' %}">{% for r in roles %}<option value="{{ r.id }}" {% if r.id == role_now.id %}selected{% endif %}>{{ r.label }}</option>{% endfor %}</select></form>
+        {% elif role_now %}<div class="m-party">{{ role_now.label }}</div>{% endif %}
+        {% if acting %}<form method="post" action="{% url 'mobile:acting' %}" class="m-acting">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="acting" onchange="this.form.submit()" aria-label="{% translate 'I record as' %}">{% for c in acting %}<option value="{{ c.value }}" {% if c.value == acting_now %}selected{% endif %}>{{ c.label }}</option>{% endfor %}</select></form>{% endif %}
+      </div>
+      <form method="post" action="{% url 'core:logout' %}" class="m-out">{% csrf_token %}
+        <button type="submit" title="{% translate 'Log out' %}" aria-label="{% translate 'Log out' %}"><i class="ti ti-logout"></i></button>
+      </form>
+    </header>
+    <main id="mbody" class="m-body"></main>
+  </div></div>
+</div>
+{{ screens|json_script:"m-screens" }}
+{{ texts|json_script:"m-texts" }}
+<script src="{% static 'js/mobile.js' %}?v={{ static_v }}"></script>
+</body></html>

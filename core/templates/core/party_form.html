@@ -1,0 +1,56 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-building" %} {% if p.pk %}{{ p.name }}{% else %}{% translate "New party" %}{% endif %}</h1>
+<div class="sub">{% translate "A party is identified by its GLN (AI 417). Incoming EPCIS events are linked to the party through the GLN of their location, so the GLN cannot be changed once the party has events." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:parties' %}">{% icon "fa-arrow-left" %} {% translate "Parties and locations" %}</a>{% endblock %}
+{% block content %}
+<form method="post" class="md-form">{% csrf_token %}
+<div class="grid g21">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-building" %} {% translate "Party" %}</h2></div>
+    <div class="grid g2">
+      <div class="row"><label for="f-name">{% translate "Name" %} *</label><input id="f-name" type="text" name="name" value="{{ p.name }}" required>{% if errors.name %}<span class="err">{{ errors.name }}</span>{% endif %}</div>
+      <div class="row"><label for="f-stage">{% translate "Stage" %}</label><select id="f-stage" name="stage">{% for k, l in stages %}<option value="{{ k }}" {% if p.stage == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="row"><label for="f-gln">{% translate "Party GLN (AI 417)" %} *</label><input id="f-gln" type="text" name="gln" value="{{ p.gln }}" inputmode="numeric" maxlength="13" {% if locked %}readonly{% endif %} required>
+        {% if locked %}<span class="hint">{% icon "fa-lock" %} {% translate "Locked: the party has traceability data." %}</span>{% elif p.pk %}<span class="hint">{% translate "If you change the GLN, the party's locations and the steps of the process models follow it." %}</span>{% endif %}{% if errors.gln %}<span class="err">{{ errors.gln }}</span>{% endif %}</div>
+      <div class="row"><label for="f-gcp">{% translate "GS1 company prefix" %}</label><input id="f-gcp" type="text" name="gcp" value="{{ p.gcp }}" inputmode="numeric" maxlength="12" {% if locked and p.gcp %}readonly{% endif %}>{% if errors.gcp %}<span class="err">{{ errors.gcp }}</span>{% endif %}</div>
+      <div class="row"><label for="f-bid">{% translate "Business ID" %}</label><input id="f-bid" type="text" name="business_id" value="{{ p.business_id }}" maxlength="12"></div>
+      <div class="row"><label for="f-cert">{% translate "Certificates (comma separated)" %}</label><input id="f-cert" type="text" name="certifications" value="{{ p.certifications|join:', ' }}"></div>
+      <div class="row"><label for="f-city">{% translate "City" %}</label><input id="f-city" type="text" name="city" value="{{ p.city }}"></div>
+      <div class="row"><label for="f-region">{% translate "Region" %}</label><input id="f-region" type="text" name="region" value="{{ p.region }}"></div>
+      <div class="row"><label for="f-lat">{% translate "Latitude" %}</label><input id="f-lat" type="text" name="lat" value="{% localize off %}{{ p.lat|default_if_none:'' }}{% endlocalize %}" inputmode="decimal"></div>
+      <div class="row"><label for="f-lon">{% translate "Longitude" %}</label><input id="f-lon" type="text" name="lon" value="{% localize off %}{{ p.lon|default_if_none:'' }}{% endlocalize %}" inputmode="decimal"></div>
+      <div class="row"><label for="f-color">{% translate "Colour" %}</label><input id="f-color" type="color" name="color" value="{{ p.color }}"></div>
+      {% if not p.pk %}<div class="row"><label for="f-kind">{% translate "Main location (GLN of the party)" %}</label><select id="f-kind" name="location_kind"><option value="">–</option>{% for k, v in kinds %}<option value="{{ k }}" {% if k == "farm" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>{% endif %}
+    </div>
+    <div class="row"><label>{% translate "Description" %}</label><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="description_{{ lg }}" value="{{ p.description|get:lg|default:'' }}" aria-label="{% translate 'Description' %} {{ lg|upper }}">{% endfor %}</div></div>
+    <label class="chk"><input type="checkbox" name="public" {% if p.public %}checked{% endif %}> {% translate "Shown to consumers" %}</label>
+    {% if p.pk %}<input type="hidden" name="active" value="{% if p.active %}1{% endif %}">{% endif %}
+    <div class="toolbar" style="margin:14px 0 0"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button></div>
+  </section>
+  {% if p.pk %}<div class="grid" style="align-content:start">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-circle-dot" %} {% translate "State" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("State") info=_("A party is active or inactive. An inactive party is no longer offered in new records, but its history stays. A party that has traceability data or products cannot be deleted, only marked inactive.") %}</div>
+    <p><span class="pill {% if p.active %}st-ok{% endif %}">{% if p.active %}{% icon "fa-circle-check" %} {% translate "Active" %}{% else %}{% icon "fa-circle-minus" %} {% translate "Inactive" %}{% endif %}</span></p>
+    <div class="kv"><div>{% translate "Events" %}</div><div>{{ usage.events|num }}</div><div>{% translate "Products" %}</div><div>{{ usage.items|num }}</div></div>
+  </section>
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-location-dot" %} {% translate "Locations" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("Locations") info=_("The places of this party, for example field parcels, a packing house or a store. Each location can have its own GLN, or the party's GLN with an extension.") %}</div>
+    <div class="tbl"><table><tbody>
+    {% for l in p.locations.all %}<tr class="{% if not l.active %}inactive{% endif %}"><td><a href="{% url 'core:location_edit' l.id %}"><b>{{ l.label }}</b></a><br><span class="muted small">{{ l.get_kind_display }}</span></td>
+      <td class="mono small">{{ l.gln }}{% if l.ext %}<span class="muted"> / {{ l.ext }}</span>{% endif %}</td></tr>
+    {% empty %}<tr><td class="muted">{% translate "No locations yet." %}</td></tr>{% endfor %}</tbody></table></div>
+    <div class="toolbar" style="margin:10px 0 0"><a class="btn sm" href="{% url 'core:location_new' %}?party={{ p.pk }}">{% icon "fa-plus" %} {% translate "New location" %}</a></div>
+  </section>
+  </div>{% endif %}
+</div>
+</form>
+{% if p.pk %}<div class="toolbar" style="margin-top:12px">
+  <form method="post" action="{% url 'core:party_state' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'core:party_edit' p.pk %}">
+    <button class="btn ghost">{% if p.active %}{% icon "fa-circle-minus" %} {% translate "Mark inactive" %}{% else %}{% icon "fa-circle-check" %} {% translate "Mark active" %}{% endif %}</button></form>
+  {% if p.deletable %}<form method="post" action="{% url 'core:party_delete' p.pk %}" onsubmit="return confirm('{% translate "Delete this party permanently?" %}')">{% csrf_token %}<button class="btn danger">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>
+  {% else %}<span class="muted small">{% icon "fa-lock" %} {% translate "Cannot be deleted: the party has traceability data or products. It can only be marked inactive." %}</span>{% endif %}
+</div>{% endif %}
+{% endblock %}

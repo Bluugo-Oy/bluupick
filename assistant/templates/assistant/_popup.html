@@ -1,0 +1,16 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<button class="ai-fab" id="aifab" type="button" title="{% translate 'AI assistant' %}" aria-label="{% translate 'AI assistant' %}">{% icon "fa-wand-magic-sparkles" %}</button>
+<div class="ai-pop" id="aipop" hidden data-url="{% url 'assistant:ask' %}">
+  <div class="ai-h">{% icon "fa-wand-magic-sparkles" %} <b>{% translate "AI assistant" %}</b><span class="muted small">Claude · GS1 EPCIS</span>
+    <button class="x" type="button" id="aiclose" aria-label="{% translate 'Close' %}">{% icon "fa-xmark" %}</button></div>
+  <form class="ai-in" id="aiform"><textarea id="aiq" placeholder="{% translate 'Ask about lots, pallets, parties…' %}" aria-label="{% translate 'Question' %}"></textarea>
+    <button class="btn" type="submit" aria-label="{% translate 'Send' %}">{% icon "fa-paper-plane" %}</button></form>
+  <div class="ai-log" id="ailog">
+    <div class="ai-msg a"><p>{% translate "Hi! I know GS1 standards and the EPCIS events of this chain. Ask about a lot, a pallet, a party or the season." %}</p></div>
+    <div class="ai-sugg" id="aisugg">
+      <button type="button">{% translate "Which lots did not pass origin verification and why?" %}</button>
+      <button type="button">{% translate "How does the packaging level change from field to consumer?" %}</button>
+      <button type="button">{% translate "Explain the cold chain alerts and which lots they affect." %}</button>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="ai-t">{"thinking": "{% translate 'Thinking' %}", "tools": "{% translate 'Data used' %}", "error": "{% translate 'Something went wrong.' %}"}</script>

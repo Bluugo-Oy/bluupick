@@ -1,0 +1,41 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-passport" %} {{ item.label }}</h1>
+<div class="sub">{% translate "Choose a lot to see exactly what the consumer sees for it. The berry passport is generated from the EPCIS events; you choose which sections are shown." %}</div>{% endblock %}
+{% block actions %}
+<form method="get" class="toolbar" style="margin:0" onsubmit="location.href='{% url 'passport:item' item.gtin %}'+this.lot.value+'/';return false">
+  <select name="lot" onchange="this.form.onsubmit()" aria-label="{% translate 'Lot' %}">{% for l in lots %}<option value="{{ l }}" {% if l == lot %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+{% if lot %}<a class="btn ghost" href="{% url 'epcis:process' item.gtin lot %}">{% icon "fa-diagram-project" %} {% translate "Process" %}</a>
+<a class="btn" href="{{ dl }}" target="_blank">{% icon "fa-arrow-up-right-from-square" %} {% translate "Open as consumer" %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+{% if recall %}<div class="recall-banner">{% icon "fa-triangle-exclamation" %} <div><b>{% translate "Recalled" %} {{ recall.created|date:"j.n.Y H:i" }}</b><span>{{ recall.reason }}</span>
+  <small>{% translate "The consumer sees the reason as a warning on top of the berry passport." %}</small></div></div>{% endif %}
+<div class="grid" style="grid-template-columns:400px 1fr;align-items:start">
+  <div class="phone"><div class="phone-in"><span class="phone-notch"></span>
+    {% if lot %}<iframe src="{% url 'passport:preview' item.gtin lot %}?preview=1&lang={{ LANGUAGE_CODE }}" title="{% translate 'Consumer view' %}"></iframe>{% endif %}</div></div>
+  <div class="grid">
+    <section class="card">
+      <h2>{% icon "fa-qrcode" %} GS1 Digital Link</h2>
+      {% if lot %}<div class="qr-box"><img src="{% url 'passport:qr' item.gtin lot %}" alt="QR">
+        <div><div class="mono small" style="overflow-wrap:anywhere">{{ dl_text }}</div>
+          <p class="muted small">{% translate "Printed on the pack as a QR code or GS1 DataMatrix. The same URI identifies the lot in the EPCIS events (GTIN + lot), so the code on the pack and the traceability data are one and the same key." %}</p>
+          <div class="toolbar"><span class="tag">(01) {{ item.gtin }}</span><span class="tag">(10) {{ lot }}</span>{% if d.best_before %}<span class="tag">(15) {{ d.best_before|slice:"2:4" }}{{ d.best_before|slice:"5:7" }}{{ d.best_before|slice:"8:10" }}</span>{% endif %}<span class="tag">{% icon "fa-mobile-screen" %} {{ scans|num }} {% translate "scans" %}</span></div></div></div>{% endif %}
+    </section>
+    {% if d %}<section class="card"><h2>{% icon "fa-shield-halved" %} {% translate "Origin verification of this lot" %}</h2>
+      <div class="checks">{% for c in d.checks %}<div class="check st-{{ c.status }}"><i class="fa-solid {% if c.status == 'ok' %}fa-circle-check{% elif c.status == 'warn' %}fa-triangle-exclamation{% elif c.status == 'fail' %}fa-circle-xmark{% else %}fa-circle-minus{% endif %} st-{{ c.status }}"></i><div><b>{{ c.label }}</b><span>{{ c.detail }}</span></div></div>{% endfor %}</div>
+      {% if d.status == "fail" %}<p class="muted small">{% icon "fa-circle-info" %} {% translate "While origin is not verified, the consumer sees 'Origin data is being checked' instead of the verified badge." %}</p>{% endif %}
+    </section>{% endif %}
+    <section class="card"><h2>{% icon "fa-sliders" %} {% translate "Sections shown to the consumer" %}</h2>
+      <form method="post">{% csrf_token %}
+        <div class="grid g2">{% for s in sections %}<label class="chk"><input type="checkbox" name="s_{{ s }}" value="1" {% if s in pp.sections %}checked{% endif %} {% if not can_edit %}disabled{% endif %}> {% icon icons|get:s %} {{ labels|get:s }}</label>{% endfor %}</div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" name="published" value="1" {% if pp.published %}checked{% endif %} {% if not can_edit %}disabled{% endif %}> {% translate "Published" %}</label>
+        <h3 style="margin-top:14px">{% translate "Story" %}</h3>
+        <div class="mb-props"><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="story_{{ lg }}" value="{{ pp.story|get:lg }}" {% if not can_edit %}disabled{% endif %}>{% endfor %}</div></div>
+        <p class="muted small">{% translate "What is never shown to consumers: purchase orders, despatch advices, quantities per store and other commercial data." %}</p>
+        {% if can_edit %}<button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button>{% endif %}
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

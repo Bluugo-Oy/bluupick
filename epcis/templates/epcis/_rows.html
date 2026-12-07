@@ -1,0 +1,6 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}<div class="mon-list">{% for e in page %}{% include "epcis/_row.html" %}{% empty %}<div class="empty">{% icon "fa-inbox" %} {% translate "No events match the filters." %}</div>{% endfor %}</div>
+{% if page.has_other_pages %}<div class="pager">
+  {% if page.has_previous %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.previous_page_number }}">{% icon "fa-chevron-left" %}</a>{% endif %}
+  <span class="small">{% blocktranslate with a=page.number b=page.paginator.num_pages %}Page {{ a }} of {{ b }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="btn sm ghost" href="?{{ qs }}&page={{ page.next_page_number }}">{% icon "fa-chevron-right" %}</a>{% endif %}
+</div>{% endif %}

@@ -1,0 +1,39 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-pen-ruler" %} {% translate "Screen builder" %}</h1>
+<div class="sub">{% translate "Build the mobile screens of each role by dragging fields onto the phone. Every field writes to a defined part of the EPCIS event, so a screen made here always produces a valid standard event." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'mobile:app' %}">{% icon "fa-mobile-screen-button" %} {% translate "Open the mobile app" %}</a>
+<button class="btn" id="mbsave" type="button">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button>{% endblock %}
+{% block content %}
+<div class="tabs">{% for r in roles %}<a href="?role={{ r.code }}" class="{% if r == role %}active{% endif %}"><i class="fa-solid {{ r.icon }}" style="color:{{ r.color }}"></i> {{ r.label }}</a>{% endfor %}</div>
+<div class="mb">
+  <div>
+    <section class="card" style="padding:14px">
+      <h3>{% translate "Screens of the role" %}</h3>
+      <div class="mb-screens">{% for s in screens %}<a href="?role={{ role.code }}&screen={{ s.id }}" class="{% if s == sel %}on{% endif %}" style="--c:{{ s.color }}"><i class="fa-solid {{ s.icon }}"></i> {{ s.label }}{% if not s.active %} <span class="muted small">({% translate "hidden" %})</span>{% endif %}</a>{% endfor %}</div>
+      {% if role %}<form method="post" action="{% url 'mobile:builder_new' %}">{% csrf_token %}<input type="hidden" name="role" value="{{ role.code }}"><button class="btn sm ghost" style="width:100%">{% icon "fa-plus" %} {% translate "New screen" %}</button></form>
+      {% else %}<p class="muted small" style="margin:0">{% icon "fa-circle-info" %} {% translate "Create a role first in Roles and menus. Mobile screens belong to a role." %}{% if can_roles %} <a href="{% url 'core:role_new' %}">{% translate "New role" %} ›</a>{% endif %}</p>{% endif %}
+    </section>
+    <section class="card" style="padding:14px;margin-top:12px">
+      <h3>{% translate "Fields" %}</h3>
+      <div class="mb-pal" id="mbpal"></div>
+      <p class="muted small" style="margin-bottom:0">{% translate "Drag a field onto the phone, or click it to add it to the end." %}</p>
+    </section>
+  </div>
+  <div class="mb-phone">{% if sel %}
+    <div class="phone"><div class="phone-in"><span class="phone-notch"></span>
+      <div class="mb-head" id="mbhead"></div>
+      <div class="mb-drop" id="mbdrop"></div>
+      <div class="mb-submit">{% icon "fa-check" %} {% translate "Record" %}</div>
+    </div></div>{% else %}<div class="card empty">{% translate "No screens yet for this role." %}</div>{% endif %}
+  </div>
+  <div class="mb-props">
+    <section class="card" id="mbprops"></section>
+    <section class="card" style="margin-top:12px"><h3>{% icon "fa-code" %} {% translate "EPCIS event this screen creates" %}</h3><pre class="json" id="mbpreview"></pre></section>
+    {% if sel %}<form method="post" action="{% url 'mobile:builder_delete' sel.id %}" onsubmit="return confirm('{% translate "Delete this screen?" %}')" style="margin-top:10px">{% csrf_token %}<button class="btn sm danger">{% icon "fa-trash" %} {% translate "Delete screen" %}</button></form>{% endif %}
+  </div>
+</div>
+{{ data|json_script:"mb-data" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/icon_picker.js' %}?v={{ static_v }}" defer></script>
+<script src="{% static 'js/builder.js' %}?v={{ static_v }}" defer></script>{% endblock %}

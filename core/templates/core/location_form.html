@@ -1,0 +1,61 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-location-dot" %} {% if lo.pk %}{{ lo.label }}{% else %}{% translate "New location" %}{% endif %}</h1>
+<div class="sub">{% translate "A location always belongs to one party, and a party can have many locations, for example a grower's field parcels. Each location is identified by its own GLN (AI 414) or by the party's GLN plus an extension (AI 254). Incoming EPCIS events are linked to the location and its party through this identifier, so it cannot be changed once the location has events." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:parties' %}?tab=locations">{% icon "fa-arrow-left" %} {% translate "Parties and locations" %}</a>{% endblock %}
+{% block head %}{% if map.tiles %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}?v={{ static_v }}">{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="md-form">{% csrf_token %}
+<div class="grid g21">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-location-dot" %} {% translate "Location" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("Location") info=_("Choose the party the location belongs to and give it a name in each language. Use either a GLN of its own for the location, or the party's GLN with an extension such as a field parcel number. The extension is free text up to 20 characters.") %}</div>
+    <div class="grid g2">
+      <div class="row"><label for="f-party">{% translate "Party" %} *</label>
+        <select id="f-party" name="party" {% if locked %}disabled{% endif %} required><option value="">–</option>{% for p in parties %}<option value="{{ p.id }}" data-gln="{{ p.gln }}" {% if lo.party_id == p.id %}selected{% endif %}>{{ p.name }} · {{ p.gln }}</option>{% endfor %}</select>
+        {% if errors.party %}<span class="err">{{ errors.party }}</span>{% endif %}</div>
+      <div class="row"><label for="f-kind">{% translate "Type" %}</label><select id="f-kind" name="kind">{% for k, v in kinds %}<option value="{{ k }}" {% if lo.kind == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="row"><label for="f-gln">{% translate "Location GLN (AI 414)" %}</label><input id="f-gln" type="text" name="gln" value="{{ lo.gln }}" inputmode="numeric" maxlength="13" {% if locked %}readonly{% endif %}>
+        <span class="hint">{% translate "Empty = the GLN of the party." %}</span>
+        {% if locked %}<span class="hint">{% icon "fa-lock" %} {% translate "Locked: the location has traceability data." %}</span>{% endif %}{% if errors.gln %}<span class="err">{{ errors.gln }}</span>{% endif %}</div>
+      <div class="row"><label for="f-ext">{% translate "GLN extension (AI 254)" %}</label><input id="f-ext" type="text" name="ext" value="{{ lo.ext }}" maxlength="20" {% if locked %}readonly{% endif %} placeholder="{% translate 'e.g. parcel number' %}"></div>
+      <div class="row"><label for="f-lat">{% translate "Latitude" %}</label><input id="f-lat" type="text" name="lat" value="{% localize off %}{{ lo.lat|default_if_none:'' }}{% endlocalize %}" inputmode="decimal"></div>
+      <div class="row"><label for="f-lon">{% translate "Longitude" %}</label><input id="f-lon" type="text" name="lon" value="{% localize off %}{{ lo.lon|default_if_none:'' }}{% endlocalize %}" inputmode="decimal"></div>
+    </div>
+    <div class="row"><label>{% translate "Name" %} *</label><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="name_{{ lg }}" value="{{ lo.name|get:lg|default:'' }}" aria-label="{% translate 'Name' %} {{ lg|upper }}">{% endfor %}</div>{% if errors.name %}<span class="err">{{ errors.name }}</span>{% endif %}</div>
+    <div class="row area-row"><label for="f-area">{% icon "fa-draw-polygon" %} {% translate "Area" %}</label>
+      <div class="toolbar" style="margin:0 0 6px">
+        {% if map.tiles %}<button type="button" class="btn sm" id="area-draw">{% icon "fa-map-location-dot" %} {% translate "Draw on the map" %}</button>{% endif %}
+        <button type="button" class="btn sm ghost" id="area-clear">{% icon "fa-xmark" %} {% translate "Clear area" %}</button>
+        <span class="muted small" id="area-info"></span></div>
+      {% if map.tiles %}<div id="area-map-wrap" hidden>
+        <div class="toolbar" style="margin:0 0 6px">
+          <span class="muted small">{% translate "Click the map to add the corners of the area in order. Drag a corner to move it." %}</span><span class="spacer"></span>
+          <button type="button" class="btn sm ghost" id="area-undo">{% icon "fa-rotate-left" %} {% translate "Undo point" %}</button>
+          <button type="button" class="btn sm" id="area-done">{% icon "fa-check" %} {% translate "Ready" %}</button></div>
+        <div id="area-map"></div></div>{% endif %}
+      <textarea id="f-area" name="area" rows="4" spellcheck="false" placeholder="61.4978, 23.7610&#10;61.4985, 23.7652&#10;61.4962, 23.7660">{{ area_text }}</textarea>
+      <span class="hint">{% translate "Draw the area on the map, or write it here: GeoJSON (Polygon or MultiPolygon) or coordinate pairs “latitude, longitude”, one corner per line. If the latitude and longitude are empty, the centre of the area is used." %}</span>
+      {% if errors.area %}<span class="err">{{ errors.area }}</span>{% endif %}</div>
+    {% if lo.pk %}<input type="hidden" name="active" value="{% if lo.active %}1{% endif %}">{% endif %}
+    {% if locked %}<input type="hidden" name="party" value="{{ lo.party_id }}">{% endif %}
+    <div class="toolbar" style="margin:14px 0 0"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button></div>
+  </section>
+  {% if lo.pk %}<section class="card">
+    <div class="card-h"><h2>{% icon "fa-circle-dot" %} {% translate "State" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("State") info=_("A location is active or inactive. An inactive location is no longer offered in new records, but its history stays. A location that has events or users cannot be deleted, only marked inactive.") %}</div>
+    <p><span class="pill {% if lo.active %}st-ok{% endif %}">{% if lo.active %}{% icon "fa-circle-check" %} {% translate "Active" %}{% else %}{% icon "fa-circle-minus" %} {% translate "Inactive" %}{% endif %}</span></p>
+    <div class="kv"><div>{% translate "Events" %}</div><div>{{ usage.events|num }}</div><div>{% translate "Users" %}</div><div>{{ usage.users|num }}</div></div>
+    <p class="muted small mono" style="word-break:break-all">{{ lo.uri }}</p>
+  </section>{% endif %}
+</div>
+</form>
+{% if lo.pk %}<div class="toolbar" style="margin-top:12px">
+  <form method="post" action="{% url 'core:location_state' lo.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'core:location_edit' lo.pk %}">
+    <button class="btn ghost">{% if lo.active %}{% icon "fa-circle-minus" %} {% translate "Mark inactive" %}{% else %}{% icon "fa-circle-check" %} {% translate "Mark active" %}{% endif %}</button></form>
+  {% if lo.deletable %}<form method="post" action="{% url 'core:location_delete' lo.pk %}" onsubmit="return confirm('{% translate "Delete this location permanently?" %}')">{% csrf_token %}<button class="btn danger">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>
+  {% else %}<span class="muted small">{% icon "fa-lock" %} {% translate "Cannot be deleted: the location has events or users. It can only be marked inactive." %}</span>{% endif %}
+</div>{% endif %}
+{% endblock %}
+{% block scripts %}{{ map|json_script:"area-cfg" }}{% if map.tiles %}<script src="{% static 'vendor/leaflet/leaflet.js' %}?v={{ static_v }}" defer></script>{% endif %}
+<script src="{% static 'js/area_map.js' %}?v={{ static_v }}" defer></script>{% endblock %}

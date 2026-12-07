@@ -1,0 +1,144 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-plug" %} {% translate "Bluupick interfaces" %}</h1>
+<div class="sub">{% translate "Each party can have its own Bluupick system. Connect them by choosing the party and giving the address and token of its system. Events, master data and process models then move automatically upstream and downstream, and every system builds the process pictures from its own settings." %}</div>{% endblock %}
+{% block content %}
+<div class="if-section"><h2>{% icon "fa-arrow-right-arrow-left" %} {% translate "Bluupick systems" %}</h2></div>
+
+<section class="card">
+  <div class="card-h"><h2>{% translate "Connected Bluupick systems" %}</h2><span class="pill">{{ peers|length }}</span><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Connected Bluupick systems") info=_("A connection is a party, the address of its Bluupick system and the token that system created for your party. When you connect, the other system creates the return connection automatically. After every recorded event, the chain of the lots the party has handled is sent to it, and its own events come back the same way.") ask=_("Explain which events move to the connected Bluupick systems and why.") %}</div>
+  <div class="tbl"><table><thead><tr><th>{% translate "Party" %}</th><th>{% translate "Address" %}</th><th>{% translate "Status" %}</th><th class="num">{% translate "Sent" %}</th><th class="num">{% translate "Received" %}</th><th>{% translate "Last synchronised" %}</th><th></th></tr></thead><tbody>
+  {% for r in peers %}<tr{% if not r.p.active %} class="muted"{% endif %}><td><b>{{ r.p.party.name }}</b><div class="muted small mono">GLN {{ r.p.party.gln }}</div></td>
+    <td class="mono small">{{ r.p.url }}</td>
+    <td>{% if not r.p.active %}<span class="pill">{% icon "fa-plug-circle-xmark" %} {% translate "Paused" %}</span>{% elif r.p.last_ok %}<span class="pill st-ok">{% icon "fa-circle-check" "st-ok" %} {% translate "Connected" %}</span>{% elif r.p.last_sync or r.p.last_error %}<span class="pill st-fail" title="{{ r.p.last_error }}">{% icon "fa-circle-xmark" "st-fail" %} {% translate "No answer" %}</span><div class="muted small">{{ r.p.last_error|truncatechars:70 }}</div>{% else %}<span class="pill">{% translate "Waiting" %}</span>{% endif %}</td>
+    <td class="num">{{ r.out }}</td><td class="num">{{ r.in }}</td><td>{{ r.p.last_sync|date:"j.n. H:i:s"|default:"–" }}</td>
+    <td>{% if all %}<div class="toolbar" style="justify-content:flex-end;flex-wrap:nowrap">
+      <form method="post">{% csrf_token %}<input type="hidden" name="act" value="peersync"><input type="hidden" name="id" value="{{ r.p.id }}"><button class="btn sm" title="{% translate 'Synchronise now' %}">{% icon "fa-rotate" %} {% translate "Synchronise now" %}</button></form>
+      <form method="post">{% csrf_token %}<input type="hidden" name="act" value="{% if r.p.active %}peeroff{% else %}peeron{% endif %}"><input type="hidden" name="id" value="{{ r.p.id }}"><button class="btn sm ghost">{% if r.p.active %}{% translate "Pause" %}{% else %}{% translate "Resume" %}{% endif %}</button></form>
+      <form method="post" onsubmit="return confirm('{% translate "Remove the connection? Events already moved stay in both systems." %}')">{% csrf_token %}<input type="hidden" name="act" value="peerdel"><input type="hidden" name="id" value="{{ r.p.id }}"><button class="btn sm danger" title="{% translate 'Remove' %}" aria-label="{% translate 'Remove' %}">{% icon "fa-trash" %}</button></form>
+    </div>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">{% translate "No connections yet. Ask the other party for the address of its Bluupick system and a token it has created for your party." %}</td></tr>{% endfor %}</tbody></table></div>
+  {% if all %}<div class="if-new">
+    <h3>{% icon "fa-link" %} {% translate "New connection" %}</h3>
+    <ol class="if-steps">
+      <li><b>1</b><span>{% translate "The other system creates a token for your party" %} <a href="#tokens" class="if-open">({% translate "Tokens for other systems" %})</a></span></li>
+      <li><b>2</b><span>{% translate "Choose the party and enter the address and token of its system" %}</span></li>
+      <li><b>3</b><span>{% translate "The return connection is created and data starts to move" %}</span></li>
+    </ol>
+    <form method="post" class="if-form">{% csrf_token %}<input type="hidden" name="act" value="peer">
+      <label><span>{% translate "Party" %}</span><select name="party" required><option value="">{% translate "Choose a party" %}</option>{% for p in parties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+      <label><span>{% translate "Address" %}</span><input type="url" name="url" placeholder="https://… {% translate 'address of its system' %}" required></label>
+      <label><span>{% translate "Token" %}</span><input type="text" name="token" placeholder="bep_…" required autocomplete="off"></label>
+      <button class="btn">{% icon "fa-link" %} {% translate "Connect" %}</button>
+      <details class="if-adv"><summary class="muted small">{% translate "Address of this system as the other system sees it" %}</summary>
+        <input type="url" name="our_url" value="{{ our_url }}" aria-label="{% translate 'Address of this system' %}"></details>
+    </form>
+  </div>{% endif %}
+</section>
+
+<div class="folds">
+  <details class="card fold" id="tokens"{% if new_key %} open{% endif %}>
+    <summary><span class="fold-t"><h2>{% icon "fa-key" %} {% translate "Tokens for other systems" %}</h2><span class="fold-d">{% translate "Give another system access on behalf of a party" %}</span></span><span class="pill">{{ keys|length }}</span></summary>
+    {% include "core/_tools.html" with label=_("Tokens for other systems") info=_("Create a token for the party that connects to this system and give it the address and the token. A token acts only on behalf of its party: the other system receives the chains of the lots that party has handled, and commercial references of other parties are hidden.") %}
+    <div class="fold-b">
+      <div class="if-kv"><span>{% translate "address of this system" %}</span><code>{{ our_url }}</code></div>
+      {% if new_key %}<div class="check st-ok" style="margin:10px 0">{% icon "fa-key" "st-ok" %}<div><b>{% translate "New key – copy it now, it is shown only once" %}</b><span class="mono" style="color:var(--text)">{{ new_key }}</span></div></div>{% endif %}
+      <div class="tbl"><table><thead><tr><th>{% translate "Party" %}</th><th>{% translate "Name" %}</th><th>{% translate "Key" %}</th><th>{% translate "Last used" %}</th><th></th></tr></thead><tbody>
+      {% for k in keys %}<tr><td>{{ k.party.name }}</td><td>{{ k.name }}</td><td class="mono">{{ k.prefix }}…</td><td>{{ k.last_used|date:"j.n. H:i"|default:"–" }}</td>
+        <td class="num">{% if k.active %}<form method="post">{% csrf_token %}<input type="hidden" name="act" value="revoke"><input type="hidden" name="id" value="{{ k.id }}"><button class="btn sm danger">{% translate "Revoke" %}</button></form>{% else %}<span class="muted">{% translate "revoked" %}</span>{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="5" class="muted">{% translate "No API keys yet." %}</td></tr>{% endfor %}</tbody></table></div>
+      <form method="post" class="if-form" style="margin-top:12px">{% csrf_token %}<input type="hidden" name="act" value="key">
+        {% if pick %}<label><span>{% translate "Party" %}</span><select name="party">{% for p in parties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>{% endif %}
+        <label><span>{% translate "Name" %}</span><input type="text" name="name" placeholder="{% translate 'System name, e.g. ERP' %}"></label>
+        <button class="btn">{% icon "fa-plus" %} {% translate "Create key" %}</button></form>
+    </div>
+  </details>
+
+  <details class="card fold" id="moves">
+    <summary><span class="fold-t"><h2>{% icon "fa-paper-plane" %} {% translate "What moves automatically" %}</h2><span class="fold-d">{% translate "Events, master data and process models – and the latest transfers" %}</span></span><span class="pill">{{ peer_log|length }}</span></summary>
+    {% include "core/_tools.html" with label=_("What moves automatically") info=_("Movement starts after every recorded event, after a process model is saved, and with the Synchronise now button. An event received from a system is never sent back to it, but it is passed on to other connections whose chain it belongs to.") %}
+    <div class="fold-b if-cols">
+      <ul class="if-list">
+        <li>{% translate "Events: the party's own events and the whole chain of the lots it has handled, upstream and downstream" %}</li>
+        <li>{% translate "Master data the events refer to: parties, locations and products (only missing ones are created)" %}</li>
+        <li>{% translate "Process models in which the party participates" %}</li>
+        <li>{% translate "Commercial references of other parties are hidden; internal processes never leave the system" %}</li>
+      </ul>
+      <div><h3>{% translate "Latest transfers" %}</h3>
+      <div class="tbl"><table><tbody>{% for l in peer_log %}<tr><td>{{ l.created|date:"j.n. H:i:s" }}</td><td>{% if l.direction == "out" %}{% icon "fa-arrow-up" %} {% translate "sent to" %}{% else %}{% icon "fa-arrow-down" %} {% translate "received from" %}{% endif %} {{ l.peer.party.name }}</td>
+        <td class="num">{{ l.n_events }} {% translate "events" %}{% if l.n_models %} · {{ l.n_models }} {% translate "models" %}{% endif %}{% if l.n_master %} · {{ l.n_master }} {% translate "master data" %}{% endif %}</td>
+        <td>{% if l.ok %}<span class="st-ok">{% icon "fa-check" %}</span>{% else %}<span class="st-fail" title="{{ l.error }}">{% icon "fa-xmark" %} {{ l.error|truncatechars:50 }}</span>{% endif %}</td></tr>
+      {% empty %}<tr><td class="muted">–</td></tr>{% endfor %}</tbody></table></div></div>
+    </div>
+  </details>
+</div>
+
+<div class="if-section"><h2>{% icon "fa-route" %} {% translate "Other EPCIS systems" %}</h2>
+<p>{% translate "Systems other than Bluupick use the standard EPCIS 2.0 REST interface: they send events with a token and receive new events through subscriptions (webhook push)." %}</p></div>
+
+<div class="folds">
+  <details class="card fold" id="endpoints">
+    <summary><span class="fold-t"><h2>{% icon "fa-route" %} {% translate "EPCIS 2.0 endpoints" %}</h2><span class="fold-d">{% translate "Capture and query events with the standard REST interface" %}</span></span></summary>
+    <div class="fold-b">
+      <div class="if-kv"><span>{% translate "Base address" %}</span><code>{{ base }}</code></div>
+      <div class="tbl"><table class="if-ep"><thead><tr><th>{% translate "Method" %}</th><th>{% translate "Path" %}</th><th>{% translate "Purpose" %}</th></tr></thead><tbody>
+        <tr><td><span class="m post">POST</span></td><td><code>/capture</code></td><td>{% translate "EPCISDocument (JSON-LD or XML)" %}</td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/events</code></td><td>{% translate "single event" %}</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/capture/{id}</code></td><td>{% translate "capture job status" %}</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/events?EQ_bizStep=shipping&amp;MATCH_anyEPC=…</code></td><td>{% translate "query (JSON-LD, or XML with Accept: application/xml)" %}</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/events/{eventID}</code></td><td>{% translate "one event" %}</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/eventTypes · /bizSteps · /dispositions</code></td><td>{% translate "vocabularies" %}</td></tr>
+      </tbody></table></div>
+      <p class="muted small" style="margin:10px 0 14px">{% translate "Supported query parameters: eventType, GE_/LT_eventTime, GE_/LT_recordTime, EQ_bizStep, EQ_disposition, EQ_action, EQ_readPoint, EQ_bizLocation, MATCH_epc, MATCH_anyEPC, MATCH_parentID, MATCH_inputEPC, MATCH_outputEPC, MATCH_epcClass, EQ_eventID, perPage, nextPageToken." %}</p>
+      <h3>{% translate "Example" %}</h3>
+<pre class="json">curl -X POST {{ base }}/capture \
+  -H "Authorization: Bearer bep_…" \
+  -H "Content-Type: application/ld+json" \
+  --data-binary @events.jsonld
+
+curl "{{ base }}/events?MATCH_anyEPC=https://id.gs1.org/01/06430100001012/10/260711MA" \
+  -H "Authorization: Bearer bep_…" -H "Accept: application/xml"</pre>
+    </div>
+  </details>
+
+  <details class="card fold" id="subscriptions">
+    <summary><span class="fold-t"><h2>{% icon "fa-satellite-dish" %} {% translate "Subscriptions (push to partner systems)" %}</h2><span class="fold-d">{% translate "Push new events to partner systems as webhooks" %}</span></span><span class="pill">{{ subs|length }}</span></summary>
+    <div class="fold-b">
+      <div class="tbl"><table><thead><tr><th>{% translate "Party" %}</th><th>{% translate "Name" %}</th><th>URL</th><th>{% translate "Filter" %}</th><th></th></tr></thead><tbody>
+      {% for s in subs %}<tr><td>{{ s.party.name }}</td><td>{{ s.name }}</td><td class="mono small">{{ s.url }}</td><td class="mono small">{% for k, v in s.query.items %}{{ k }}={{ v }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td>
+        <td class="num"><form method="post">{% csrf_token %}<input type="hidden" name="act" value="subdel"><input type="hidden" name="id" value="{{ s.id }}"><button class="btn sm danger" title="{% translate 'Remove' %}" aria-label="{% translate 'Remove' %}">{% icon "fa-trash" %}</button></form></td></tr>
+      {% empty %}<tr><td colspan="5" class="muted">–</td></tr>{% endfor %}</tbody></table></div>
+      <form method="post" class="if-form" style="margin-top:12px">{% csrf_token %}<input type="hidden" name="act" value="sub">
+        {% if pick %}<label><span>{% translate "Party" %}</span><select name="party">{% for p in parties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>{% endif %}
+        <label><span>{% translate "Name" %}</span><input type="text" name="name" placeholder="{% translate 'Name' %}"></label>
+        <label><span>URL</span><input type="url" name="url" placeholder="https://…" required></label>
+        <label><span>{% translate "Filter" %}</span><select name="bizstep"><option value="">{% translate "All business steps" %}</option>{% for k, v in biz_steps.items %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+        <label><span>{% translate "Format" %}</span><select name="fmt"><option value="json">JSON-LD</option><option value="xml">XML</option></select></label>
+        <label><span>HMAC</span><input type="text" name="secret" placeholder="{% translate 'HMAC secret (optional)' %}"></label>
+        <button class="btn">{% icon "fa-plus" %} {% translate "Add" %}</button></form>
+      <h3 style="margin-top:16px">{% translate "Latest deliveries" %}</h3>
+      <div class="tbl"><table><tbody>{% for d in deliveries %}<tr><td>{{ d.created|date:"j.n. H:i:s" }}</td><td>{{ d.subscription.name }}</td><td class="num">{{ d.n_events }} {% translate "events" %}</td><td>{% if d.ok %}<span class="st-ok">{% icon "fa-check" %} {{ d.status }}</span>{% else %}<span class="st-fail">{% icon "fa-xmark" %} {{ d.status }} {{ d.error|truncatechars:60 }}</span>{% endif %}</td></tr>{% empty %}<tr><td class="muted">{% translate "Nothing sent yet. Capture a shipping event, e.g. from the mobile app." %}</td></tr>{% endfor %}</tbody></table></div>
+    </div>
+  </details>
+
+</div>
+<script>
+(function () {
+  // avattavien osioiden tila muistetaan selaimessa; linkki #tokens avaa osion
+  var K = "bepcis.connections.open";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+  document.querySelectorAll("details.fold[id]").forEach(function (d) {
+    if (saved[d.id] && !d.open) d.open = true;
+    d.addEventListener("toggle", function () {
+      saved[d.id] = d.open;
+      try { localStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+  document.querySelectorAll("a.if-open").forEach(function (a) {
+    a.addEventListener("click", function () { var d = document.querySelector(a.getAttribute("href")); if (d) d.open = true; });
+  });
+})();
+</script>
+{% endblock %}

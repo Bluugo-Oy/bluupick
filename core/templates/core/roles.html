@@ -1,0 +1,39 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-user-shield" %} {% translate "Roles and menus" %}</h1>
+<div class="sub">{% translate "Create the roles your chain needs and give each role its menus. A role is a Django group, and every menu item is its own permission. A role that has users, mobile screens or recorded events cannot be deleted, only marked inactive: an inactive role grants no menus and cannot be chosen for a user." %}</div>{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'core:role_new' %}">{% icon "fa-plus" %} {% translate "New role" %}</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-h"><h2>{% icon "fa-user-shield" %} {% translate "Roles" %} <span class="muted small">{{ roles|length|num }}</span></h2><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Roles") info=_("Each role has a name in four languages, an icon, a colour and the process steps its users record (one role can have several). The counts show what has been done under the role: users assigned to it, mobile screens built for it and events recorded by its users. While any of these exist, the role can only be marked inactive.") %}</div>
+  <div class="tbl"><table>
+  <thead><tr><th>{% translate "Role" %}</th><th>{% translate "Code" %}</th><th>{% translate "Process steps" %}</th><th class="num">{% translate "Menus" %}</th><th class="num">{% translate "Users" %}</th><th class="num">{% translate "Mobile screens" %}</th><th>{% translate "Sees all events" %}</th><th>{% translate "State" %}</th><th></th></tr></thead><tbody>
+  {% for r in roles %}<tr class="{% if not r.active %}inactive{% endif %}">
+    <td><span class="role-icon"><span class="stage-dot" style="--sc:{{ r.color }}">{% icon r.icon %}</span> <b>{{ r.label }}</b></span></td>
+    <td class="mono">{{ r.code }}</td>
+    <td>{% for st in r.steps_list %}<span class="tag{% if st.lost %} muted{% endif %}" style="border-color:{{ st.color }}" title="{{ st.model }}{% if st.party %} · {{ st.party }}{% endif %}">{% icon st.icon %} {{ st.label }}</span>{% empty %}{% if r.stage_info %}<span class="stage-tag" style="--sc:{{ r.stage_info.color }}">{% icon r.stage_info.icon %} {{ r.stage_info.label }}</span>{% else %}<span class="muted">–</span>{% endif %}{% endfor %}</td>
+    <td class="num">{{ r.n_menus|num }}</td>
+    <td class="num"><a href="{% url 'core:users' %}">{{ r.n_users|num }}</a></td>
+    <td class="num">{% if r.n_screens %}<a href="{% url 'mobile:builder' %}?role={{ r.code }}">{{ r.n_screens|num }}</a>{% else %}0{% endif %}</td>
+    <td style="white-space:nowrap">{% if r.sees_all %}{% icon "fa-eye" %} {% translate "Yes" %}{% else %}<span class="muted">{% translate "Own party" %}</span>{% endif %}</td>
+    <td>{% if r.active %}<span class="pill st-ok">{% translate "Active" %}</span>{% else %}<span class="pill">{% translate "Inactive" %}</span>{% endif %}</td>
+    <td><a class="btn sm ghost" href="{% url 'core:role_edit' r.id %}" title="{% translate 'Edit' %}" aria-label="{% translate 'Edit' %} · {{ r.label }}">{% icon "fa-pen" %}</a></td>
+  </tr>{% empty %}<tr><td colspan="9" class="muted">{% translate "No roles yet." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="card" style="margin-top:16px">
+  <div class="card-h"><h2>{% icon "fa-table-cells" %} {% translate "Menus by role" %}</h2><span class="spacer"></span>
+    {% include "core/_tools.html" with label=_("Menus by role") info=_("Switch a menu item on or off for a role; the change applies at the next page load. A role that sees all events (authority, administrator) is not limited to its own party. Inactive roles are shown dimmed: their settings are kept but not in force until the role is active again.") %}</div>
+  {% if n_inactive %}<p class="muted small">{% icon "fa-circle-minus" %} {% blocktranslate count n=n_inactive %}{{ n }} inactive role is shown dimmed.{% plural %}{{ n }} inactive roles are shown dimmed.{% endblocktranslate %}</p>{% endif %}
+  <div class="tbl"><table class="matrix">
+<thead><tr><th>{% translate "Menu item" %}</th>{% for r in roles %}<th class="rc{% if not r.active %} off{% endif %}"><a href="{% url 'core:role_edit' r.id %}" style="color:inherit"><span class="stage-tag" style="--sc:{{ r.color }}">{% icon r.icon %}</span><br>{{ r.label }}</a>{% if not r.active %}<br><span class="pill">{% translate "Inactive" %}</span>{% endif %}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in rows %}
+  {% if row.section %}<tr><td colspan="{{ roles|length|add:1 }}" class="muted small" style="text-transform:uppercase;letter-spacing:1px;padding-top:14px">{{ row.section|default:"" }}</td></tr>
+  {% else %}<tr><td>{% icon row.icon %} {{ row.label }}</td>
+    {% for c in row.cells %}<td class="cell{% if not c.role.active %} off{% endif %}"><button class="tog{% if c.on %} on{% endif %}" hx-post="{% url 'core:role_toggle' c.role.id row.key %}" hx-swap="outerHTML" aria-pressed="{{ c.on|yesno:'true,false' }}" aria-label="{{ row.label }} · {{ c.role.label }}"></button></td>{% endfor %}</tr>{% endif %}
+{% endfor %}
+<tr><td><b>{% icon "fa-eye" %} {% translate "Sees all events" %}</b></td>{% for r in roles %}<td class="cell{% if not r.active %} off{% endif %}"><button class="tog{% if r.sees_all %} on{% endif %}" hx-post="{% url 'core:role_sees_all' r.id %}" hx-swap="outerHTML" aria-pressed="{{ r.sees_all|yesno:'true,false' }}" aria-label="{% translate 'Sees all events' %} · {{ r.label }}"></button></td>{% endfor %}</tr>
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-users" %} {% translate "Users" %}</h1>
+<div class="sub">{% translate "A user can have several parties and locations. The user sees the products and data of those parties, the whole process of every process model where one of the parties participates, and records events only at the locations of those parties. The main user sees and changes everything." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:roles' %}">{% icon "fa-user-shield" %} {% translate "Roles and menus" %}</a>{% endblock %}
+{% block content %}
+<section class="card"><div class="tbl"><table>
+<thead><tr><th>{% translate "Username" %}</th><th>{% translate "Role" %}</th><th>{% translate "Parties" %}</th><th>{% translate "Locations" %}</th><th></th></tr></thead><tbody>
+{% for u in users %}<tr>
+  <td><b>{{ u.username }}</b>{% if u.is_superuser %} <span class="tag">{% translate "Main user" %}</span>{% endif %}<br><span class="muted small">{{ u.get_full_name }}</span></td>
+  <td>{% if u.role_obj %}{{ u.role_obj.label }}{% if not u.role_obj.active %} <span class="pill">{% translate "Inactive" %}</span>{% endif %}{% else %}–{% endif %}</td>
+  <td>{% for p in u.profile.parties.all %}<span class="tag">{{ p.name }}</span> {% empty %}{% if u.profile.party %}<span class="tag">{{ u.profile.party.name }}</span>{% else %}<span class="muted">–</span>{% endif %}{% endfor %}</td>
+  <td>{% for l in u.profile.locations.all %}<span class="tag">{{ l.label }}</span> {% empty %}<span class="muted small">{% if u.profile.parties.all %}{% translate "all locations of the parties" %}{% else %}–{% endif %}</span>{% endfor %}</td>
+  <td><a class="btn sm ghost" href="{% url 'core:user_edit' u.id %}">{% icon "fa-pen" %} {% translate "Edit" %}</a></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card" style="margin-top:16px"><h2>{% icon "fa-user-plus" %} {% translate "New user" %}</h2>
+<form method="post" action="{% url 'core:user_new' %}" class="toolbar">{% csrf_token %}
+  <input name="username" placeholder="{% translate 'Username' %}" required>
+  <input type="password" name="password" placeholder="{% translate 'Password' %}">
+  <select name="role">{% for r in roles %}<option value="{{ r.id }}">{{ r.label }}</option>{% endfor %}</select>
+  <select name="party"><option value="">–</option>{% for p in parties %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+  <button class="btn">{% icon "fa-plus" %} {% translate "Create" %}</button>
+</form></section>
+{% endblock %}

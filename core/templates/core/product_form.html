@@ -1,0 +1,46 @@
+{# Bluupick – Copyright (c) 2026 Bluugo Oy · SPDX-License-Identifier: MIT #}
+{% extends "base.html" %}
+{% block heading %}<h1>{% icon "fa-barcode" %} {% if it.pk %}{{ it.label }}{% else %}{% translate "New product" %}{% endif %}</h1>
+<div class="sub">{% translate "A product is identified by its GTIN. Lots and events refer to the GTIN, so it cannot be changed once the product has events." %}</div>{% endblock %}
+{% block actions %}<a class="btn ghost" href="{% url 'core:products' %}">{% icon "fa-arrow-left" %} {% translate "Products" %}</a>{% endblock %}
+{% block content %}
+<form method="post" class="md-form">{% csrf_token %}
+<div class="grid g21">
+  <section class="card">
+    <div class="card-h"><h2>{% icon "fa-barcode" %} {% translate "Product" %}</h2></div>
+    <div class="row"><label>{% translate "Name" %} *</label><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="name_{{ lg }}" value="{{ it.name|get:lg|default:'' }}" aria-label="{% translate 'Name' %} {{ lg|upper }}">{% endfor %}</div>{% if errors.name %}<span class="err">{{ errors.name }}</span>{% endif %}</div>
+    <div class="grid g2">
+      <div class="row"><label for="f-gtin">GTIN *</label><input id="f-gtin" type="text" name="gtin" value="{{ it.gtin }}" inputmode="numeric" maxlength="14" {% if locked %}readonly{% endif %} required>
+        {% if locked %}<span class="hint">{% icon "fa-lock" %} {% translate "Locked: the product has traceability data." %}</span>{% endif %}{% if errors.gtin %}<span class="err">{{ errors.gtin }}</span>{% endif %}</div>
+      <div class="row"><label for="f-owner">{% translate "Brand owner" %} *</label><select id="f-owner" name="owner">{% for o in owners %}<option value="{{ o.pk }}" {% if it.owner_id == o.pk %}selected{% endif %}>{{ o.name }}</option>{% endfor %}</select>{% if errors.owner %}<span class="err">{{ errors.owner }}</span>{% endif %}</div>
+      <div class="row"><label for="f-brand">{% translate "Brand" %}</label><input id="f-brand" type="text" name="brand" value="{{ it.brand }}" maxlength="60"></div>
+      <div class="row"><label for="f-cat">{% translate "Product group" %}</label><input id="f-cat" type="text" name="berry" value="{{ it.berry }}" maxlength="60" autocomplete="off"></div>
+      <div class="row"><label for="f-level">{% translate "Level" %}</label><select id="f-level" name="level">{% for k, v in levels %}<option value="{{ k }}" {% if it.level == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="row"><label for="f-net">{% translate "Net content (g)" %}</label><input id="f-net" type="number" name="net_g" value="{{ it.net_g }}" min="0"></div>
+      <div class="row"><label for="f-contains">{% translate "Contains" %}</label><select id="f-contains" name="contains"><option value="">–</option>{% for c in containers %}<option value="{{ c.pk }}" {% if it.contains_id == c.pk %}selected{% endif %}>{{ c.label }} · {{ c.gtin }} · {{ c.owner.name }}</option>{% endfor %}</select></div>
+      <div class="row"><label for="f-cq">{% translate "Number of contained units" %}</label><input id="f-cq" type="number" name="contains_qty" value="{{ it.contains_qty }}" min="0"></div>
+      <div class="row"><label for="f-temp">{% translate "Storage" %}</label><select id="f-temp" name="temp_class"><option value="unknown" {% if it.temp_class == "unknown" %}selected{% endif %}>{% translate "Not known" %}</option><option value="fresh" {% if it.temp_class == "fresh" %}selected{% endif %}>{% translate "fresh" %} +2…+6 °C</option><option value="frozen" {% if it.temp_class == "frozen" %}selected{% endif %}>{% translate "frozen" %} −18 °C</option></select></div>
+      <div class="row"><label for="f-shelf">{% translate "Shelf life (days)" %}</label><input id="f-shelf" type="number" name="shelf_days" value="{{ it.shelf_days }}" min="1"></div>
+      <div class="row"><label for="f-certi">{% translate "Claimed certificate" %}</label><input id="f-certi" type="text" name="certification" value="{{ it.attrs|get:'certification'|default:'' }}"></div>
+      <div class="row"><label for="f-color">{% translate "Colour" %}</label><input id="f-color" type="color" name="color" value="{{ it.color }}"></div>
+    </div>
+    <div class="row"><label>{% translate "Description" %}</label><div class="langs">{% for lg in langs %}<span>{{ lg|upper }}</span><input type="text" name="description_{{ lg }}" value="{{ it.description|get:lg|default:'' }}" aria-label="{% translate 'Description' %} {{ lg|upper }}">{% endfor %}</div></div>
+    {% if it.pk %}<input type="hidden" name="active" value="{% if it.active %}1{% endif %}">{% endif %}
+    <div class="toolbar" style="margin:14px 0 0"><button class="btn">{% icon "fa-floppy-disk" %} {% translate "Save" %}</button></div>
+  </section>
+  {% if it.pk %}<section class="card">
+    <div class="card-h"><h2>{% icon "fa-circle-dot" %} {% translate "State" %}</h2><span class="spacer"></span>
+      {% include "core/_tools.html" with label=_("State") info=_("A product is active or inactive. An inactive product is no longer offered in new records, but its lots and history stay. A product that has events, consumer scans or a higher packaging level cannot be deleted, only marked inactive. Deleting removes the product from its processes.") %}</div>
+    <p><img src="{% static it.image %}" width="40" height="40" alt="" style="vertical-align:middle"> <span class="pill {% if it.active %}st-ok{% endif %}">{% if it.active %}{% icon "fa-circle-check" %} {% translate "Active" %}{% else %}{% icon "fa-circle-minus" %} {% translate "Inactive" %}{% endif %}</span></p>
+    <div class="kv"><div>{% translate "Events" %}</div><div>{{ usage.events|num }}</div><div>{% translate "Consumer scans" %}</div><div>{{ usage.scans|num }}</div>
+      <div>{% translate "Higher packaging levels" %}</div><div>{{ usage.parents|num }}</div><div>{% translate "Processes" %}</div><div>{{ it.process_models.count|num }}</div></div>
+  </section>{% endif %}
+</div>
+</form>
+{% if it.pk %}<div class="toolbar" style="margin-top:12px">
+  <form method="post" action="{% url 'core:product_state' it.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'core:product_edit' it.pk %}">
+    <button class="btn ghost">{% if it.active %}{% icon "fa-circle-minus" %} {% translate "Mark inactive" %}{% else %}{% icon "fa-circle-check" %} {% translate "Mark active" %}{% endif %}</button></form>
+  {% if it.deletable %}<form method="post" action="{% url 'core:product_delete' it.pk %}" onsubmit="return confirm('{% translate "Delete this product permanently?" %}')">{% csrf_token %}<button class="btn danger">{% icon "fa-trash" %} {% translate "Delete" %}</button></form>
+  {% else %}<span class="muted small">{% icon "fa-lock" %} {% translate "Cannot be deleted: the product has traceability data. It can only be marked inactive." %}</span>{% endif %}
+</div>{% endif %}
+{% endblock %}
