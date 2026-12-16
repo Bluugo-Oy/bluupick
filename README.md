@@ -3,6 +3,9 @@
 > [!IMPORTANT]
 > This project is not under active development or maintenance!
 
+> [!NOTE]
+> Bluupick on Food Data in Action -kilpailussa toteutettu avoimen lähdekoodin pilottitoteutus, joka havainnollistaa GS1-koodien, EPCIS 2.0 -tapahtumatiedon, CBV 2.0 -sanaston ja GS1 Digital Linkin hyödyntämistä marjojen alkuperän todentamisessa. Toteutus on tarkoitettu oppimiseen, kokeiluihin ja jatkokehitykseen, ja siinä hyödynnetään EPCIS 2.0:n ominaisuuksia pilotin käyttötapauksen edellyttämässä laajuudessa. Tuotantokäyttö ja laajempi järjestelmien välinen yhteentoimivuus voivat edellyttää erillistä EPCIS 2.0 -yhteensopivaa taustajärjestelmää.
+
 Kehitetty Food Data in Action 2026 -kilpailuun (GS1 Finland / Food Data Finland, case: marjojen alkuperän
 todentaminen). Yksi portaali, jota koko ketju käyttää:
 
