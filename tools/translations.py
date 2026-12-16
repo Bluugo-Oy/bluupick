@@ -304,6 +304,8 @@ ROWS += [
      "Förklara resultatet av ursprungsverifieringen för detta parti på enkelt språk.", "Erkläre das Ergebnis der Herkunftsprüfung dieser Charge in einfachen Worten."),
     ("Lot, harvest lot or product…", "Erä, sadonkorjuuerä tai tuote…", "Parti, skördeparti eller produkt…", "Charge, Erntecharge oder Produkt…"),
     ("Verified", "Todennettu", "Verifierat", "Verifiziert"),
+    ("The check could not be evaluated.", "Tarkistusta ei voitu arvioida.", "Kontrollen kunde inte utvärderas.",
+     "Die Prüfung konnte nicht ausgewertet werden."),
     ("Attention", "Huomio", "Observation", "Hinweis"),
     ("Not verified", "Ei todennettu", "Inte verifierat", "Nicht verifiziert"),
     ("No lots match the filters.", "Suodattimia vastaavia eriä ei ole.", "Inga partier matchar filtren.", "Keine Chargen entsprechen den Filtern."),

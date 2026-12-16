@@ -48,6 +48,33 @@ class ChainTests(TestCase):
         self.assertEqual(statuses[f"{gs1.gtin14('6430100001036')}|260820MU"], "fail")
         self.assertEqual(list(statuses.values()).count("warn"), 2)
 
+    def test_mass_balance_and_cold_chain_deviations(self):
+        """Hyväksymiskriteerien poikkeamat synteettisessä aineistossa: massatase (pakattu 214 kg, korjattu 182 kg)
+        antaa tilan Ei todennettu, kylmäketju (anturi 11,8 °C, raja 8 °C) tilan Huomio. Muut erät läpäisevät
+        molemmat tarkistukset."""
+        def checks(gtin, lot):
+            d = trace.process(gs1.gtin14(gtin), lot)
+            return d["status"], {c["rule_type"]: c for c in d["checks"]}
+        status, c = checks("6430100001036", "260820MU")
+        self.assertEqual(status, "fail")
+        self.assertEqual(c["mass_balance"]["status"], "fail")
+        self.assertIn("214", c["mass_balance"]["detail"])
+        self.assertIn("182", c["mass_balance"]["detail"])
+        for gtin, lot in (("6430100001012", "260813MA"), ("6430100001029", "260813VA")):
+            status, c = checks(gtin, lot)
+            self.assertEqual(status, "warn", lot)
+            self.assertEqual(c["temperature"]["status"], "warn", lot)
+            self.assertIn("11.8", c["temperature"]["detail"])
+        deviating = {f"{gs1.gtin14(g)}|{l}" for g, l in (("6430100001036", "260820MU"), ("6430100001012", "260813MA"),
+                                                           ("6430100001029", "260813VA"))}
+        for lk in trace.consumer_lots():
+            if lk in deviating:
+                continue
+            _s, c = checks(*trace.split_key(lk))
+            for rt in ("mass_balance", "temperature"):
+                if rt in c:
+                    self.assertIn(c[rt]["status"], ("ok", "na"), (lk, rt, c[rt]["detail"]))
+
     def test_capture_json_and_xml(self):
         from epcis.views import SAMPLE_JSON, SAMPLE_XML
         job = capture(json.dumps(SAMPLE_JSON), via="upload")
@@ -858,3 +885,30 @@ class RecallEventTests(TestCase):
         ev = Event.objects.get(disposition="recalled")
         self.assertEqual(self.client.post(f"/epcis/event/{ev.id}/delete/").status_code, 302)
         self.assertFalse(LotRecall.objects.exists())
+
+
+class ExampleFileTests(TestCase):
+    """docs/examples: synteettiset JSON-LD- ja XML-esimerkit tuodaan järjestelmään, jossa on vain perustiedot ja
+    prosessimallit. Jokainen tapahtuma tallentuu, ja erä saa saman tilan kuin tiedostoa tehtäessä (index.json)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        testdata.load(events=False)
+
+    def test_examples_capture_and_reproduce_status(self):
+        from pathlib import Path
+        from django.conf import settings
+        from django.core.cache import cache
+        folder = Path(settings.BASE_DIR) / "docs" / "examples"
+        index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(index), 3)
+        for ex in index:
+            for ext in ("jsonld", "xml"):
+                with self.subTest(file=f"{ex['file']}.{ext}"):
+                    Event.objects.all().delete()
+                    cache.clear()
+                    job = capture((folder / f"{ex['file']}.{ext}").read_text(encoding="utf-8"), via="upload")
+                    self.assertEqual((job.n_events, job.n_failed), (ex["events"], 0), job.errors)
+                    d = trace.process(ex["gtin"], ex["lot"])
+                    self.assertEqual(d["status"], ex["status"])
+                    self.assertEqual({c["rule_type"]: c["status"] for c in d["checks"]}, ex["checks"])

@@ -2232,6 +2232,9 @@ msgstr "Området är för stort."
 msgid "The area must be a polygon (GeoJSON Polygon or MultiPolygon)."
 msgstr "Området måste vara en polygon (GeoJSON Polygon eller MultiPolygon)."
 
+msgid "The check could not be evaluated."
+msgstr "Kontrollen kunde inte utvärderas."
+
 msgid "The checks are computed from the EPCIS events: the harvest event and its ILMD, GLN registry, mass balance between harvested and packed weight, receiving of every shipped SSCC, sensor data against limits, SHA-256 hash of each event and the producer certificates."
 msgstr "Kontrollerna beräknas från EPCIS-händelserna: skördehändelsen och dess ILMD, GLN-registret, massbalansen mellan skördad och packad vikt, mottagning av varje skickad SSCC, sensordata mot gränser, varje händelses SHA-256-hash och producentens certifikat."
 

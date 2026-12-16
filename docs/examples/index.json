@@ -1,0 +1,69 @@
+[
+  {
+    "file": "01_mansikka_ketju",
+    "gtin": "06430100001012",
+    "lot": "260629MA",
+    "status": "ok",
+    "events": 56,
+    "types": {
+      "ObjectEvent": 41,
+      "AggregationEvent": 14,
+      "TransformationEvent": 1
+    },
+    "description": "Mansikkaerän koko ketju: sadonkorjuu, pakkaus, lavat, tukku, kauppa ja myynti. Kaikki tarkistukset läpi.",
+    "checks": {
+      "origin": "ok",
+      "parties_identified": "ok",
+      "mass_balance": "ok",
+      "handover": "ok",
+      "temperature": "ok",
+      "integrity": "ok",
+      "required_ilmd": "ok"
+    }
+  },
+  {
+    "file": "02_kylmaketju_poikkeama",
+    "gtin": "06430100001012",
+    "lot": "260813MA",
+    "status": "warn",
+    "events": 55,
+    "types": {
+      "ObjectEvent": 42,
+      "AggregationEvent": 12,
+      "TransformationEvent": 1
+    },
+    "description": "Kuljetuksen anturi raportoi 11,8 °C (raja tuoreelle 8 °C): kylmäketju antaa tilan Huomio.",
+    "checks": {
+      "origin": "ok",
+      "parties_identified": "ok",
+      "mass_balance": "ok",
+      "handover": "ok",
+      "temperature": "warn",
+      "integrity": "ok",
+      "required_ilmd": "ok"
+    }
+  },
+  {
+    "file": "03_massatase_poikkeama",
+    "gtin": "06430100001036",
+    "lot": "260820MU",
+    "status": "fail",
+    "events": 49,
+    "types": {
+      "ObjectEvent": 38,
+      "AggregationEvent": 10,
+      "TransformationEvent": 1
+    },
+    "description": "Sadonkorjuuerästä pakattiin 214 kg, vaikka korjattiin 182 kg: massatase antaa tilan Ei todennettu.",
+    "checks": {
+      "origin": "ok",
+      "parties_identified": "ok",
+      "mass_balance": "fail",
+      "handover": "ok",
+      "temperature": "ok",
+      "integrity": "ok",
+      "certification": "ok",
+      "required_ilmd": "ok"
+    }
+  }
+]

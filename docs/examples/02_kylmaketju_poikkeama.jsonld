@@ -1,0 +1,2118 @@
+{
+  "@context": [
+    "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
+    {
+      "bg": "https://bluugo.fi/epcis/voc/"
+    }
+  ],
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2026-12-14T13:14:15.899+00:00",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T13:20:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T13:29:00.000+03:00",
+        "action": "ADD",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012/254/5"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-5",
+            "quantity": 152,
+            "uom": "KGM"
+          }
+        ],
+        "ilmd": {
+          "cbvmda:harvestStartDate": "2026-08-13",
+          "cbvmda:harvestEndDate": "2026-08-13",
+          "cbvmda:countryOfOrigin": "FI",
+          "cbvmda:farmList": [
+            {
+              "cbvmda:farmID": "6430011000012",
+              "cbvmda:farmIDType": "GLN"
+            }
+          ],
+          "bg:fieldName": "Lohko 5 Rantapelto",
+          "bg:fieldParcelID": "778-12-0345-5",
+          "bg:variety": "Honeoye",
+          "bg:crateCount": 31,
+          "bg:cultivation": "open_field",
+          "bg:pickers": 9
+        },
+        "eventID": "ni:///sha-256;0857a5d27fdbd3d6a4ba1d3415b81ee6d6a8ba8009c969e7c7545243fa28bd2c?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T13:50:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T13:59:00.000+03:00",
+        "action": "ADD",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012/254/7"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-7",
+            "quantity": 190,
+            "uom": "KGM"
+          }
+        ],
+        "ilmd": {
+          "cbvmda:harvestStartDate": "2026-08-13",
+          "cbvmda:harvestEndDate": "2026-08-13",
+          "cbvmda:countryOfOrigin": "FI",
+          "cbvmda:farmList": [
+            {
+              "cbvmda:farmID": "6430011000012",
+              "cbvmda:farmIDType": "GLN"
+            }
+          ],
+          "bg:fieldName": "Lohko 7 Mäkipelto",
+          "bg:fieldParcelID": "778-12-0345-7",
+          "bg:variety": "Polka",
+          "bg:crateCount": 38,
+          "bg:cultivation": "open_field",
+          "bg:pickers": 17
+        },
+        "eventID": "ni:///sha-256;794c4d86ff9b25a2ad2c0680e8bd3c47569e348f8749c8aa41b64319a666fe47?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T14:10:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T14:13:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "storing",
+        "disposition": "active",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-5",
+            "quantity": 152,
+            "uom": "KGM"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-13T14:10:00.000+03:00",
+              "endTime": "2026-08-13T16:10:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430011.COOL-1"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 3.7,
+                "maxValue": 5.3,
+                "meanValue": 4.3,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;5cffecec5b805c017a1a330fc6b0c8932cfd7652fdae24a60830e0bdfbe6f334?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T14:40:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T14:50:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "storing",
+        "disposition": "active",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-7",
+            "quantity": 190,
+            "uom": "KGM"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-13T14:40:00.000+03:00",
+              "endTime": "2026-08-13T16:40:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430011.COOL-1"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 3.9,
+                "maxValue": 5.6,
+                "meanValue": 4.7,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;801c4e9cdbb20e629c1e7c1ef250cfef030ec358399eb6f9730860dbd7529276?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-13T15:24:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T15:36:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364300110000010395",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-5",
+            "quantity": 152,
+            "uom": "KGM"
+          }
+        ],
+        "eventID": "ni:///sha-256;232acd6056ed6383e0023a43a03e6411d0a01a3a5a0f8e5365802933b5612eb2?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-13T15:51:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T16:01:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364300110000010401",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-7",
+            "quantity": 190,
+            "uom": "KGM"
+          }
+        ],
+        "eventID": "ni:///sha-256;ee85e6ea457f3e616720206b4f0fc0cba8365e302a82a8d5fe1fd817b14b4573?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T16:30:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T16:39:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364300110000010395",
+          "https://id.gs1.org/00/364300110000010401"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430011000012"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430100000015:PO-260143"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430011000012:DA-260120"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430011000012"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430011000012"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430100000015"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430100000015"
+          }
+        ],
+        "eventID": "ni:///sha-256;8f8eab2970ae5864787f8101770477b7415ae913e5c6469a49d59e575f7943cd?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T17:10:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T17:19:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "https://id.gs1.org/00/364300110000010395",
+          "https://id.gs1.org/00/364300110000010401"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430100000015:PO-260143"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430011000012:DA-260120"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430011000012"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430011000012"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430100000015"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430100000015"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-08-13T17:10:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430100.PROBE-2"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "value": 5.5,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;e7329051a7d9d712821c0f8b3b857835af5a2678e7bdfedcb235934815277ff2?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T17:25:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T17:34:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "inspecting",
+        "disposition": "conformant",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-5",
+            "quantity": 152,
+            "uom": "KGM"
+          }
+        ],
+        "bg:brix": 8.5,
+        "bg:qualityClass": "Extra",
+        "bg:sampleSizeKg": 2,
+        "eventID": "ni:///sha-256;8895d3c95bef60eba1fd43ba49f73e3a784beb26d9b6b17a033d7142de651d5e?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T17:25:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T17:26:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "inspecting",
+        "disposition": "conformant",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-7",
+            "quantity": 190,
+            "uom": "KGM"
+          }
+        ],
+        "bg:brix": 9.3,
+        "bg:qualityClass": "I",
+        "bg:sampleSizeKg": 2,
+        "eventID": "ni:///sha-256;909e28221501f1656430a6e501be21963b29df0b8f28258b988c7fbc1da101be?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-13T17:43:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T17:45:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364300110000010401",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "eventID": "ni:///sha-256;0d788c7de7a1c54e520ec3460673583021f9eecf899ba76deef8bf53ae914e7c?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-13T17:46:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T17:51:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364300110000010395",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "eventID": "ni:///sha-256;e1dfa1340b00f702f567c9d94d5d22d2cca52a4a275c07d1ffbb7226a90df475?ver=CBV2.0"
+      },
+      {
+        "type": "TransformationEvent",
+        "eventTime": "2026-08-13T18:36:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T18:48:00.000+03:00",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "inputQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-5",
+            "quantity": 152,
+            "uom": "KGM"
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430011000104/10/KIV-260813-7",
+            "quantity": 190,
+            "uom": "KGM"
+          }
+        ],
+        "outputQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 640
+          }
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015/254/41"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizTransactionList": [
+          {
+            "type": "prodorder",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430100000015:VT-260143"
+          }
+        ],
+        "ilmd": {
+          "cbvmda:countryOfOrigin": "FI",
+          "cbvmda:farmList": [
+            {
+              "cbvmda:farmID": "6430011000012",
+              "cbvmda:farmIDType": "GLN"
+            }
+          ],
+          "cbvmda:harvestStartDate": "2026-08-13",
+          "cbvmda:harvestEndDate": "2026-08-13",
+          "cbvmda:bestBeforeDate": "2026-08-18",
+          "bg:packingDate": "2026-08-13",
+          "bg:originLots": [
+            "KIV-260813-5",
+            "KIV-260813-7"
+          ],
+          "bg:netContentGrams": 500
+        },
+        "eventID": "ni:///sha-256;2b41cf1b70d33a5a905b98227e7d0d05294fbb3c1976604f214bb1d6906b32db?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-13T20:19:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T20:28:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364301000000010589",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "container_closed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015/254/41"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001019/10/260813MA",
+            "quantity": 80
+          }
+        ],
+        "eventID": "ni:///sha-256;259399e9b95f2694e198853d96b32d07a0f1b364596c055c4e868ce1724f6b73?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T20:41:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T20:44:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "storing",
+        "disposition": "sellable_not_accessible",
+        "epcList": [
+          "https://id.gs1.org/00/364301000000010589"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015/254/43"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-13T20:31:00.000+03:00",
+              "endTime": "2026-08-13T23:31:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430100.COLD-1"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 1.2,
+                "maxValue": 3.2,
+                "meanValue": 2.4,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;ddeec0e61e89af1c163714ff8b9a74de3e51705f0be5e5d1f4ddbc31bf27c5b8?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T22:15:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T22:21:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364301000000010589",
+          "https://id.gs1.org/00/364301000000010541"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430100000015/254/43"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430100000015"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:PO-260130"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430100000015:LS-260130"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430100000015"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430100000015"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "eventID": "ni:///sha-256;4bf6da53e5277a90b33e0fe63bb44d033946effa36ef0e342b6fa0f980a82417?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-13T22:35:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-13T22:44:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "transporting",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364301000000010589",
+          "https://id.gs1.org/00/364301000000010541"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430400000012/254/61"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-13T22:15:00.000+03:00",
+              "endTime": "2026-08-14T04:03:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430400.RKV512"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 2.0,
+                "maxValue": 3.5,
+                "meanValue": 2.6,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;ff883a4c1343aa7e341ea57e490ba4f753b9fd64bf8b65f0a1f2e130d5737d4a?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T04:03:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T04:08:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "https://id.gs1.org/00/364301000000010589",
+          "https://id.gs1.org/00/364301000000010541"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:PO-260130"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430100000015:LS-260130"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430100000015"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430100000015"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-08-14T04:03:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430200.PROBE-7"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "value": 3.1,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;9edb80d7444be08fccdffc37afcd1638b06f55983858c02897bfe3533513174c?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T04:28:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T04:33:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "storing",
+        "disposition": "sellable_not_accessible",
+        "epcList": [
+          "https://id.gs1.org/00/364301000000010589",
+          "https://id.gs1.org/00/364301000000010541"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/51"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-14T04:28:00.000+03:00",
+              "endTime": "2026-08-14T05:58:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430200.COLD-3"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 1.4,
+                "maxValue": 2.7,
+                "meanValue": 2.1,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;da6fe3d60473e5c27d4ed130f9a2d80b1a2dba4ce4ee191a9833a40d21fa3895?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T04:40:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T04:48:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364301000000010589",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "eventID": "ni:///sha-256;fd2229ead2ccef592e36ba78f1687eb6ee6410970b5350b9a9831d9316f9076a?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T05:32:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T05:35:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000010991",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "container_closed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bg:carrierType": "roll_cage",
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001019/10/260813MA",
+            "quantity": 28
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001026/10/260813VA",
+            "quantity": 9
+          }
+        ],
+        "eventID": "ni:///sha-256;fac5ca92b15f0d9030c8620d13c3073a8b7a282f03c9a57cc0e3b51d2d0449aa?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T05:38:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T05:46:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000011004",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "container_closed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bg:carrierType": "roll_cage",
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001019/10/260813MA",
+            "quantity": 20
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001026/10/260813VA",
+            "quantity": 6
+          }
+        ],
+        "eventID": "ni:///sha-256;bfae80ed19cde64ec4a1f3b4189c7621442991ca0bef313098eeb30f0ef9003d?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T05:39:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T05:47:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000010984",
+        "action": "ADD",
+        "bizStep": "packing",
+        "disposition": "container_closed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bg:carrierType": "roll_cage",
+        "childQuantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001019/10/260813MA",
+            "quantity": 32
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/16430100001026/10/260813VA",
+            "quantity": 12
+          }
+        ],
+        "eventID": "ni:///sha-256;e8db72d6b7ca2eba7e90287e049833f79cd6358bb2b57701a99d048fbf8133d9?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:42:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T06:46:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010984"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260191"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260191"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000112"
+          }
+        ],
+        "eventID": "ni:///sha-256;2fa67396dc90d9706d044400996cc2717237becda83413f0fc40cf69c6153982?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:43:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T06:53:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000011004"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260193"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260193"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000136"
+          }
+        ],
+        "eventID": "ni:///sha-256;0d48f16a94ba8ae446df681d5db6901ef3cdb14770b912a1b436dcbeaf94ec7b?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:44:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T06:49:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "shipping",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010991"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430200000014/254/53"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430200000014"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260192"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260192"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000129"
+          }
+        ],
+        "eventID": "ni:///sha-256;6b3a784d48ecc9e90db98058b748c4dcae0465a5156bfd41ef773e44c0fc532b?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:52:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T06:55:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "transporting",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010984"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430400000012/254/62"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-14T06:42:00.000+03:00",
+              "endTime": "2026-08-14T07:48:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430400.RKV618"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 2.8,
+                "maxValue": 4.6,
+                "meanValue": 3.7,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;91ed8e91a37496735991033267f15b528802ae481b864243462cc186df4d1640?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:53:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T07:05:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "transporting",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000011004"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430400000012/254/62"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-14T06:43:00.000+03:00",
+              "endTime": "2026-08-14T11:57:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430400.RKV618"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 2.9,
+                "maxValue": 4.4,
+                "meanValue": 3.7,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;8e7683b494d3e922c659d74b333f1041afecf84896cbc6048039398fd7512fc8?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T06:54:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T07:05:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "transporting",
+        "disposition": "in_transit",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010991"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430400000012/254/62"
+        },
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "startTime": "2026-08-14T06:44:00.000+03:00",
+              "endTime": "2026-08-14T09:27:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430400.RKV618"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "minValue": 7.0,
+                "maxValue": 11.8,
+                "meanValue": 7.9,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "bg:note": "Trailer door alarm 08:12–08:52, unloading delayed in Hämeenlinna",
+        "eventID": "ni:///sha-256;1b3c73b3fd3b14865cb845ae5ac40578423ae689faaca3c6a7dfc38651179de1?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T07:58:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T08:07:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010984"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260191"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260191"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000112"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-08-14T07:58:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430300.PROBE-IO"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "value": 6.1,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;210367d797c2264695caa637101a45a330a6de510715c0002fe01825bed13ff8?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T08:18:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T08:29:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000010984",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "eventID": "ni:///sha-256;4ef597c634f7122cd3c1d007ec6cd382ef2f36172ddb4105e9aa899714e6a394?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T08:43:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T08:50:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "stocking",
+        "disposition": "sellable_accessible",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 256
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 144
+          }
+        ],
+        "eventID": "ni:///sha-256;b69de5bc4d415b7c8c72cec0f998b167cfe13a31b586bb9ecec0769bd02932f0?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T09:37:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T09:46:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000010991"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260192"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260192"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000129"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-08-14T09:37:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430300.PROBE-TA"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "value": 9.4,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;e18dca3547df57a8bc166d2afd09dd40e4b6f04106620c5fb026c0455dc31d3e?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T09:57:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T09:58:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000010991",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "eventID": "ni:///sha-256;625fbcb39774fcad363cc3794c90a0c80af38eec86e42d9665f0f42f805a2292?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T10:22:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T10:32:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "stocking",
+        "disposition": "sellable_accessible",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 224
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 108
+          }
+        ],
+        "eventID": "ni:///sha-256;58f373067b007470d633f08663a67dd9d5e0237acc9f3e863259fcb8f5edb7e0?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T12:07:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T12:09:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "receiving",
+        "disposition": "in_progress",
+        "epcList": [
+          "https://id.gs1.org/00/364302000000011004"
+        ],
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizTransactionList": [
+          {
+            "type": "po",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430300000013:TIL-260193"
+          },
+          {
+            "type": "desadv",
+            "bizTransaction": "urn:epcglobal:cbv:bt:6430200000014:LS-260193"
+          }
+        ],
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "https://id.gs1.org/417/6430200000014"
+          },
+          {
+            "type": "location",
+            "source": "https://id.gs1.org/414/6430200000014"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "https://id.gs1.org/417/6430300000013"
+          },
+          {
+            "type": "location",
+            "destination": "https://id.gs1.org/414/6430300000136"
+          }
+        ],
+        "sensorElementList": [
+          {
+            "sensorMetadata": {
+              "time": "2026-08-14T12:07:00.000+03:00",
+              "deviceID": "urn:epc:id:giai:6430300.PROBE-JO"
+            },
+            "sensorReport": [
+              {
+                "type": "gs1:Temperature",
+                "value": 5.7,
+                "uom": "CEL"
+              }
+            ]
+          }
+        ],
+        "eventID": "ni:///sha-256;5cd8e3f86052753df22bb046b05ceb2378734ce2b9a4036d8b6296222cb0490d?ver=CBV2.0"
+      },
+      {
+        "type": "AggregationEvent",
+        "eventTime": "2026-08-14T12:27:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T12:32:00.000+03:00",
+        "parentID": "https://id.gs1.org/00/364302000000011004",
+        "action": "DELETE",
+        "bizStep": "unpacking",
+        "disposition": "in_progress",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "eventID": "ni:///sha-256;ca1b31cbdd652cb1a489955f2ca40c205f84d0c113acb980871012a8b3030886?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T12:52:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T13:01:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "stocking",
+        "disposition": "sellable_accessible",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 160
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 72
+          }
+        ],
+        "eventID": "ni:///sha-256;d0d24331ca905bf63756328b22d609d3d3b3cec7d53cba65088dc3b30cf59667?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T21:17:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:salesPeriod": "2026-08-14",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 13
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001043/10/260809LA",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260809MU",
+            "quantity": 4
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 12
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 91
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 68
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 118
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 76
+          }
+        ],
+        "eventID": "ni:///sha-256;0d47c9a13d2cffbe838daa66280df250ac74571f87b37b52bc192a6a90cbb91f?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T21:16:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:salesPeriod": "2026-08-14",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 14
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001043/10/260809LA",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260809MU",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 7
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 77
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 67
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 122
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 55
+          }
+        ],
+        "eventID": "ni:///sha-256;5ea39537a407dd9bfe8980b9ddd9a3bcdc68a4134270b257320c798df13e3318?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-14T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-14T21:17:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bg:salesPeriod": "2026-08-14",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001043/10/260809LA",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260809MU",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 7
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 8
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 56
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 46
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 84
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 32
+          }
+        ],
+        "eventID": "ni:///sha-256;60886fc9a6e01ab556a2885dd4bce770a08d7fa5797c1874409416315589000d?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-15T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-15T21:07:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:salesPeriod": "2026-08-15",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 8
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260809MU",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 3
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 39
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 38
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 81
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 36
+          }
+        ],
+        "eventID": "ni:///sha-256;57db5e82593116fd6d16ec4c2cbe34fed98f55dba5e52fa25e06ef7d1366c21d?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-15T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-15T21:13:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:salesPeriod": "2026-08-15",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 9
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 32
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 32
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 54
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 34
+          }
+        ],
+        "eventID": "ni:///sha-256;0ccb136f05edb100d27e01f48f2d19f7cdd928dc5dee030636d9b2da4a4565e4?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-15T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-15T21:14:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bg:salesPeriod": "2026-08-15",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260810MA",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 5
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 22
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 26
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 42
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 22
+          }
+        ],
+        "eventID": "ni:///sha-256;0129c1f12bb1b123fc37bf1777ab3fa63f3b4276d00c05394ff89d4aea30df58?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-16T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-16T21:16:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:salesPeriod": "2026-08-16",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 8
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 18
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 14
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 37
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 22
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 124
+          }
+        ],
+        "eventID": "ni:///sha-256;2a9b4889678ca5df2782062a11cabd9d1faaeec79dc87c581dc88fa2f0ab6e81?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-16T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-16T21:06:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:salesPeriod": "2026-08-16",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 4
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 15
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 8
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 33
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 14
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 109
+          }
+        ],
+        "eventID": "ni:///sha-256;d96821e4ba61fec469baeb6e8c3ec3be3c79e12e70a5d7e23225ad7fa4dce55c?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-16T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-16T21:17:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bg:salesPeriod": "2026-08-16",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 5
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 9
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 7
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 26
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 12
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 76
+          }
+        ],
+        "eventID": "ni:///sha-256;f22344091e7c49fb4eedf16b46eeb3e9cea5b4779e3d363402e6859740ae09d8?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-17T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-17T21:14:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:salesPeriod": "2026-08-17",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 12
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 3
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 17
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 9
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 97
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 114
+          }
+        ],
+        "eventID": "ni:///sha-256;21c2ed4168569283c8cb6177af20b89db98ff0b71383731c95dbb85f38488cb7?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-17T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-17T21:16:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:salesPeriod": "2026-08-17",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 11
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 11
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 4
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 82
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 91
+          }
+        ],
+        "eventID": "ni:///sha-256;25c08cf5bde1f47651fd49bbbc96d8e9b1d0b380c0de346da313ec0666a73ff0?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-17T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-17T21:07:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bg:salesPeriod": "2026-08-17",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 6
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260812MA",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 7
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260813VA",
+            "quantity": 5
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 52
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 63
+          }
+        ],
+        "eventID": "ni:///sha-256;b347c8974748e146c7bb652ce218214014fb4e0682b833a3f19884524bc6433d?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-18T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-18T21:11:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:salesPeriod": "2026-08-18",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 12
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260812MU",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 44
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 62
+          }
+        ],
+        "eventID": "ni:///sha-256;ad6e0f64efded4efe97d63536821cb7b8bfbea66c6077f8489a93e467321bc47?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-18T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-18T21:14:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:salesPeriod": "2026-08-18",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 15
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 3
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 37
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 48
+          }
+        ],
+        "eventID": "ni:///sha-256;4c0694d444fc7d606c1a117116562fd08532500df2f577d42a0119f4bb698bc7?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-18T21:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-18T21:07:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "retail_selling",
+        "disposition": "retail_sold",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000136"
+        },
+        "bg:salesPeriod": "2026-08-18",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001050/10/260729HE",
+            "quantity": 2
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 1
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001036/10/260815MU",
+            "quantity": 28
+          },
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001029/10/260816VA",
+            "quantity": 33
+          }
+        ],
+        "eventID": "ni:///sha-256;d2681facbbaf24a0c9232198b87cee9853a70fa595b31ef93304640c9560b764?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-19T08:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-19T08:11:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "destroying",
+        "disposition": "destroyed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000112"
+        },
+        "bg:reason": "best_before_passed",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 1
+          }
+        ],
+        "eventID": "ni:///sha-256;74d527629cbf3ae10f908433ed7519d500a4428ad395547eb538d1fc8df96a27?ver=CBV2.0"
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2026-08-19T08:05:00.000+03:00",
+        "eventTimeZoneOffset": "+03:00",
+        "recordTime": "2026-08-19T08:07:00.000+03:00",
+        "action": "OBSERVE",
+        "bizStep": "destroying",
+        "disposition": "destroyed",
+        "readPoint": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bizLocation": {
+          "id": "https://id.gs1.org/414/6430300000129"
+        },
+        "bg:reason": "best_before_passed",
+        "quantityList": [
+          {
+            "epcClass": "https://id.gs1.org/01/06430100001012/10/260813MA",
+            "quantity": 1
+          }
+        ],
+        "eventID": "ni:///sha-256;763b1bd8cd277f08c031bff783f85acae6cc61489d37cc8c7533cb4ad80f90f6?ver=CBV2.0"
+      }
+    ]
+  }
+}

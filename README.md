@@ -16,6 +16,13 @@ GS1 Digital Link -koodin kautta.
 Järjestelmä alkaa tyhjänä: toimijat, sijainnit, tuotteet, roolit, käyttäjät, prosessimallit ja mobiilinäytöt luodaan
 käyttöliittymässä tai tuodaan rajapinnasta. Koodissa ei ole demodataa eikä riippuvuuksia muihin instansseihin.
 
+Dokumentaatio:
+
+- [docs/UML.md](docs/UML.md) (myös PDF): järjestelmän rakenne UML-kaavioina
+- [docs/TIETOMALLI.md](docs/TIETOMALLI.md): tietomalli, GS1-tunnisteet ja erätiedon käsittely
+- [docs/TESTAUS.md](docs/TESTAUS.md): testit, rajapintatestit ja testiajon tulokset
+- [docs/examples/](docs/examples/): synteettiset EPCIS 2.0 -esimerkkiaineistot (JSON-LD ja XML)
+
 ## Käynnistys
 
 ```bash
@@ -267,8 +274,8 @@ omien prosessimalliensa mukaan. Osoite, jolla toinen järjestelmä tavoittaa tä
 Django 5.2, SQLite, htmx, Chart.js, Tabler Icons, qrcode, Anthropic SDK. Fontteina käytetään laitteen
 järjestelmäfontteja, joten fonttitiedostoja ei jaeta.
 Käännökset: englanti lähdekielenä, suomi, ruotsi ja saksa (`python3 tools/i18n.py --check`, katalogit
-`tools/translations.py`). Testit: `python manage.py test`; testit luovat oman keksityn aineistonsa paketista `testdata/`,
-jota sovellus ei tuo eikä käytä ajossa.
+`tools/translations.py`). Testit: `python manage.py test` (kontissa `docker compose exec bepcis python manage.py test`); testit luovat oman
+keksityn aineistonsa paketista `testdata/`, jota sovellus ei tuo eikä käytä ajossa. Ohjeet ja tulokset: `docs/TESTAUS.md`.
 
 ## Tietoturva
 

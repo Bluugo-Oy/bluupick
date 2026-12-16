@@ -1,0 +1,212 @@
+
+=== 2026-12-15 18:03:12 Ympäristö
+Linux 6.4.16-linuxkit aarch64
+Python 3.12.3
+
+=== 2026-12-15 18:03:12 1. Jakelupaketti lähdekoodista (tools/package.py)
+<testikansio>/bluupick.zip: 214 files, no .env / data
+214 tiedostoa; salaisuuksia tai dataa paketissa: ei
+
+=== 2026-12-15 18:03:13 2. Purku tyhjään kansioon
+Dockerfile
+LICENSE
+README.md
+assistant
+bepcis
+chain
+compose.yml
+core
+docs
+entrypoint.sh
+epcis
+locale
+manage.py
+mobile
+passport
+requirements.txt
+static
+templates
+testdata
+tools
+
+=== 2026-12-15 18:03:13 3. Uusi Python-ympäristö ja riippuvuudet (requirements.txt, kuten Dockerfile)
+anthropic         1.8.0
+cryptography      50.0.1
+django            5.2.18
+gunicorn          26.2.0
+qrcode            8.2
+whitenoise        6.12.0
+
+=== 2026-12-15 18:03:17 4. Käynnistyksen vaiheet (entrypoint.sh): migrate, bepcis_init, bepcis_cleanup, collectstatic
+System check identified no issues (0 silenced).
+  Applying passport.0001_initial... OK
+  Applying sessions.0001_initial... OK
+Bluupick ready.
+Cleanup: 0 scans and 0 chat logs older than 24 months removed.
+collectstatic ok
+30 objects imported automatically (use -v 2 for details).
+
+käyttäjät: ['admin'] | toimijat: 0 | tapahtumat: 0
+
+=== 2026-12-15 18:03:30 5. Käännösten tarkistus
+OK: 944 strings translated into fi, sv, de; 0 unused catalog entries.
+
+=== 2026-12-15 18:03:31 6. Automaattitestit synteettisellä testiaineistolla (manage.py test)
+(Testien odotetut hylkäykset, esim. 'Forbidden' tai 'Bad Request', ovat Djangon lokirivejä, ja ne on jätetty pois.)
+paluukoodi: 0
+chain.tests.BranchingRouteTests (14)
+    test_direct_to_store_skips_wholesaler_and_terminal
+    test_edges_default_to_order_and_branch
+    test_flow_edges_mark_route_taken
+    test_line_colours_saved_and_shown_on_edges
+    test_lot_split_at_wholesaler_keeps_both_branches
+    test_missing_step_on_route_still_waits
+    test_next_is_saved_and_unknown_keys_dropped
+    test_next_parties_skip_own_steps
+    test_nothing_recorded_keeps_every_step_waiting
+    test_pallet_assembly_belongs_to_the_step_that_ships_it
+    test_route_rule_allows_a_pallet_to_continue_as_it_is
+    test_route_rule_ignores_missing_shipment_of_the_sender
+    test_step_before_on_skipped_branch_is_not_a_deviation
+    test_via_wholesaler_straight_to_store_skips_terminal
+chain.tests.HarvestPackTests (1)
+    test_harvest_and_pack_creates_two_events_and_a_passport_lot
+chain.tests.ProcessModelTests (17)
+    test_event_target_found_only_for_process_parties_and_products
+    test_events_fall_into_model_steps
+    test_ilmd_fields_from_dropdown
+    test_internal_processes_are_removed
+    test_mobile_screen_linked_to_step
+    test_model_from_another_system_does_not_overwrite_our_own
+    test_packaging_follows_the_process_model
+    test_pages_render_in_all_languages
+    test_permissions
+    test_product_without_model_uses_default_process
+    test_products_have_different_processes
+    test_removed_step_moves_events_outside_the_model
+    test_row_with_events_cannot_be_removed
+    test_rules_do_not_depend_on_product_kind
+    test_save_is_in_use_at_once_without_agreement
+    test_step_has_one_party
+    test_user_records_only_own_steps_and_sees_whole_process
+core.tests.EmptySystemTests (8)
+    test_active_process_is_a_filter_before_any_events
+    test_admin_deletes_event_and_process_updates
+    test_lot_without_transformation_is_a_process
+    test_mobile_capture_has_own_phone_address
+    test_only_admin_and_no_data
+    test_pages_without_example_chain
+    test_product_group_is_free_text
+    test_unknown_storage_temperature
+core.tests.MasterDataTests (15)
+    test_authority_cannot_edit_parties
+    test_create_party_validates_gln
+    test_forms_render_in_all_languages
+    test_inactive_party_user_cannot_record
+    test_location_area_from_text_or_geojson
+    test_location_with_events_can_only_be_deactivated
+    test_locations_create_edit_and_delete
+    test_locations_on_the_map
+    test_participant_sees_whole_process_but_records_only_own
+    test_party_gln_change_follows_to_locations_and_steps
+    test_party_with_data_can_only_be_deactivated
+    test_product_with_events_can_only_be_deactivated
+    test_products_create_deactivate_delete
+    test_user_sees_and_edits_only_own_products
+    test_user_with_many_parties_and_locations
+core.tests.RoleStepsTests (3)
+    test_mobile_is_role_based_and_admin_can_record_every_role
+    test_mobile_shows_screens_of_role_steps_and_records_as_step_party
+    test_role_saves_only_known_steps_and_derives_stage
+core.tests.RoleTests (6)
+    test_admin_role_is_protected
+    test_create_role_and_give_it_to_a_user
+    test_inactive_role_grants_nothing_and_cannot_be_chosen
+    test_role_pages_render_in_all_languages
+    test_role_with_data_cannot_be_deleted_but_empty_role_can
+    test_users_menu_cannot_escalate_to_administrator
+epcis.tests.ChainTests (15)
+    test_capture_json_and_xml
+    test_capture_rejects_oversized_batches
+    test_chain_forms_when_upstream_records_last
+    test_colours_are_stored_only_as_hex
+    test_consumer_scan_is_counted_once_per_browser
+    test_invalid_check_digit_is_rejected
+    test_malformed_ilmd_and_rule_params_do_not_break_the_public_page
+    test_mass_balance_and_cold_chain_deviations
+    test_mobile_chain_grower_to_packer
+    test_mobile_transit_list_is_scoped_to_the_acting_party
+    test_outbound_connection_refuses_internal_addresses
+    test_passport_inspection_ignores_mixed_pallets
+    test_rest_api_with_key
+    test_test_data_matches_the_chain
+    test_visibility_masks_commercial_data
+epcis.tests.ExampleFileTests (1)
+    test_examples_capture_and_reproduce_status
+epcis.tests.Gs1Tests (1)
+    test_check_digits_and_conversions
+epcis.tests.HardeningTests (6)
+    test_cleanup_removes_old_scans
+    test_integration_secrets_are_encrypted_at_rest
+    test_invalid_xml_names_are_rejected
+    test_private_urls_are_blocked_by_default
+    test_scan_of_an_unknown_lot_is_not_recorded
+    test_session_api_write_needs_capture_permission
+epcis.tests.LotMapTests (1)
+    test_route_follows_coordinates_fixed_afterwards
+epcis.tests.MonitorButtonTests (1)
+    test_process_page_button_follows_menu_right
+epcis.tests.PeerTests (3)
+    test_chain_moves_upstream_and_downstream_with_masking
+    test_hello_creates_the_return_connection
+    test_master_data_creates_only_missing
+epcis.tests.RecallEventTests (1)
+    test_recall_event_from_api_and_delete
+epcis.tests.SecurityTests (13)
+    test_api_key_cannot_record_for_another_party
+    test_builder_is_superuser_only
+    test_builder_rejects_bad_json_and_admin_role_screens
+    test_capture_job_is_visible_only_to_its_party
+    test_login_is_throttled
+    test_mobile_role_and_act_as_ignore_non_numeric_input
+    test_negative_page_token_is_rejected
+    test_new_user_needs_a_strong_password
+    test_next_redirect_stays_on_site
+    test_session_api_post_requires_csrf_token
+    test_subscription_url_must_be_http
+    test_unpublished_passport_is_not_public
+    test_xml_doctype_is_rejected
+epcis.tests.StepExampleTests (2)
+    test_capture_page_and_icon_picker
+    test_every_step_example_is_captured
+epcis.tests.StepFormTests (3)
+    test_passport_only_for_consumer_packs_and_steps_from_process
+    test_shipping_with_pallet_contents_joins_the_lot
+    test_step_form_builds_and_records
+epcis.tests.StockRecallDeleteTests (1)
+    test_whole_chain
+epcis.tests.XmlRoundTripTests (1)
+    test_xml_and_json_ld_give_identical_content_hash
+epcis.tests_api.ApiHttpTests (5)
+    test_api_root_and_authentication
+    test_full_chain_json_ld_by_each_party
+    test_query_interface
+    test_rejections
+    test_xml_capture_and_deviation
+Ran 118 tests in 295.987s
+OK
+
+=== 2026-12-15 18:08:29 7. Esimerkkiaineistojen uudelleenluonti testiaineistosta (tools/make_examples.py)
+01_mansikka_ketju: 06430100001012 erä 260629MA, 56 tapahtumaa, tila ok
+02_kylmaketju_poikkeama: 06430100001012 erä 260813MA, 55 tapahtumaa, tila warn
+03_massatase_poikkeama: 06430100001036 erä 260820MU, 49 tapahtumaa, tila fail
+index.json sama kuin paketissa: True
+
+=== 2026-12-15 18:08:43 8. Palvelin käyntiin (gunicorn kuten entrypoint.sh) ja HTTP-kutsut
+GET /login/ -> 200
+GET /epcis/2.0/ -> 200
+GET /epcis/2.0/events -> 401
+GET /01/06430000000000/10/X -> 404
+{"name": "Bluupick", "epcisVersion": "2.0.0", "cbvVersion": "2.0.0", "endpoints": {"capture": "http://localhost/epcis/2.0/capture", "events": "http://localhost/epcis/2.0/events", "eventTypes": "http://localhost/epcis/2.0/eventTypes"}, "formats": ["application/ld+json", "application/json", "application/xml"], "identifiers": ["GS1 Digital Link URI", "EPC URN"]}
+
+=== 2026-12-15 18:08:45 Valmis

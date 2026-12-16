@@ -2232,6 +2232,9 @@ msgstr "Alue on liian suuri."
 msgid "The area must be a polygon (GeoJSON Polygon or MultiPolygon)."
 msgstr "Alueen pitää olla monikulmio (GeoJSON Polygon tai MultiPolygon)."
 
+msgid "The check could not be evaluated."
+msgstr "Tarkistusta ei voitu arvioida."
+
 msgid "The checks are computed from the EPCIS events: the harvest event and its ILMD, GLN registry, mass balance between harvested and packed weight, receiving of every shipped SSCC, sensor data against limits, SHA-256 hash of each event and the producer certificates."
 msgstr "Tarkistukset lasketaan EPCIS-tapahtumista: sadonkorjuutapahtuma ja sen ILMD, GLN-rekisteri, korjatun ja pakatun painon massatase, jokaisen lähetetyn SSCC:n vastaanotto, anturitieto raja-arvoja vasten, jokaisen tapahtuman SHA-256-tiiviste ja tuottajan sertifikaatit."
 
